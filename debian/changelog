@@ -1,3 +1,11 @@
+cron (3.0pl1-52) unstable; urgency=high
+
+  * Patch to fix "Reverse DoS": user could send arbitrary options to 
+  sendmail via MAILTO variable. Fix by not allowing spaces or leading
+  dashes in MAILTO, and run sendmail as user, not root.
+
+ -- Steve Greenland <stevegr@debian.org>  Sun, 29 Aug 1999 21:50:28 -0500
+
 cron (3.0pl1-51) unstable; urgency=low
 
   * Changed default of "crontab -l" to NOT list the extra header lines. May
