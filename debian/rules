@@ -58,8 +58,7 @@ binary-arch: build
 	dh_strip
 	dh_compress
 	dh_fixperms
-	# dh_suidregister -- deliberately commented out, as it causes
-	# /usr/bin/crontab to be shipped non-suid.
+	dh_suidregister
 	dh_installdeb
 	dh_shlibdeps
 	dh_gencontrol
