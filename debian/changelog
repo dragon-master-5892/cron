@@ -1,3 +1,17 @@
+cron (3.0pl1-50.1) stable; urgency=high
+
+  * Fixed "reverse-denial-of-service" attack. User could start sendmail
+  via options in MAILTO environment variable.
+
+ -- Steve Greenland <stevegr@master.debian.org>  Thu, 26 Aug 1999 22:00:36 -0500
+
+cron (3.0pl1-50) frozen unstable; urgency=low
+
+  * Fixed rules file *again* so that crontab suidness doesn't get
+    stepped on by debhelper under certain kernel versions.
+
+ -- Steve Greenland <stevegr@debian.org>  Sat,  9 Jan 1999 14:17:09 -0600
+
 cron (3.0pl1-49) frozen unstable; urgency=low
 
   * Check for /etc/shadow and /etc/gshadow separately (closes:Bug#30232)

@@ -355,6 +355,15 @@ child_process(e, u)
 			if (mailto) {
 				/* MAILTO was present in the environment
 				 */
+			        char *cp;
+                                /* Remove leading whitepace and dashes that
+                                 * could be interpreted as arguments
+                                 */
+                                for (cp=mailto; *cp && (isspace (*cp) || *cp =='-'); cp++) {
+				        /* EMPTY BLOCK */
+				}
+                                mailto = cp;
+
 				if (!*mailto) {
 					/* ... but it's empty. set to NULL
 					 */
