@@ -1,0 +1,38 @@
+Subject: Fixes for crontab entry parsing
+Last-Update: 2010-04-11
+
+Handle bogues values, whitespace, ...
+Index: work/entry.c
+===================================================================
+--- work.orig/entry.c	2010-04-11 16:49:29.325945270 +0200
++++ work/entry.c	2010-04-11 16:51:09.811070282 +0200
+@@ -218,6 +218,9 @@
+ 		bit_set(e->dow, 7);
+ 	}
+ 
++	/* If we used one of the @commands, we may be pointing at
++       blanks, and if we don't skip over them, we'll miss the user/command */	
++    Skip_Blanks(ch, file);
+ 	/* ch is the first character of a command, or a username */
+ 	unget_char(ch, file);
+ 
+@@ -414,7 +417,7 @@
+ 		 * sent as a 0 since there is no offset either.
+ 		 */
+ 		ch = get_number(&num3, 0, PPC_NULL, ch, file);
+-		if (ch == EOF)
++		if (ch == EOF || num3 <= 0)
+ 			return EOF;
+ 	} else {
+ 		/* no step.  default==1.
+@@ -464,6 +467,10 @@
+ 	}
+ 	*pc = '\0';
+ 
++        if (len == 0) {
++            return EOF;
++        }
++
+ 	/* try to find the name in the name list
+ 	 */
+ 	if (names) {

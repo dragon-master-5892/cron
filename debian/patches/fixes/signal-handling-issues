@@ -1,0 +1,51 @@
+Subject: Fixes to signal handling issues
+Last-Update: 2010-04-11
+
+Fixes to signal handling issues. The possible race condition warned about
+should be fixes, so:
+
+NOT Acked
+Index: work/cron.c
+===================================================================
+--- work.orig/cron.c	2010-04-11 16:51:14.512945505 +0200
++++ work/cron.c	2010-04-11 16:51:45.640070242 +0200
+@@ -259,6 +259,7 @@
+ #ifdef USE_SIGCHLD
+ static void
+ sigchld_handler(x) {
++	int save_errno = errno;
+ 	WAIT_T		waiter;
+ 	PID_T		pid;
+ 
+@@ -272,10 +273,12 @@
+ 		case -1:
+ 			Debug(DPROC,
+ 				("[%d] sigchld...no children\n", getpid()))
++			errno = save_errno;
+ 			return;
+ 		case 0:
+ 			Debug(DPROC,
+ 				("[%d] sigchld...no dead kids\n", getpid()))
++			errno = save_errno;
+ 			return;
+ 		default:
+ 			Debug(DPROC,
+@@ -283,6 +286,7 @@
+ 				getpid(), pid, WEXITSTATUS(waiter)))
+ 		}
+ 	}
++	errno = save_errno;
+ }
+ #endif /*USE_SIGCHLD*/
+ 
+@@ -290,6 +294,10 @@
+ static void
+ sighup_handler(x) {
+ 	log_close();
++
++	/* we should use sigaction for proper signal blocking as this 
++	   has a race, but... */
++	signal(SIGHUP, sighup_handler);
+ }
+ 
+ 

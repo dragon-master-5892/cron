@@ -1,0 +1,18 @@
+Index: work/do_command.c
+===================================================================
+--- work.orig/do_command.c	2010-04-11 16:54:19.149945448 +0200
++++ work/do_command.c	2010-04-11 16:54:26.029945372 +0200
+@@ -335,6 +335,13 @@
+ 				_exit(OK_EXIT);
+ 			}
+ # endif /*DEBUGGING*/
++#if 0
++			{
++			  struct sigaction oact;
++			  sigaction(SIGCHLD, NULL, &oact);
++			}
++			fprintf(stdout,"error");
++#endif
+ #ifdef WITH_SELINUX
+ 			if (is_selinux_enabled() > 0) {
+ 			    if (u->scontext != 0L) {

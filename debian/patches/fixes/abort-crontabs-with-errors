@@ -1,0 +1,29 @@
+Subject: Abort processing of crontabs with errors
+Author: Faidon Liambotis <FIXME>
+Last-Update: 2010-04-11
+
+Abort processing of a crontab when an error is encountered.
+
+Strictly speaking, this fix is mostly relevant only to the /etc/cron.d feature
+patch (in order to prevent a security issue). It is include in fixes/, however,
+because it made general sense. 
+
+Bug-Debian: http://bugs.debian.org/378153
+
+Acked-by: Christian Kastner <debian@kvr.at>
+Index: work/user.c
+===================================================================
+--- work.orig/user.c	2010-04-11 16:51:10.635070375 +0200
++++ work/user.c	2010-04-11 16:51:37.533070658 +0200
+@@ -97,6 +97,11 @@
+ 			if (e) {
+ 				e->next = u->crontab;
+ 				u->crontab = e;
++			} else {
++				/* stop processing on EOF/syntax error */
++				free_user(u);
++				u = NULL;
++				goto done;
+ 			}
+ 			break;
+ 		case TRUE:

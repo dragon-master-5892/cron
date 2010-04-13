@@ -1,0 +1,38 @@
+Subject: Debian-specific issues
+Last-Update: 2010-04-11
+
+Fix certain issues apparently specific to building on Debian.
+
+IMPORTANT NOTE: These appear to be *very* bogus and should be inspected
+further, so:
+
+NOT Acked
+Index: work/misc.c
+===================================================================
+--- work.orig/misc.c	2010-04-11 16:51:44.023070650 +0200
++++ work/misc.c	2010-04-11 16:51:52.958070256 +0200
+@@ -667,7 +667,7 @@
+ #endif /*MAIL_DATE*/
+ 
+ 
+-#ifdef HAVE_SAVED_SUIDS
++#ifdef HAVE_SAVED_UIDS
+ static int save_euid;
+ int swap_uids() { save_euid = geteuid(); return seteuid(getuid()); }
+ int swap_uids_back() { return seteuid(save_euid); }
+Index: work/do_command.c
+===================================================================
+--- work.orig/do_command.c	2010-04-11 16:51:38.353945222 +0200
++++ work/do_command.c	2010-04-11 16:51:52.958070256 +0200
+@@ -117,7 +117,11 @@
+ 	 * use wait() explictly.  so we have to disable the signal (which
+ 	 * was inherited from the parent).
+ 	 */
++#ifdef DEBIAN
++	(void) signal(SIGCHLD, SIG_DFL);
++#else
+ 	(void) signal(SIGCHLD, SIG_IGN);
++#endif
+ #else
+ 	/* on system-V systems, we are ignoring SIGCLD.  we have to stop
+ 	 * ignoring it now or the wait() in cron_pclose() won't work.

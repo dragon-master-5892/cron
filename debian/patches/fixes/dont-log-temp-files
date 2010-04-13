@@ -1,0 +1,17 @@
+Subject: Don't log temporary files
+Index: work/database.c
+===================================================================
+--- work.orig/database.c	2010-04-11 16:51:11.738945269 +0200
++++ work/database.c	2010-04-11 16:51:43.089070114 +0200
+@@ -217,7 +217,10 @@
+ 	if (strcmp(fname, "*system*") && !(pw = getpwnam(uname))) {
+ 		/* file doesn't have a user in passwd file.
+ 		 */
+-		log_it(fname, getpid(), "ORPHAN", "no passwd entry");
++		if (strncmp(fname, "tmp.", 4)) {
++			/* don't log these temporary files */
++			log_it(fname, getpid(), "ORPHAN", "no passwd entry");
++		}
+ 		goto next_crontab;
+ 	}
+ 
