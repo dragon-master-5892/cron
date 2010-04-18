@@ -20,7 +20,7 @@ why is mailto altered, apparently without reversing the effect?
 The entire MAILTO sanitation code appears a bit dodgy and could use a rewrite
 (ie, a correct parsing for a valid local or remote address).
 
-NOT-Acked as of 4010-04-11
+NOT-Acked as of 2010-04-11
 Index: work/do_command.c
 ===================================================================
 --- work.orig/do_command.c	2010-04-11 16:51:23.359945151 +0200
