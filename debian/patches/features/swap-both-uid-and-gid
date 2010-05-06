@@ -3,10 +3,10 @@ Author: Solar Designer
 Last-Update: 2010-04-11
 
 Save/swap the group id, too.
-Index: work/misc.c
+Index: patched/misc.c
 ===================================================================
---- work.orig/misc.c	2010-04-11 16:53:06.953946715 +0200
-+++ work/misc.c	2010-04-11 16:53:14.566070498 +0200
+--- patched.orig/misc.c	2010-05-06 18:18:51.095435790 +0200
++++ patched/misc.c	2010-05-06 18:18:51.875560985 +0200
 @@ -676,11 +676,22 @@
  
  

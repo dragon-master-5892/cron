@@ -2,10 +2,10 @@ Subject: Properly wait for spawned editor to return
 Last-Update: 2010-10-11
 
 Clean up the process of waiting for the spawned editor to return.
-Index: work/crontab.c
+Index: patched/crontab.c
 ===================================================================
---- work.orig/crontab.c	2010-04-11 16:51:44.767945484 +0200
-+++ work/crontab.c	2010-04-11 16:51:46.668070244 +0200
+--- patched.orig/crontab.c	2010-05-06 18:18:37.766435855 +0200
++++ patched/crontab.c	2010-05-06 18:18:39.119435834 +0200
 @@ -31,6 +31,7 @@
  #include "cron.h"
  #include <errno.h>

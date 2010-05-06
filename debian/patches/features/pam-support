@@ -8,10 +8,10 @@ Bug-Debian: https://bugs.debian.org/68366
 Bug-Debian: https://bugs.debian.org/67586
 Bug-Debian: https://bugs.debian.org/70028
 Bug-Debian: https://bugs.debian.org/75408
-Index: work/Makefile
+Index: patched/Makefile
 ===================================================================
---- work.orig/Makefile	2010-04-11 16:52:57.614945561 +0200
-+++ work/Makefile	2010-04-11 16:53:01.081070249 +0200
+--- patched.orig/Makefile	2010-05-06 18:18:44.879435811 +0200
++++ patched/Makefile	2010-05-06 18:18:47.436487807 +0200
 @@ -55,7 +55,7 @@
  INCLUDE		=	-I.
  #INCLUDE	=
@@ -30,10 +30,10 @@ Index: work/Makefile
  #(SGI IRIX systems need this)
  #DEFS		=	-D_BSD_SIGNALS -Dconst=
  #<<the name of the BSD-like install program>>
-Index: work/do_command.c
+Index: patched/do_command.c
 ===================================================================
---- work.orig/do_command.c	2010-04-11 16:51:52.958070256 +0200
-+++ work/do_command.c	2010-04-11 16:53:01.081070249 +0200
+--- patched.orig/do_command.c	2010-05-06 18:18:44.201560954 +0200
++++ patched/do_command.c	2010-05-06 18:18:47.437435738 +0200
 @@ -29,6 +29,18 @@
  #if defined(SYSLOG)
  # include <syslog.h>
@@ -64,18 +64,20 @@ Index: work/do_command.c
  	Debug(DPROC, ("[%d] child_process('%s')\n", getpid(), e->cmd))
  
  	/* mark ourselves as different to PS command watchers by upshifting
-@@ -172,6 +188,18 @@
+@@ -172,6 +188,20 @@
  		*p = '\0';
  	}
  
 +#if defined(USE_PAM)
 +	retcode = pam_start("cron", usernm, &conv, &pamh);
 +	PAM_FAIL_CHECK;
++	retcode = pam_set_item(pamh, PAM_TTY, "cron");
++	PAM_FAIL_CHECK;
 +	retcode = pam_acct_mgmt(pamh, PAM_SILENT);
 +	PAM_FAIL_CHECK;
-+	retcode = pam_open_session(pamh, PAM_SILENT);
-+	PAM_FAIL_CHECK;
 +	retcode = pam_setcred(pamh, PAM_ESTABLISH_CRED | PAM_SILENT);
++	PAM_FAIL_CHECK;
++	retcode = pam_open_session(pamh, PAM_SILENT);
 +	PAM_FAIL_CHECK;
 +
 +#endif
@@ -83,7 +85,7 @@ Index: work/do_command.c
  	/* fork again, this time so we can exec the user's command.
  	 */
  	switch (vfork()) {
-@@ -509,6 +537,11 @@
+@@ -509,6 +539,11 @@
  			Debug(DPROC, (", dumped core"))
  		Debug(DPROC, ("\n"))
  	}

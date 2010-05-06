@@ -4,10 +4,10 @@ Last-Update: 2010-04-11
 Add or fix definitions and declarations in headers which are NOT associated
 with a particular feature but considered either an omission, a bug or simply
 outdated.
-Index: work/cron.h
+Index: patched/cron.h
 ===================================================================
---- work.orig/cron.h	2010-04-11 16:49:30.116945699 +0200
-+++ work/cron.h	2010-04-11 16:51:06.168070307 +0200
+--- patched.orig/cron.h	2010-05-06 18:18:16.151435957 +0200
++++ patched/cron.h	2010-05-06 18:18:23.394435942 +0200
 @@ -105,7 +105,7 @@
  
  #if DEBUGGING

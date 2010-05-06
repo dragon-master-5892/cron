@@ -7,10 +7,10 @@ users crontab. This way it is POSIXLY_CORRECT.
 Bug-Debian: http://bugs.debian.org/514062
 
 Acked-by: Christian Kastner <debian@kvr.at>
-Index: work/crontab.c
+Index: patched/crontab.c
 ===================================================================
---- work.orig/crontab.c	2010-04-11 16:54:07.422070279 +0200
-+++ work/crontab.c	2010-04-11 16:54:20.444945506 +0200
+--- patched.orig/crontab.c	2010-05-06 18:18:57.762561131 +0200
++++ patched/crontab.c	2010-05-06 18:19:00.402560845 +0200
 @@ -109,6 +109,9 @@
  #if defined(BSD)
  	setlinebuf(stderr);

@@ -11,10 +11,10 @@ Bug-Debian: http://bugs.debian.org/324017
 Bug-Debian: http://bugs.debian.org/325404
 Bug-Debian: http://bugs.debian.org/361458
 Bug-Debian: http://bugs.debian.org/383857
-Index: work/Makefile
+Index: patched/Makefile
 ===================================================================
---- work.orig/Makefile	2010-04-11 16:53:01.081070249 +0200
-+++ work/Makefile	2010-04-11 16:53:02.999070700 +0200
+--- patched.orig/Makefile	2010-05-06 18:18:47.436487807 +0200
++++ patched/Makefile	2010-05-06 18:18:48.837561139 +0200
 @@ -55,7 +55,7 @@
  INCLUDE		=	-I.
  #INCLUDE	=
@@ -33,10 +33,10 @@ Index: work/Makefile
  #(SGI IRIX systems need this)
  #DEFS		=	-D_BSD_SIGNALS -Dconst=
  #<<the name of the BSD-like install program>>
-Index: work/cron.h
+Index: patched/cron.h
 ===================================================================
---- work.orig/cron.h	2010-04-11 16:51:17.063946169 +0200
-+++ work/cron.h	2010-04-11 16:53:03.000070342 +0200
+--- patched.orig/cron.h	2010-05-06 18:18:30.896560600 +0200
++++ patched/cron.h	2010-05-06 18:18:48.838561166 +0200
 @@ -40,6 +40,13 @@
  #include "config.h"
  #include "externs.h"
@@ -70,10 +70,10 @@ Index: work/cron.h
  		*find_user __P((cron_db *, char *));
  
  entry		*load_entry __P((FILE *, void (*)(),
-Index: work/database.c
+Index: patched/database.c
 ===================================================================
---- work.orig/database.c	2010-04-11 16:51:43.089070114 +0200
-+++ work/database.c	2010-04-11 16:53:03.000070342 +0200
+--- patched.orig/database.c	2010-05-06 18:18:36.431560887 +0200
++++ patched/database.c	2010-05-06 18:18:48.838561166 +0200
 @@ -97,7 +97,7 @@
  	new_db.head = new_db.tail = NULL;
  
@@ -93,10 +93,10 @@ Index: work/database.c
  	if (u != NULL) {
  		u->mtime = statbuf->st_mtime;
  		link_user(new_db, u);
-Index: work/do_command.c
+Index: patched/do_command.c
 ===================================================================
---- work.orig/do_command.c	2010-04-11 16:53:02.020945442 +0200
-+++ work/do_command.c	2010-04-11 16:53:03.000070342 +0200
+--- patched.orig/do_command.c	2010-05-06 18:18:48.182560885 +0200
++++ patched/do_command.c	2010-05-06 18:18:48.877435845 +0200
 @@ -42,6 +42,11 @@
     }
  #endif
@@ -109,16 +109,7 @@ Index: work/do_command.c
  
  static void		child_process __P((entry *, user *)),
  			do_univ __P((user *));
-@@ -216,6 +221,8 @@
- #if defined(USE_PAM)
- 	retcode = pam_start("cron", usernm, &conv, &pamh);
- 	PAM_FAIL_CHECK;
-+	retcode = pam_set_item(pamh, PAM_TTY, "cron");
-+	PAM_FAIL_CHECK;
- 	retcode = pam_acct_mgmt(pamh, PAM_SILENT);
- 	PAM_FAIL_CHECK;
- 	retcode = pam_open_session(pamh, PAM_SILENT);
-@@ -330,6 +337,23 @@
+@@ -332,6 +337,23 @@
  				_exit(OK_EXIT);
  			}
  # endif /*DEBUGGING*/
@@ -142,10 +133,10 @@ Index: work/do_command.c
                          execle(shell, shell, "-c", e->cmd, (char *)0, jobenv);
  			fprintf(stderr, "%s: execle: %s\n", shell, strerror(errno));
  			_exit(ERROR_EXIT);
-Index: work/user.c
+Index: patched/user.c
 ===================================================================
---- work.orig/user.c	2010-04-11 16:51:37.533070658 +0200
-+++ work/user.c	2010-04-11 16:53:03.007070251 +0200
+--- patched.orig/user.c	2010-05-06 18:18:32.328436004 +0200
++++ patched/user.c	2010-05-06 18:18:48.877435845 +0200
 @@ -25,6 +25,107 @@
  
  #include "cron.h"

@@ -11,10 +11,10 @@ Bug-Debian: http://bugs.debian.org/26705
 Bug-Debian: http://bugs.debian.org/26749
 
 Acked-by: Christian Kastner <debian@kvr.at>
-Index: work/compat.c
+Index: patched/compat.c
 ===================================================================
---- work.orig/compat.c	2010-04-11 16:51:10.634070591 +0200
-+++ work/compat.c	2010-04-11 16:51:11.736945494 +0200
+--- patched.orig/compat.c	2010-05-06 18:18:27.645727100 +0200
++++ patched/compat.c	2010-05-06 18:18:28.215435834 +0200
 @@ -76,7 +76,7 @@
  		return sys_errlist[error];
  	}
@@ -45,10 +45,10 @@ Index: work/compat.c
  	return putenv(tmp);	/* intentionally orphan 'tmp' storage */
  }
  #endif
-Index: work/crontab.c
+Index: patched/crontab.c
 ===================================================================
---- work.orig/crontab.c	2010-04-11 16:51:10.636070170 +0200
-+++ work/crontab.c	2010-04-11 16:51:11.736945494 +0200
+--- patched.orig/crontab.c	2010-05-06 18:18:27.646435759 +0200
++++ patched/crontab.c	2010-05-06 18:18:28.216436280 +0200
 @@ -46,7 +46,6 @@
  
  #define NHEADER_LINES 3
@@ -170,10 +170,10 @@ Index: work/crontab.c
  	if (rename(tn, n)) {
  		fprintf(stderr, "%s: error renaming %s to %s\n",
  			ProgramName, tn, n);
-Index: work/cron.h
+Index: patched/cron.h
 ===================================================================
---- work.orig/cron.h	2010-04-11 16:51:06.168070307 +0200
-+++ work/cron.h	2010-04-11 16:51:11.736945494 +0200
+--- patched.orig/cron.h	2010-05-06 18:18:23.394435942 +0200
++++ patched/cron.h	2010-05-06 18:18:28.216436280 +0200
 @@ -66,8 +66,8 @@
  #define	OK_EXIT		0	/* exit() with this is considered 'normal' */
  #define	MAX_FNAME	100	/* max length of internally generated fn */
@@ -185,10 +185,10 @@ Index: work/cron.h
  #define	MAX_UNAME	20	/* max length of username, should be overkill */
  #define	ROOT_UID	0	/* don't change this, it really must be root */
  #define	ROOT_USER	"root"	/* ditto */
-Index: work/env.c
+Index: patched/env.c
 ===================================================================
---- work.orig/env.c	2010-04-11 16:51:10.635070375 +0200
-+++ work/env.c	2010-04-11 16:51:11.737945309 +0200
+--- patched.orig/env.c	2010-05-06 18:18:27.645727100 +0200
++++ patched/env.c	2010-05-06 18:18:28.216436280 +0200
 @@ -140,15 +140,17 @@
  {
  	long	filepos;
@@ -218,10 +218,10 @@ Index: work/env.c
  	(void) sprintf(envstr, "%s=%s", name, val);
  	Debug(DPARS, ("load_env, <%s> <%s> -> <%s>\n", name, val, envstr))
  	return (TRUE);
-Index: work/do_command.c
+Index: patched/do_command.c
 ===================================================================
---- work.orig/do_command.c	2010-04-11 16:51:07.144945403 +0200
-+++ work/do_command.c	2010-04-11 16:51:11.737945309 +0200
+--- patched.orig/do_command.c	2010-05-06 18:18:24.458435579 +0200
++++ patched/do_command.c	2010-05-06 18:18:28.216436280 +0200
 @@ -367,8 +367,8 @@
  				auto char	hostname[MAXHOSTNAMELEN];
  
@@ -242,10 +242,10 @@ Index: work/do_command.c
  			"mailed %d byte%s of output but got status 0x%04x\n",
  					bytes, (bytes==1)?"":"s",
  					status);
-Index: work/entry.c
+Index: patched/entry.c
 ===================================================================
---- work.orig/entry.c	2010-04-11 16:51:10.636070170 +0200
-+++ work/entry.c	2010-04-11 16:51:11.737945309 +0200
+--- patched.orig/entry.c	2010-05-06 18:18:27.646435759 +0200
++++ patched/entry.c	2010-05-06 18:18:28.217435826 +0200
 @@ -256,7 +256,7 @@
  		goto eof;
  	}
@@ -282,10 +282,10 @@ Index: work/entry.c
  	if ((tenvp = env_set(e->envp, envstr))) {
  		e->envp = tenvp;
  	} else {
-Index: work/misc.c
+Index: patched/misc.c
 ===================================================================
---- work.orig/misc.c	2010-04-11 16:51:10.635070375 +0200
-+++ work/misc.c	2010-04-11 16:51:11.738945269 +0200
+--- patched.orig/misc.c	2010-05-06 18:18:27.646435759 +0200
++++ patched/misc.c	2010-05-06 18:18:28.217435826 +0200
 @@ -263,11 +263,11 @@
  		char	buf[MAX_TEMPSTR];
  		int	fd, otherpid;
@@ -372,10 +372,10 @@ Index: work/misc.c
  		       DowNames[tm->tm_wday],
  		       tm->tm_mday,
  		       MonthNames[tm->tm_mon],
-Index: work/database.c
+Index: patched/database.c
 ===================================================================
---- work.orig/database.c	2010-04-11 16:51:04.630070265 +0200
-+++ work/database.c	2010-04-11 16:51:11.738945269 +0200
+--- patched.orig/database.c	2010-05-06 18:18:22.672435408 +0200
++++ patched/database.c	2010-05-06 18:18:28.217435826 +0200
 @@ -124,7 +124,7 @@
  			continue;
  

@@ -6,10 +6,10 @@ Nevertheless, Tomi Miettinen's advice in #18333 of not SETing and all but
 instead using sockets should be taken into consideration.
 
 Bug-Debian: http://bugs.debian.org/18333
-Index: work/crontab.c
+Index: patched/crontab.c
 ===================================================================
---- work.orig/crontab.c	2010-04-11 16:52:57.615945205 +0200
-+++ work/crontab.c	2010-04-11 16:53:16.233945322 +0200
+--- patched.orig/crontab.c	2010-05-06 18:18:44.880437493 +0200
++++ patched/crontab.c	2010-05-06 18:18:52.595435667 +0200
 @@ -108,7 +108,6 @@
  	setlinebuf(stderr);
  #endif
@@ -167,10 +167,10 @@ Index: work/crontab.c
  	return (0);
  }
  
-Index: work/database.c
+Index: patched/database.c
 ===================================================================
---- work.orig/database.c	2010-04-11 16:53:04.261945298 +0200
-+++ work/database.c	2010-04-11 16:53:16.233945322 +0200
+--- patched.orig/database.c	2010-05-06 18:18:49.631436001 +0200
++++ patched/database.c	2010-05-06 18:18:52.595435667 +0200
 @@ -24,7 +24,9 @@
  
  
@@ -181,7 +181,7 @@ Index: work/database.c
  #include <sys/stat.h>
  #include <sys/file.h>
  
-@@ -337,18 +339,66 @@
+@@ -337,18 +339,77 @@
  		goto next_crontab;
  	}
  
@@ -223,7 +223,7 @@ Index: work/database.c
 +		log_it(fname, getpid(), "LSTAT FAILED", tabname);
 +		goto next_crontab;
 +            }
-+            if (statbuf->st_uid != ROOT_UID) {
++            if (S_ISLNK(statbuf->st_mode) && statbuf->st_uid != ROOT_UID) {
 +                log_it(fname, getpid(), "WRONG SYMLINK OWNER", tabname);
 +		goto next_crontab;
 +            }
@@ -243,6 +243,17 @@ Index: work/database.c
 +                log_it(fname, getpid(), "WRONG FILE OWNER", tabname);
 +		goto next_crontab;
 +            }
++            /* Check to make sure that the crontab is writable only by root */
++            if ((statbuf->st_mode & S_IWGRP) || (statbuf->st_mode & S_IWOTH))  {
++                log_it(fname, getpid(), "WRONG INODE INFO", tabname);
++		goto next_crontab;
++            }
++            /* Technically, we should also check whether the parent dir is
++ 	     * writable, and so on. This would only make proper sense for
++ 	     * regular files; we can't realistically check all possible
++ 	     * security issues resulting from symlinks. We'll just assume that
++ 	     * root will handle responsible when creating them.
++	     */
 +        }
 +        /*
 +         * The link count check is not sufficient (the owner may
@@ -252,3 +263,115 @@ Index: work/database.c
  	Debug(DLOAD, ("\t%s:", fname))
  	u = find_user(old_db, fname);
  	if (u != NULL) {
+Index: patched/misc.c
+===================================================================
+--- patched.orig/misc.c	2010-05-06 18:18:51.875560985 +0200
++++ patched/misc.c	2010-05-06 18:18:52.595435667 +0200
+@@ -35,6 +35,7 @@
+ #include <errno.h>
+ #include <string.h>
+ #include <fcntl.h>
++#include <grp.h>
+ #if defined(SYSLOG)
+ # include <syslog.h>
+ #endif
+@@ -191,18 +192,29 @@
+ set_cron_cwd()
+ {
+ 	struct stat	sb;
+-
++	mode_t		um;
++	struct group	*gr;
++	
+ 	/* first check for CRONDIR ("/var/cron" or some such)
+ 	 */
+ 	if (stat(CRONDIR, &sb) < OK && errno == ENOENT) {
+ 		perror(CRONDIR);
+-		if (OK == mkdir(CRONDIR, 0700)) {
++
++		/* crontab(1) running SGID crontab shouldn't attempt to create
++		 * directories */
++		if (getuid() != 0 )
++			exit(ERROR_EXIT);
++
++		um = umask(000);
++		if (OK == mkdir(CRONDIR, CRONDIR_MODE)) {
+ 			fprintf(stderr, "%s: created\n", CRONDIR);
+ 			stat(CRONDIR, &sb);
+ 		} else {
+-			fprintf(stderr, "%s: mkdir: %s\n", CRONDIR, strerror(errno));
++			fprintf(stderr, "%s: mkdir: %s\n", CRONDIR,
++				strerror(errno));
+ 			exit(ERROR_EXIT);
+ 		}
++		(void) umask(um);
+ 	}
+ 	if (!(sb.st_mode & S_IFDIR)) {
+ 		fprintf(stderr, "'%s' is not a directory, bailing out.\n",
+@@ -218,11 +230,33 @@
+ 	 */
+ 	if (stat(SPOOL_DIR, &sb) < OK && errno == ENOENT) {
+ 		perror(SPOOL_DIR);
+-		if (OK == mkdir(SPOOL_DIR, 0700)) {
++
++		/* crontab(1) running SGID crontab shouldn't attempt to create
++		 * directories */
++		if (getuid() != 0 )
++			exit(ERROR_EXIT);
++
++		um = umask(000);
++		if (OK == mkdir(SPOOL_DIR, SPOOL_DIR_MODE)) {
+ 			fprintf(stderr, "%s: created\n", SPOOL_DIR);
+-			stat(SPOOL_DIR, &sb);
+ 		} else {
+-			fprintf(stderr, "%s: mkdir: %s\n", SPOOL_DIR, strerror(errno));
++			fprintf(stderr, "%s: mkdir: %s\n", SPOOL_DIR,
++				strerror(errno));
++			exit(ERROR_EXIT);
++		}
++		(void) umask(um);
++
++		if (!(gr = getgrnam(SPOOL_DIR_GROUP))) {
++			fprintf(stderr, "%s: getgrnam: %s\n", SPOOL_DIR,
++				strerror(errno));
++			exit(ERROR_EXIT);
++		}
++		if (OK == chown(SPOOL_DIR, -1, gr->gr_gid)) {
++			fprintf(stderr, "%s: chowned\n", SPOOL_DIR);
++				stat(SPOOL_DIR, &sb);
++		} else {
++			fprintf(stderr, "%s: chown: %s\n", SPOOL_DIR,
++			strerror(errno));
+ 			exit(ERROR_EXIT);
+ 		}
+ 	}
+Index: patched/pathnames.h
+===================================================================
+--- patched.orig/pathnames.h	2010-05-06 18:18:50.298436009 +0200
++++ patched/pathnames.h	2010-05-06 18:18:52.595435667 +0200
+@@ -93,3 +93,25 @@
+ #ifndef _PATH_DEFPATH_ROOT
+ # define _PATH_DEFPATH_ROOT "/usr/sbin:/usr/bin:/sbin:/bin"
+ #endif
++
++
++#ifdef DEBIAN
++#ifndef CRONDIR_MODE
++			/* Create mode for CRONDIR; must be in sync with
++			 * packaging
++			 */
++#define CRONDIR_MODE 0755
++#endif
++#ifndef SPOOL_DIR_MODE
++			/* Create mode for SPOOL_DIR; must be in sync with
++			 * packaging
++			 */
++#define SPOOL_DIR_MODE 01730
++#endif
++#ifndef SPOOL_DIR_GROUP
++			/* Chown SPOOL_DIR to this group (needed by Debian's
++			 * SGID crontab feature)
++			 */ 
++#define SPOOL_DIR_GROUP "crontab"
++#endif
++#endif

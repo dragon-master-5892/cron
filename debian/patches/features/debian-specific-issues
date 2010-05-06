@@ -7,10 +7,10 @@ IMPORTANT NOTE: These appear to be *very* bogus and should be inspected
 further, so:
 
 NOT Acked
-Index: work/misc.c
+Index: patched/misc.c
 ===================================================================
---- work.orig/misc.c	2010-04-11 16:51:44.023070650 +0200
-+++ work/misc.c	2010-04-11 16:51:52.958070256 +0200
+--- patched.orig/misc.c	2010-05-06 18:18:37.114561029 +0200
++++ patched/misc.c	2010-05-06 18:18:44.201560954 +0200
 @@ -667,7 +667,7 @@
  #endif /*MAIL_DATE*/
  
@@ -20,10 +20,10 @@ Index: work/misc.c
  static int save_euid;
  int swap_uids() { save_euid = geteuid(); return seteuid(getuid()); }
  int swap_uids_back() { return seteuid(save_euid); }
-Index: work/do_command.c
+Index: patched/do_command.c
 ===================================================================
---- work.orig/do_command.c	2010-04-11 16:51:38.353945222 +0200
-+++ work/do_command.c	2010-04-11 16:51:52.958070256 +0200
+--- patched.orig/do_command.c	2010-05-06 18:18:33.012435990 +0200
++++ patched/do_command.c	2010-05-06 18:18:44.201560954 +0200
 @@ -117,7 +117,11 @@
  	 * use wait() explictly.  so we have to disable the signal (which
  	 * was inherited from the parent).

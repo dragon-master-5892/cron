@@ -2,10 +2,10 @@ Subject: Set a tight umask when ediing a crontab
 Last-Update: 2010-04-11
 
 When editing a crontab, set the umask to 077.
-Index: work/crontab.c
+Index: patched/crontab.c
 ===================================================================
---- work.orig/crontab.c	2010-04-11 16:51:40.175070216 +0200
-+++ work/crontab.c	2010-04-11 16:51:44.767945484 +0200
+--- patched.orig/crontab.c	2010-05-06 18:18:34.351435790 +0200
++++ patched/crontab.c	2010-05-06 18:18:37.766435855 +0200
 @@ -318,6 +318,7 @@
  	time_t		mtime;
  	WAIT_T		waiter;

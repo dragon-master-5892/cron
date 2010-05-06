@@ -2,12 +2,13 @@ Subject: Debian paths and commands
 Last-Update: 2010-04-11
 
 User pathnames and commands specific to the Debian platform.
+TODO: _PATH_DEFPATH_ROOT does not appear to be used (see cron.c)
 
 Bug-Debian: http://bugs.debian.org/482284
-Index: work/pathnames.h
+Index: patched/pathnames.h
 ===================================================================
---- work.orig/pathnames.h	2010-04-11 16:51:04.630070265 +0200
-+++ work/pathnames.h	2010-04-11 16:52:59.628069964 +0200
+--- patched.orig/pathnames.h	2010-05-06 18:18:22.673435429 +0200
++++ patched/pathnames.h	2010-05-06 18:18:46.636435718 +0200
 @@ -28,7 +28,7 @@
  			 * to; SPOOL_DIR, ALLOW_FILE, DENY_FILE, and LOG_FILE
  			 * are all relative to this directory.
@@ -68,10 +69,10 @@ Index: work/pathnames.h
 +#ifndef _PATH_DEFPATH_ROOT
 +# define _PATH_DEFPATH_ROOT "/usr/sbin:/usr/bin:/sbin:/bin"
 +#endif
-Index: work/misc.c
+Index: patched/misc.c
 ===================================================================
---- work.orig/misc.c	2010-04-11 16:51:52.958070256 +0200
-+++ work/misc.c	2010-04-11 16:52:59.628069964 +0200
+--- patched.orig/misc.c	2010-05-06 18:18:44.201560954 +0200
++++ patched/misc.c	2010-05-06 18:18:46.637435837 +0200
 @@ -234,7 +234,7 @@
  }
  

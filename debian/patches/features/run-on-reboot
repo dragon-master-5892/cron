@@ -7,10 +7,10 @@ http://bugs.debian.org/74762
 http://bugs.debian.org/77563
 
 Acked-by: Christian Kastner <debian@kvr.at>
-Index: work/cron.c
+Index: patched/cron.c
 ===================================================================
---- work.orig/cron.c	2010-04-11 16:53:06.953946715 +0200
-+++ work/cron.c	2010-04-11 16:53:23.097945170 +0200
+--- patched.orig/cron.c	2010-05-06 18:18:51.095435790 +0200
++++ patched/cron.c	2010-05-06 18:18:53.954560978 +0200
 @@ -255,6 +255,10 @@
  	}
  }

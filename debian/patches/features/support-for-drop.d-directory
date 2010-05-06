@@ -8,10 +8,10 @@ numerous features, such as:
     * Security concerns
 
 Bug-Debian: http://bugs.debian.org/171587
-Index: work/database.c
+Index: patched/database.c
 ===================================================================
---- work.orig/database.c	2010-04-11 16:53:03.000070342 +0200
-+++ work/database.c	2010-04-11 16:53:04.261945298 +0200
+--- patched.orig/database.c	2010-05-06 18:18:48.838561166 +0200
++++ patched/database.c	2010-05-06 18:18:49.631436001 +0200
 @@ -46,18 +46,27 @@
  static	void		process_crontab __P((char *, char *, char *,
  					     struct stat *,
@@ -187,7 +187,7 @@ Index: work/database.c
  		/* file doesn't have a user in passwd file.
  		 */
  		if (strncmp(fname, "tmp.", 4)) {
-@@ -274,3 +387,55 @@
+@@ -274,3 +387,56 @@
  		close(crontab_fd);
  	}
  }
@@ -202,7 +202,8 @@ Index: work/database.c
 +   names, originally GPL, but relicensed to cron license per e-mail of
 +   27 September 2003. I've changed it to do regcomp() only once. */
 +
-+int valid_name(char *filename)
++static int
++valid_name(char *filename)
 +{
 +  static regex_t hierre, tradre, excsre, classicalre;
 +  static int donere = 0;
@@ -243,10 +244,10 @@ Index: work/database.c
 +}
 +
 +#endif
-Index: work/pathnames.h
+Index: patched/pathnames.h
 ===================================================================
---- work.orig/pathnames.h	2010-04-11 16:52:59.628069964 +0200
-+++ work/pathnames.h	2010-04-11 16:53:04.261945298 +0200
+--- patched.orig/pathnames.h	2010-05-06 18:18:46.636435718 +0200
++++ patched/pathnames.h	2010-05-06 18:18:49.631436001 +0200
 @@ -67,7 +67,10 @@
  
  			/* 4.3BSD-style crontab */
@@ -259,10 +260,10 @@ Index: work/pathnames.h
  			/* what editor to use if no EDITOR or VISUAL
  			 * environment variable specified.
  			 */
-Index: work/cron.h
+Index: patched/cron.h
 ===================================================================
---- work.orig/cron.h	2010-04-11 16:53:03.000070342 +0200
-+++ work/cron.h	2010-04-11 16:53:04.261945298 +0200
+--- patched.orig/cron.h	2010-05-06 18:18:48.838561166 +0200
++++ patched/cron.h	2010-05-06 18:18:49.631436001 +0200
 @@ -188,7 +188,11 @@
  
  typedef	struct _cron_db {
@@ -293,10 +294,10 @@ Index: work/cron.h
  extern	int	LineNumber;
  extern	time_t	TargetTime;
  # if DEBUGGING
-Index: work/cron.c
+Index: patched/cron.c
 ===================================================================
---- work.orig/cron.c	2010-04-11 16:52:57.615945205 +0200
-+++ work/cron.c	2010-04-11 16:53:04.262945280 +0200
+--- patched.orig/cron.c	2010-05-06 18:18:44.880437493 +0200
++++ patched/cron.c	2010-05-06 18:18:49.632435697 +0200
 @@ -131,7 +131,11 @@
  	acquire_daemonlock(0);
  	database.head = NULL;

@@ -4,10 +4,10 @@ The fixes/* directory shouldn't contain any Debian-specific fixes, only common
 ones. Unfortunately, this approach fails without patching the Makefile, simply
 because the original source (cron 3.0) was release in 1993, and certain things
 such as POSIX are considered a "feature".
-Index: work/Makefile
+Index: patched/Makefile
 ===================================================================
---- work.orig/Makefile	2010-04-11 16:49:40.596945331 +0200
-+++ work/Makefile	2010-04-11 16:51:03.362070545 +0200
+--- patched.orig/Makefile	2010-05-06 18:18:16.350561149 +0200
++++ patched/Makefile	2010-05-06 18:18:21.821436206 +0200
 @@ -57,28 +57,32 @@
  #<<need getopt()>>
  LIBS		=

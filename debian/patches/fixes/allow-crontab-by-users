@@ -4,10 +4,10 @@ Last-Update: 2010-04-11
 Remove a bug denying non-privileged users crontab(1).
 
 Debian-Bug: http://bugs.debian.org/8702
-Index: work/crontab.c
+Index: patched/crontab.c
 ===================================================================
---- work.orig/crontab.c	2010-04-11 16:51:13.381945544 +0200
-+++ work/crontab.c	2010-04-11 16:51:15.596945363 +0200
+--- patched.orig/crontab.c	2010-05-06 18:18:28.844435899 +0200
++++ patched/crontab.c	2010-05-06 18:18:30.213560954 +0200
 @@ -156,18 +156,19 @@
  				usage("bad debug option");
  			break;

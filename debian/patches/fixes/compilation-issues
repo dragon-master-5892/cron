@@ -4,10 +4,10 @@ Last-Update: 2010-04-11
 Resolve issues related to compilation (Makefile, etc).
 
 
-Index: work/crontab.c
+Index: patched/crontab.c
 ===================================================================
---- work.orig/crontab.c	2010-04-11 16:51:50.263945362 +0200
-+++ work/crontab.c	2010-04-11 16:51:52.141945287 +0200
+--- patched.orig/crontab.c	2010-05-06 18:18:41.972560882 +0200
++++ patched/crontab.c	2010-05-06 18:18:43.421561039 +0200
 @@ -137,6 +137,12 @@
  	case opt_replace:	if (replace_cmd() < 0)
  					exitstatus = ERROR_EXIT;

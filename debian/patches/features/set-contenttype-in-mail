@@ -6,10 +6,10 @@ if available.
 
 Bug-Debian: http://bugs.debian.org/338051
 Bug-Debian: http://bugs.debian.org/309150
-Index: work/cron.c
+Index: patched/cron.c
 ===================================================================
---- work.orig/cron.c	2010-04-11 16:53:31.061070326 +0200
-+++ work/cron.c	2010-04-11 16:53:32.143070608 +0200
+--- patched.orig/cron.c	2010-05-06 18:18:53.954560978 +0200
++++ patched/cron.c	2010-05-06 18:18:54.665561020 +0200
 @@ -63,6 +63,7 @@
  	char	*argv[];
  {
@@ -38,10 +38,10 @@ Index: work/cron.c
  	/* if there are no debug flags turned on, fork as a daemon should.
  	 */
  # if DEBUGGING
-Index: work/cron.h
+Index: patched/cron.h
 ===================================================================
---- work.orig/cron.h	2010-04-11 16:53:31.067070586 +0200
-+++ work/cron.h	2010-04-11 16:53:32.143070608 +0200
+--- patched.orig/cron.h	2010-05-06 18:18:51.094436073 +0200
++++ patched/cron.h	2010-05-06 18:18:54.665561020 +0200
 @@ -292,6 +292,8 @@
  
  int     lsbsysinit_mode;
@@ -59,10 +59,10 @@ Index: work/cron.h
  # if DEBUGGING
  extern	int	DebugFlags;
  extern	char	*DebugFlagNames[];
-Index: work/externs.h
+Index: patched/externs.h
 ===================================================================
---- work.orig/externs.h	2010-04-11 16:53:31.078070432 +0200
-+++ work/externs.h	2010-04-11 16:53:32.143070608 +0200
+--- patched.orig/externs.h	2010-05-06 18:18:22.672435408 +0200
++++ patched/externs.h	2010-05-06 18:18:54.665561020 +0200
 @@ -26,6 +26,11 @@
  # define WAIT_IS_INT 1
  extern char *tzname[2];
@@ -75,10 +75,10 @@ Index: work/externs.h
  #endif
  
  #if defined(UNIXPC)
-Index: work/do_command.c
+Index: patched/do_command.c
 ===================================================================
---- work.orig/do_command.c	2010-04-11 16:53:31.072070283 +0200
-+++ work/do_command.c	2010-04-11 16:53:32.144070376 +0200
+--- patched.orig/do_command.c	2010-05-06 18:18:51.094436073 +0200
++++ patched/do_command.c	2010-05-06 18:18:54.665561020 +0200
 @@ -486,8 +486,12 @@
  
  			if (mailto) {

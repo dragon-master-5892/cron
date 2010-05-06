@@ -3,7 +3,9 @@ fixes/general-platform-issues
 fixes/missing-or-broken-defs-and-decls
 fixes/general-coding-errors
 fixes/limit-args-for-commands
+fixes/crontab-file-parsing
 fixes/crontab-entry-parsing
+fixes/crontab-time-parsing
 fixes/memory-management-issues
 fixes/protect-against-buffer-overflows
 fixes/correct-use-of-error-messages
@@ -46,7 +48,13 @@ features/control-header-output
 features/confirm-crontab-deletion
 features/add-helpmsg-to-new-crontab
 features/option-log-completed-jobs
+features/mailcmd-dont-timeout
+features/dont-fail-on-missing-MTA
 features/no-argument-is-stdin
+features/dont-die-on-missing-dirs
+features/crontab-refuse-eof-without-nl
+features/recover-from-broken-symlinks
+features/backport-envparser
 other/changes-to-upstream-README
 other/changes-to-cron-8
 other/changes-to-crontab-1

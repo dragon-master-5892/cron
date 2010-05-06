@@ -1,9 +1,9 @@
 Subject: Limit the maximum number of arguments to commands
 Last-Update: 2010-04-11
-Index: work/popen.c
+Index: patched/popen.c
 ===================================================================
---- work.orig/popen.c	2010-04-11 16:51:07.144945403 +0200
-+++ work/popen.c	2010-04-11 16:51:09.113945526 +0200
+--- patched.orig/popen.c	2010-05-06 18:18:24.458435579 +0200
++++ patched/popen.c	2010-05-06 18:18:25.171561124 +0200
 @@ -36,6 +36,7 @@
  #endif
  

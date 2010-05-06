@@ -1,8 +1,8 @@
-Index: work/do_command.c
+Index: patched/do_command.c
 ===================================================================
---- work.orig/do_command.c	2010-04-11 16:54:19.149945448 +0200
-+++ work/do_command.c	2010-04-11 16:54:26.029945372 +0200
-@@ -335,6 +335,13 @@
+--- patched.orig/do_command.c	2010-05-06 18:18:59.713435868 +0200
++++ patched/do_command.c	2010-05-06 18:19:06.789435772 +0200
+@@ -349,6 +349,13 @@
  				_exit(OK_EXIT);
  			}
  # endif /*DEBUGGING*/

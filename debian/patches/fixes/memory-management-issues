@@ -9,10 +9,10 @@ Three kinds of fixes:
      because of the close way they are all tied together.
 
 Acked-by: Christian Kastner <debian@kvr.at>
-Index: work/compat.c
+Index: patched/compat.c
 ===================================================================
---- work.orig/compat.c	2010-04-11 16:51:07.143945423 +0200
-+++ work/compat.c	2010-04-11 16:51:10.634070591 +0200
+--- patched.orig/compat.c	2010-05-06 18:18:24.437560974 +0200
++++ patched/compat.c	2010-05-06 18:18:27.645727100 +0200
 @@ -53,7 +53,10 @@
  {
  	char	*temp;
@@ -25,10 +25,10 @@ Index: work/compat.c
  	(void) strcpy(temp, str);
  	return temp;
  }
-Index: work/env.c
+Index: patched/env.c
 ===================================================================
---- work.orig/env.c	2010-04-11 16:51:07.144945403 +0200
-+++ work/env.c	2010-04-11 16:51:10.635070375 +0200
+--- patched.orig/env.c	2010-05-06 18:18:24.458435579 +0200
++++ patched/env.c	2010-05-06 18:18:27.645727100 +0200
 @@ -28,7 +28,8 @@
  {
  	register char	**p = (char **) malloc(sizeof(char **));
@@ -89,10 +89,10 @@ Index: work/env.c
  	return (p);
  }
  
-Index: work/job.c
+Index: patched/job.c
 ===================================================================
---- work.orig/job.c	2010-04-11 16:49:29.260945374 +0200
-+++ work/job.c	2010-04-11 16:51:10.635070375 +0200
+--- patched.orig/job.c	2010-05-06 18:18:15.622435978 +0200
++++ patched/job.c	2010-05-06 18:18:27.645727100 +0200
 @@ -45,7 +45,8 @@
  		if (j->e == e && j->u == u) { return; }
  
@@ -103,10 +103,10 @@ Index: work/job.c
  	j->next = (job*) NULL;
  	j->e = e;
  	j->u = u;
-Index: work/misc.c
+Index: patched/misc.c
 ===================================================================
---- work.orig/misc.c	2010-04-11 16:51:07.144945403 +0200
-+++ work/misc.c	2010-04-11 16:51:10.635070375 +0200
+--- patched.orig/misc.c	2010-05-06 18:18:24.458435579 +0200
++++ patched/misc.c	2010-05-06 18:18:27.646435759 +0200
 @@ -479,7 +479,12 @@
  		     + strlen(event)
  		     + strlen(detail)
@@ -131,10 +131,10 @@ Index: work/misc.c
  
  	return dst;
  }
-Index: work/user.c
+Index: patched/user.c
 ===================================================================
---- work.orig/user.c	2010-04-11 16:49:29.272945446 +0200
-+++ work/user.c	2010-04-11 16:51:10.635070375 +0200
+--- patched.orig/user.c	2010-05-06 18:18:25.803561007 +0200
++++ patched/user.c	2010-05-06 18:18:27.646435759 +0200
 @@ -52,7 +52,7 @@
  	user	*u;
  	entry	*e;
@@ -173,7 +173,7 @@ Index: work/user.c
  
  	/*
  	 * load the crontab
-@@ -89,7 +100,13 @@
+@@ -98,7 +109,13 @@
  			}
  			break;
  		case TRUE:
@@ -187,11 +187,11 @@ Index: work/user.c
 +			}
  			break;
  		}
- 	}
-Index: work/entry.c
+ 	} while (status >= OK);
+Index: patched/entry.c
 ===================================================================
---- work.orig/entry.c	2010-04-11 16:51:09.811070282 +0200
-+++ work/entry.c	2010-04-11 16:51:10.636070170 +0200
+--- patched.orig/entry.c	2010-05-06 18:18:27.017560712 +0200
++++ patched/entry.c	2010-05-06 18:18:27.646435759 +0200
 @@ -91,6 +91,7 @@
  	int	ch;
  	char	cmd[MAX_COMMAND];
@@ -260,7 +260,7 @@ Index: work/entry.c
  #endif
  
  	Debug(DPARS, ("load_entry()...about to parse command\n"))
-@@ -288,7 +317,10 @@
+@@ -292,7 +321,10 @@
  
  	/* got the command in the 'cmd' string; save it in *e.
  	 */
@@ -272,7 +272,7 @@ Index: work/entry.c
  
  	Debug(DPARS, ("load_entry()...returning successfully\n"))
  
-@@ -297,6 +329,10 @@
+@@ -301,6 +333,10 @@
  	return e;
  
   eof:
@@ -283,10 +283,10 @@ Index: work/entry.c
  	free(e);
  	if (ecode != e_none && error_func)
  		(*error_func)(ecodes[(int)ecode]);
-Index: work/crontab.c
+Index: patched/crontab.c
 ===================================================================
---- work.orig/crontab.c	2010-04-11 16:51:07.144945403 +0200
-+++ work/crontab.c	2010-04-11 16:51:10.636070170 +0200
+--- patched.orig/crontab.c	2010-05-06 18:18:24.437560974 +0200
++++ patched/crontab.c	2010-05-06 18:18:27.646435759 +0200
 @@ -497,6 +497,10 @@
  	time_t	now = time(NULL);
  	char	**envp = env_init();

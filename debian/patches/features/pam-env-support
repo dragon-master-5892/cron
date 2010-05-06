@@ -11,10 +11,10 @@ somewhere.
 
 Bug-Debian: http://bugs.debian.org/203737
 Bug-Debian: http://bugs.debian.org/511684
-Index: work/do_command.c
+Index: patched/do_command.c
 ===================================================================
---- work.orig/do_command.c	2010-04-11 16:53:01.081070249 +0200
-+++ work/do_command.c	2010-04-11 16:53:02.020945442 +0200
+--- patched.orig/do_command.c	2010-05-06 18:18:47.437435738 +0200
++++ patched/do_command.c	2010-05-06 18:18:48.182560885 +0200
 @@ -46,6 +46,31 @@
  static void		child_process __P((entry *, user *)),
  			do_univ __P((user *));
@@ -47,7 +47,7 @@ Index: work/do_command.c
  
  void
  do_command(e, u)
-@@ -294,8 +319,8 @@
+@@ -296,8 +321,8 @@
  		/* exec the command.
  		 */
  		{
@@ -58,7 +58,7 @@ Index: work/do_command.c
  # if DEBUGGING
  			if (DebugFlags & DTEST) {
  				fprintf(stderr,
-@@ -305,7 +330,7 @@
+@@ -307,7 +332,7 @@
  				_exit(OK_EXIT);
  			}
  # endif /*DEBUGGING*/

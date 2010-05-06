@@ -9,10 +9,10 @@ Bug-Debian: http://bugs.debian.org/64382
 Bug-Debian: http://bugs.debian.org/50240
 
 Acked-by: Christian Kastner <debian@kvr.at>
-Index: work/externs.h
+Index: patched/externs.h
 ===================================================================
---- work.orig/externs.h	2010-04-11 16:49:40.561945304 +0200
-+++ work/externs.h	2010-04-11 16:51:04.629070387 +0200
+--- patched.orig/externs.h	2010-05-06 18:18:16.268435775 +0200
++++ patched/externs.h	2010-05-06 18:18:22.672435408 +0200
 @@ -20,6 +20,7 @@
  # include <unistd.h>
  # include <string.h>
@@ -29,10 +29,10 @@ Index: work/externs.h
  # define SIG_T	void
  # define TIME_T	long
  # define PID_T int
-Index: work/cron.c
+Index: patched/cron.c
 ===================================================================
---- work.orig/cron.c	2010-04-11 16:49:40.544945608 +0200
-+++ work/cron.c	2010-04-11 16:51:04.629070387 +0200
+--- patched.orig/cron.c	2010-05-06 18:18:16.252435886 +0200
++++ patched/cron.c	2010-05-06 18:18:22.672435408 +0200
 @@ -24,7 +24,7 @@
  
  
@@ -42,10 +42,10 @@ Index: work/cron.c
  #if SYS_TIME_H
  # include <sys/time.h>
  #else
-Index: work/popen.c
+Index: patched/popen.c
 ===================================================================
---- work.orig/popen.c	2010-04-11 16:49:40.573945736 +0200
-+++ work/popen.c	2010-04-11 16:51:04.629070387 +0200
+--- patched.orig/popen.c	2010-05-06 18:18:16.279435871 +0200
++++ patched/popen.c	2010-05-06 18:18:22.672435408 +0200
 @@ -29,7 +29,11 @@
  #endif /* not lint */
  
@@ -59,10 +59,10 @@ Index: work/popen.c
  
  
  #define WANT_GLOBBING 0
-Index: work/do_command.c
+Index: patched/do_command.c
 ===================================================================
---- work.orig/do_command.c	2010-04-11 16:49:40.556945629 +0200
-+++ work/do_command.c	2010-04-11 16:51:04.630070265 +0200
+--- patched.orig/do_command.c	2010-05-06 18:18:16.263436081 +0200
++++ patched/do_command.c	2010-05-06 18:18:22.672435408 +0200
 @@ -21,7 +21,8 @@
  
  
@@ -82,10 +82,10 @@ Index: work/do_command.c
  		initgroups(env_get("LOGNAME", e->envp), e->gid);
  # endif
  		setuid(e->uid);		/* we aren't root after this... */
-Index: work/database.c
+Index: patched/database.c
 ===================================================================
---- work.orig/database.c	2010-04-11 16:49:40.549945330 +0200
-+++ work/database.c	2010-04-11 16:51:04.630070265 +0200
+--- patched.orig/database.c	2010-05-06 18:18:16.257436063 +0200
++++ patched/database.c	2010-05-06 18:18:22.672435408 +0200
 @@ -28,9 +28,20 @@
  #include <sys/stat.h>
  #include <sys/file.h>
@@ -117,10 +117,10 @@ Index: work/database.c
  
  		/* avoid file names beginning with ".".  this is good
  		 * because we would otherwise waste two guaranteed calls
-Index: work/compat.h
+Index: patched/compat.h
 ===================================================================
---- work.orig/compat.h	2010-04-11 16:49:40.538945629 +0200
-+++ work/compat.h	2010-04-11 16:51:04.630070265 +0200
+--- patched.orig/compat.h	2010-05-06 18:18:16.247436070 +0200
++++ patched/compat.h	2010-05-06 18:18:22.672435408 +0200
 @@ -62,8 +62,8 @@
  #endif
  
@@ -179,10 +179,10 @@ Index: work/compat.h
  # define SYS_TIME_H 1
  #else
  # define SYS_TIME_H 0
-Index: work/pathnames.h
+Index: patched/pathnames.h
 ===================================================================
---- work.orig/pathnames.h	2010-04-11 16:49:40.566945588 +0200
-+++ work/pathnames.h	2010-04-11 16:51:04.630070265 +0200
+--- patched.orig/pathnames.h	2010-05-06 18:18:16.273435823 +0200
++++ patched/pathnames.h	2010-05-06 18:18:22.673435429 +0200
 @@ -19,7 +19,7 @@
   * $Id: pathnames.h,v 1.3 1994/01/15 20:43:43 vixie Exp $
   */

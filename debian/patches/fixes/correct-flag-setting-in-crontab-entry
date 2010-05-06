@@ -10,10 +10,10 @@ Bug-Debian: http://bugs.debian.org/84727
 Bug-Debian: http://bugs.debian.org/150591
 
 Acked-by: Christian Kastner <debian@kvr.at>
-Index: work/entry.c
+Index: patched/entry.c
 ===================================================================
---- work.orig/entry.c	2010-04-11 16:51:11.737945309 +0200
-+++ work/entry.c	2010-04-11 16:51:41.102070610 +0200
+--- patched.orig/entry.c	2010-05-06 18:18:28.217435826 +0200
++++ patched/entry.c	2010-05-06 18:18:35.043561126 +0200
 @@ -130,18 +130,21 @@
  			bit_set(e->dom, 0);
  			bit_set(e->month, 0);

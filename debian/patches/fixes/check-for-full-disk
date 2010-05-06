@@ -6,10 +6,10 @@ Raise an error if we couldn't write the crontab to disk.
 Debian-Bug: http://bugs.debian.org/110612
 
 Acked-by: Christian Kastner <debian@kvr.at>
-Index: work/crontab.c
+Index: patched/crontab.c
 ===================================================================
---- work.orig/crontab.c	2010-04-11 16:51:47.647945605 +0200
-+++ work/crontab.c	2010-04-11 16:51:48.455070395 +0200
+--- patched.orig/crontab.c	2010-05-06 18:18:39.796561016 +0200
++++ patched/crontab.c	2010-05-06 18:18:40.501560966 +0200
 @@ -596,19 +596,17 @@
  	Set_LineNum(1)
  	while (EOF != (ch = get_char(NewCrontab)))

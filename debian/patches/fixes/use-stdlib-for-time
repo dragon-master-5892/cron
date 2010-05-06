@@ -4,10 +4,10 @@ Last-Update: 2010-04-11
 Use standard library functions for time stuff
 
 Acked-by: Christian Kastner <debian@kvr.at>
-Index: work/misc.c
+Index: patched/misc.c
 ===================================================================
---- work.orig/misc.c	2010-04-11 16:51:13.381945544 +0200
-+++ work/misc.c	2010-04-11 16:51:44.023070650 +0200
+--- patched.orig/misc.c	2010-05-06 18:18:28.844435899 +0200
++++ patched/misc.c	2010-05-06 18:18:37.114561029 +0200
 @@ -632,26 +632,36 @@
  
  

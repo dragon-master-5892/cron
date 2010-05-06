@@ -8,10 +8,10 @@ http://bugs.debian.org/8499
 http://bugs.debian.org/217836
 http://bugs.debian.org/458123
 http://bugs.debian.org/474157
-Index: work/cron.h
+Index: patched/cron.h
 ===================================================================
---- work.orig/cron.h	2010-04-11 16:53:04.261945298 +0200
-+++ work/cron.h	2010-04-11 16:53:06.952945291 +0200
+--- patched.orig/cron.h	2010-05-06 18:18:49.631436001 +0200
++++ patched/cron.h	2010-05-06 18:18:51.094436073 +0200
 @@ -40,6 +40,13 @@
  #include "config.h"
  #include "externs.h"
@@ -80,10 +80,10 @@ Index: work/cron.h
  # if DEBUGGING
  extern	int	DebugFlags;
  extern	char	*DebugFlagNames[];
-Index: work/entry.c
+Index: patched/entry.c
 ===================================================================
---- work.orig/entry.c	2010-04-11 16:53:05.900070297 +0200
-+++ work/entry.c	2010-04-11 16:53:06.952945291 +0200
+--- patched.orig/entry.c	2010-05-06 18:18:35.745561147 +0200
++++ patched/entry.c	2010-05-06 18:18:51.094436073 +0200
 @@ -157,6 +157,7 @@
  			bit_nset(e->dom, 0, (LAST_DOM-FIRST_DOM+1));
  			bit_nset(e->month, 0, (LAST_MONTH-FIRST_MONTH+1));
@@ -110,10 +110,10 @@ Index: work/entry.c
  		ch = get_list(e->hour, FIRST_HOUR, LAST_HOUR,
  			      PPC_NULL, ch, file);
  		if (ch == EOF) {
-Index: work/do_command.c
+Index: patched/do_command.c
 ===================================================================
---- work.orig/do_command.c	2010-04-11 16:53:05.900070297 +0200
-+++ work/do_command.c	2010-04-11 16:53:06.953946715 +0200
+--- patched.orig/do_command.c	2010-05-06 18:18:50.325296679 +0200
++++ patched/do_command.c	2010-05-06 18:18:51.094436073 +0200
 @@ -503,7 +503,7 @@
  					e->cmd);
  # if defined(MAIL_DATE)
@@ -123,10 +123,10 @@ Index: work/do_command.c
  # endif /* MAIL_DATE */
  				for (env = e->envp;  *env;  env++)
  					fprintf(mail, "X-Cron-Env: <%s>\n",
-Index: work/cron.c
+Index: patched/cron.c
 ===================================================================
---- work.orig/cron.c	2010-04-11 16:53:04.262945280 +0200
-+++ work/cron.c	2010-04-11 16:53:06.953946715 +0200
+--- patched.orig/cron.c	2010-05-06 18:18:49.632435697 +0200
++++ patched/cron.c	2010-05-06 18:18:51.095435790 +0200
 @@ -25,20 +25,15 @@
  
  #include "cron.h"
@@ -429,10 +429,10 @@ Index: work/cron.c
  }
  
  
-Index: work/misc.c
+Index: patched/misc.c
 ===================================================================
---- work.orig/misc.c	2010-04-11 16:53:05.899070403 +0200
-+++ work/misc.c	2010-04-11 16:53:06.953946715 +0200
+--- patched.orig/misc.c	2010-05-06 18:18:50.298436009 +0200
++++ patched/misc.c	2010-05-06 18:18:51.095435790 +0200
 @@ -651,8 +651,9 @@
  	struct tm *tm = localtime(&t);
  	char *qmark;

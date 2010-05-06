@@ -10,10 +10,10 @@ entry, eg:
 make sense. Not that it makes much sense this way, either...
 
 NOT Acked
-Index: work/entry.c
+Index: patched/entry.c
 ===================================================================
---- work.orig/entry.c	2010-04-11 16:51:41.102070610 +0200
-+++ work/entry.c	2010-04-11 16:51:42.132070362 +0200
+--- patched.orig/entry.c	2010-05-06 18:18:35.043561126 +0200
++++ patched/entry.c	2010-05-06 18:18:35.745561147 +0200
 @@ -246,6 +246,9 @@
  			goto eof;
  		}

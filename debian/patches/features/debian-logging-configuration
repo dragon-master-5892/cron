@@ -5,10 +5,14 @@ Tweak logging to Debian. Among other (smaller) things:
   * Log to syslog only
   * Log broken system crontabs (user crontabs are checked by crontab(1))
   * Log messages added where Debian considered them nice-to-have
-Index: work/misc.c
+
+Bug-Debian: http://bugs.debian.org/76625
+
+Acked-by: Christian Kastner <debian@kvr.at>
+Index: patched/misc.c
 ===================================================================
---- work.orig/misc.c	2010-04-11 16:52:59.628069964 +0200
-+++ work/misc.c	2010-04-11 16:53:05.899070403 +0200
+--- patched.orig/misc.c	2010-05-06 18:18:46.637435837 +0200
++++ patched/misc.c	2010-05-06 18:18:50.298436009 +0200
 @@ -281,7 +281,8 @@
  			log_it("CRON", getpid(), "DEATH", buf);
  			exit(ERROR_EXIT);
@@ -99,10 +103,10 @@ Index: work/misc.c
  }
  
  
-Index: work/pathnames.h
+Index: patched/pathnames.h
 ===================================================================
---- work.orig/pathnames.h	2010-04-11 16:53:04.261945298 +0200
-+++ work/pathnames.h	2010-04-11 16:53:05.899070403 +0200
+--- patched.orig/pathnames.h	2010-05-06 18:18:49.631436001 +0200
++++ patched/pathnames.h	2010-05-06 18:18:50.298436009 +0200
 @@ -54,7 +54,7 @@
  #define	ALLOW_FILE	"allow"		/*-*/
  #define DENY_FILE	"deny"		/*-*/
@@ -112,10 +116,10 @@ Index: work/pathnames.h
  
  			/* where should the daemon stick its PID?
  			 */
-Index: work/do_command.c
+Index: patched/do_command.c
 ===================================================================
---- work.orig/do_command.c	2010-04-11 16:53:03.000070342 +0200
-+++ work/do_command.c	2010-04-11 16:53:05.900070297 +0200
+--- patched.orig/do_command.c	2010-05-06 18:18:48.877435845 +0200
++++ patched/do_command.c	2010-05-06 18:18:50.325296679 +0200
 @@ -257,9 +257,7 @@
  
  		/* that's the last thing we'll log.  close the log files.
@@ -127,10 +131,10 @@ Index: work/do_command.c
  
  		/* get new pgrp, void tty, etc.
  		 */
-Index: work/user.c
+Index: patched/user.c
 ===================================================================
---- work.orig/user.c	2010-04-11 16:53:03.007070251 +0200
-+++ work/user.c	2010-04-11 16:53:05.900070297 +0200
+--- patched.orig/user.c	2010-05-06 18:18:48.877435845 +0200
++++ patched/user.c	2010-05-06 18:18:50.325435826 +0200
 @@ -23,8 +23,11 @@
   */
  
@@ -176,8 +180,8 @@ Index: work/user.c
  void
  free_user(u)
  	user	*u;
-@@ -218,7 +247,13 @@
- 			u = NULL;
+@@ -230,12 +259,21 @@
+ 			}
  			goto done;
  		case FALSE:
 +#ifdef DEBIAN
@@ -190,15 +194,11 @@ Index: work/user.c
  			if (e) {
  				e->next = u->crontab;
  				u->crontab = e;
-Index: work/entry.c
-===================================================================
---- work.orig/entry.c	2010-04-11 16:51:42.132070362 +0200
-+++ work/entry.c	2010-04-11 16:53:05.900070297 +0200
-@@ -318,6 +318,7 @@
- 	 */
- 	if (ch == EOF) {
- 		ecode = e_cmd;
-+                log_it("CRON",getpid(),"DEBUG","detected early eof");
- 		goto eof;
- 	}
- 
+ 			} else {
+ 				/* stop processing on syntax error */
++				log_it(u->name, getpid(), "ERROR", "Syntax "
++					"error, this crontab file will be "
++					"ignored"); 
+ 				free_user(u);
+ 				u = NULL;
+ 				goto done;

@@ -8,10 +8,10 @@ reason why an operation failed. Thanks to Justin Pryzby for the patch.
 Debian-Bug: http://bugs.debian/org/470587
 
 Acked-by: Christian Kastner <debian@kvr.at>
-Index: work/do_command.c
+Index: patched/do_command.c
 ===================================================================
---- work.orig/do_command.c	2010-04-11 16:51:11.737945309 +0200
-+++ work/do_command.c	2010-04-11 16:51:13.380945211 +0200
+--- patched.orig/do_command.c	2010-05-06 18:18:28.216436280 +0200
++++ patched/do_command.c	2010-05-06 18:18:28.844435899 +0200
 @@ -229,8 +229,7 @@
  			}
  # endif /*DEBUGGING*/
@@ -22,10 +22,10 @@ Index: work/do_command.c
  			_exit(ERROR_EXIT);
  		}
  		break;
-Index: work/misc.c
+Index: patched/misc.c
 ===================================================================
---- work.orig/misc.c	2010-04-11 16:51:11.738945269 +0200
-+++ work/misc.c	2010-04-11 16:51:13.381945544 +0200
+--- patched.orig/misc.c	2010-05-06 18:18:28.217435826 +0200
++++ patched/misc.c	2010-05-06 18:18:28.844435899 +0200
 @@ -200,8 +200,7 @@
  			fprintf(stderr, "%s: created\n", CRONDIR);
  			stat(CRONDIR, &sb);
@@ -68,10 +68,10 @@ Index: work/misc.c
  		} else {
  			(void) fcntl(LogFD, F_SETFD, 1);
  		}
-Index: work/crontab.c
+Index: patched/crontab.c
 ===================================================================
---- work.orig/crontab.c	2010-04-11 16:51:11.736945494 +0200
-+++ work/crontab.c	2010-04-11 16:51:13.381945544 +0200
+--- patched.orig/crontab.c	2010-05-06 18:18:28.216436280 +0200
++++ patched/crontab.c	2010-05-06 18:18:28.844435899 +0200
 @@ -256,10 +256,11 @@
  	log_it(RealUser, Pid, "LIST", User);
  	(void) snprintf(n, MAX_FNAME, CRON_TAB(User));

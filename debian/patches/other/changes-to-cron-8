@@ -1,13 +1,13 @@
-Index: work/cron.8
+Index: patched/cron.8
 ===================================================================
---- work.orig/cron.8	2010-04-11 16:49:26.254070544 +0200
-+++ work/cron.8	2010-04-11 16:54:23.167070332 +0200
-@@ -17,28 +17,84 @@
+--- patched.orig/cron.8	2010-05-06 18:17:51.496436204 +0200
++++ patched/cron.8	2010-05-06 18:19:04.696435830 +0200
+@@ -17,28 +17,87 @@
  .\" 
  .\" $Id: cron.8,v 2.2 1993/12/28 08:34:43 vixie Exp $
  .\" 
 -.TH CRON 8 "20 December 1993"
-+.TH CRON 8 "31 October 2006"
++.TH CRON 8 "19 April 2010"
  .UC 4
  .SH NAME
  cron \- daemon to execute scheduled commands (Vixie Cron)
@@ -92,6 +92,9 @@ Index: work/cron.8
 +monitored for changes. In general, the admin should not use /etc/cron.d/,
 +but use the standard system crontab /etc/crontab.
 +
++In contrast to the spool area, files in /etc/cron.d may be symlinks, provided
++that both the symlink and the file it points to are owned by root.
++
 +.I cron
 +then wakes up every minute, examining all stored crontabs, checking
 +each command to see if it should be run in the current minute.  When
@@ -103,7 +106,7 @@ Index: work/cron.8
  .PP
  Additionally,
  .I cron
-@@ -51,9 +107,48 @@
+@@ -51,9 +110,48 @@
  changed.  Thus
  .I cron
  need not be restarted whenever a crontab file is modified.  Note that the

@@ -9,10 +9,10 @@ different error message).
 Bug-Debian: http://bugs.debian.org/505288
 
 Acked-by: Christian Kastner <debian@kvr.at>
-Index: work/crontab.c
+Index: patched/crontab.c
 ===================================================================
---- work.orig/crontab.c	2010-04-11 16:51:39.204945391 +0200
-+++ work/crontab.c	2010-04-11 16:51:40.175070216 +0200
+--- patched.orig/crontab.c	2010-05-06 18:18:33.711435964 +0200
++++ patched/crontab.c	2010-05-06 18:18:34.351435790 +0200
 @@ -105,11 +105,19 @@
  	set_cron_uid();
  	set_cron_cwd();

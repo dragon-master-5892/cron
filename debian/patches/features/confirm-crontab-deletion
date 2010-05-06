@@ -7,10 +7,10 @@ Add the ability to request confirmation before deleting a crontab.
 Bug-Debian: http://bugs.debian.org/513379
 
 Acked-by: Christian Kastner <debian@kvr.at>
-Index: work/crontab.c
+Index: patched/crontab.c
 ===================================================================
---- work.orig/crontab.c	2010-04-11 16:53:41.817945320 +0200
-+++ work/crontab.c	2010-04-11 16:53:48.993945261 +0200
+--- patched.orig/crontab.c	2010-05-06 18:18:56.391036364 +0200
++++ patched/crontab.c	2010-05-06 18:18:57.090560587 +0200
 @@ -60,6 +60,7 @@
  static	char		Directory[MAX_FNAME];
  static	FILE		*NewCrontab = NULL;

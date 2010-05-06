@@ -2,10 +2,10 @@ Subject: Properly process escapes in commands
 Last-Update: 2010-04-11
 
 Certain escape sequence are not handled correctly.
-Index: work/do_command.c
+Index: patched/do_command.c
 ===================================================================
---- work.orig/do_command.c	2010-04-11 16:51:36.445945307 +0200
-+++ work/do_command.c	2010-04-11 16:51:38.353945222 +0200
+--- patched.orig/do_command.c	2010-05-06 18:18:31.634435779 +0200
++++ patched/do_command.c	2010-05-06 18:18:33.012435990 +0200
 @@ -138,13 +138,21 @@
  	 * command, and subsequent characters are the additional input to
  	 * the command.  Subsequent %'s will be transformed into newlines,

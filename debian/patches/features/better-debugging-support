@@ -2,10 +2,10 @@ Subject: Better debugging support
 Last-Update: 2010-04-11
 
 Extend debugging options, etc...
-Index: work/Makefile
+Index: patched/Makefile
 ===================================================================
---- work.orig/Makefile	2010-04-11 16:51:58.595945307 +0200
-+++ work/Makefile	2010-04-11 16:52:57.614945561 +0200
+--- patched.orig/Makefile	2010-05-06 18:18:21.821436206 +0200
++++ patched/Makefile	2010-05-06 18:18:44.879435811 +0200
 @@ -71,9 +71,10 @@
  #<<want to use a nonstandard CC?>>
  #CC		=	vcc
@@ -19,10 +19,10 @@ Index: work/Makefile
  #(SGI IRIX systems need this)
  #DEFS		=	-D_BSD_SIGNALS -Dconst=
  #<<the name of the BSD-like install program>>
-Index: work/config.h
+Index: patched/config.h
 ===================================================================
---- work.orig/config.h	2010-04-11 16:51:58.600945651 +0200
-+++ work/config.h	2010-04-11 16:52:57.615945205 +0200
+--- patched.orig/config.h	2010-05-06 18:18:31.635435778 +0200
++++ patched/config.h	2010-05-06 18:18:44.880437493 +0200
 @@ -29,6 +29,7 @@
   */
  
@@ -31,10 +31,10 @@ Index: work/config.h
  #define DEBUGGING 1	/* 1 or 0 -- do you want debugging code built in? */
  #endif
  
-Index: work/cron.c
+Index: patched/cron.c
 ===================================================================
---- work.orig/cron.c	2010-04-11 16:51:58.605945581 +0200
-+++ work/cron.c	2010-04-11 16:52:57.615945205 +0200
+--- patched.orig/cron.c	2010-05-06 18:18:38.503560917 +0200
++++ patched/cron.c	2010-05-06 18:18:44.880437493 +0200
 @@ -48,7 +48,16 @@
  
  static void
@@ -53,10 +53,10 @@ Index: work/cron.c
  	exit(ERROR_EXIT);
  }
  
-Index: work/crontab.c
+Index: patched/crontab.c
 ===================================================================
---- work.orig/crontab.c	2010-04-11 16:51:58.612945343 +0200
-+++ work/crontab.c	2010-04-11 16:52:57.615945205 +0200
+--- patched.orig/crontab.c	2010-05-06 18:18:43.421561039 +0200
++++ patched/crontab.c	2010-05-06 18:18:44.880437493 +0200
 @@ -148,6 +148,12 @@
  	/*NOTREACHED*/
  }

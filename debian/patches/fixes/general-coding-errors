@@ -7,10 +7,10 @@ typos etc. Creating separate patches for them would be overkill.
 Bug-Debian: http://bugs.debian.org/53735
 
 Acked-by: Christian Kastner <debian@kvr.at>
-Index: work/compat.c
+Index: patched/compat.c
 ===================================================================
---- work.orig/compat.c	2010-04-11 16:49:30.036945262 +0200
-+++ work/compat.c	2010-04-11 16:51:07.143945423 +0200
+--- patched.orig/compat.c	2010-05-06 18:18:16.073435740 +0200
++++ patched/compat.c	2010-05-06 18:18:24.437560974 +0200
 @@ -227,7 +227,7 @@
  		return -1;
  	}
@@ -20,10 +20,10 @@ Index: work/compat.c
  	return putenv(tmp);	/* intentionally orphan 'tmp' storage */
  }
  #endif
-Index: work/crontab.c
+Index: patched/crontab.c
 ===================================================================
---- work.orig/crontab.c	2010-04-11 16:49:30.042945632 +0200
-+++ work/crontab.c	2010-04-11 16:51:07.144945403 +0200
+--- patched.orig/crontab.c	2010-05-06 18:18:16.078436032 +0200
++++ patched/crontab.c	2010-05-06 18:18:24.437560974 +0200
 @@ -57,7 +57,7 @@
  static	PID_T		Pid;
  static	char		User[MAX_UNAME], RealUser[MAX_UNAME];
@@ -51,6 +51,15 @@ Index: work/crontab.c
  				perror("swapping uids back");
  				exit(ERROR_EXIT);
  			}
+@@ -453,7 +453,7 @@
+ 		break;
+ 	case -1:
+ 		for (;;) {
+-			printf("Do you want to retry the same edit? ");
++			printf("Do you want to retry the same edit? (y/n) ");
+ 			fflush(stdout);
+ 			q[0] = '\0';
+ 			(void) fgets(q, sizeof q, stdin);
 @@ -473,7 +473,8 @@
  			ProgramName, Filename);
  		goto done;
@@ -70,10 +79,10 @@ Index: work/crontab.c
  		fclose(tmp);  unlink(tn);
  		return (-2);
  	}
-Index: work/misc.c
+Index: patched/misc.c
 ===================================================================
---- work.orig/misc.c	2010-04-11 16:49:30.058945228 +0200
-+++ work/misc.c	2010-04-11 16:51:07.144945403 +0200
+--- patched.orig/misc.c	2010-05-06 18:18:16.094435737 +0200
++++ patched/misc.c	2010-05-06 18:18:24.458435579 +0200
 @@ -308,7 +308,7 @@
  
  	ch = getc(file);
@@ -101,10 +110,10 @@ Index: work/misc.c
  	}
  #endif
  }
-Index: work/env.c
+Index: patched/env.c
 ===================================================================
---- work.orig/env.c	2010-04-11 16:49:30.053945541 +0200
-+++ work/env.c	2010-04-11 16:51:07.144945403 +0200
+--- patched.orig/env.c	2010-05-06 18:18:16.088435734 +0200
++++ patched/env.c	2010-05-06 18:18:24.458435579 +0200
 @@ -39,6 +39,9 @@
  {
  	char	**p;
@@ -124,10 +133,10 @@ Index: work/env.c
  		if (!(q = strchr(p, '=')))
  			continue;
  		if ((q - p) == len && !strncmp(p, name, len))
-Index: work/popen.c
+Index: patched/popen.c
 ===================================================================
---- work.orig/popen.c	2010-04-11 16:51:04.629070387 +0200
-+++ work/popen.c	2010-04-11 16:51:07.144945403 +0200
+--- patched.orig/popen.c	2010-05-06 18:18:22.672435408 +0200
++++ patched/popen.c	2010-05-06 18:18:24.458435579 +0200
 @@ -62,7 +62,7 @@
  	extern char **glob(), **copyblk();
  #endif
@@ -137,10 +146,10 @@ Index: work/popen.c
  		return(NULL);
  
  	if (!pids) {
-Index: work/do_command.c
+Index: patched/do_command.c
 ===================================================================
---- work.orig/do_command.c	2010-04-11 16:51:04.630070265 +0200
-+++ work/do_command.c	2010-04-11 16:51:07.144945403 +0200
+--- patched.orig/do_command.c	2010-05-06 18:18:22.672435408 +0200
++++ patched/do_command.c	2010-05-06 18:18:24.458435579 +0200
 @@ -331,7 +331,7 @@
  		register int	ch = getc(in);
  

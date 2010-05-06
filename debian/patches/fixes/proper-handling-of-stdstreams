@@ -9,10 +9,10 @@ Debian-Bug: http://bugs.debian.org/23231
 Debian-Bug: http://bugs.debian.org/30653
 
 Acked-by: Christian Kastner <debian@kvr.at>
-Index: work/cron.c
+Index: patched/cron.c
 ===================================================================
---- work.orig/cron.c	2010-04-11 16:51:04.629070387 +0200
-+++ work/cron.c	2010-04-11 16:51:14.512945505 +0200
+--- patched.orig/cron.c	2010-05-06 18:18:22.672435408 +0200
++++ patched/cron.c	2010-05-06 18:18:29.548561115 +0200
 @@ -31,6 +31,8 @@
  # include <time.h>
  #endif
@@ -46,10 +46,10 @@ Index: work/cron.c
  			break;
  		default:
  			/* parent process should just die */
-Index: work/do_command.c
+Index: patched/do_command.c
 ===================================================================
---- work.orig/do_command.c	2010-04-11 16:51:13.380945211 +0200
-+++ work/do_command.c	2010-04-11 16:51:14.512945505 +0200
+--- patched.orig/do_command.c	2010-05-06 18:18:28.844435899 +0200
++++ patched/do_command.c	2010-05-06 18:18:29.548561115 +0200
 @@ -189,9 +189,12 @@
  		/* grandchild process.  make std{in,out} be the ends of
  		 * pipes opened by our daddy; make stderr go to stdout.

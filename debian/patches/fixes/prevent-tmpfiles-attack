@@ -7,10 +7,10 @@ additional security measures.
 
 IMPORTANT NOTE for Debian: most of this patch will get replaced by a
 Debian-specific solution (see features/*).
-Index: work/crontab.c
+Index: patched/crontab.c
 ===================================================================
---- work.orig/crontab.c	2010-04-11 16:51:46.668070244 +0200
-+++ work/crontab.c	2010-04-11 16:51:47.647945605 +0200
+--- patched.orig/crontab.c	2010-05-06 18:18:39.119435834 +0200
++++ patched/crontab.c	2010-05-06 18:18:39.796561016 +0200
 @@ -144,6 +144,7 @@
  	char	*argv[];
  {

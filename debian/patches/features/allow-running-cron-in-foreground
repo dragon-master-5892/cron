@@ -6,10 +6,10 @@ Allow running cron in foreground if one wishes to do so.
 Bug-Debian: http://bugs.debian.org/108492
 
 Acked-by: Christian Kastner <debian@kvr.at>
-Index: work/cron.c
+Index: patched/cron.c
 ===================================================================
---- work.orig/cron.c	2010-04-11 16:53:32.143070608 +0200
-+++ work/cron.c	2010-04-11 16:53:36.923070411 +0200
+--- patched.orig/cron.c	2010-05-06 18:18:54.665561020 +0200
++++ patched/cron.c	2010-05-06 18:18:55.651562056 +0200
 @@ -117,7 +117,7 @@
  	if (0) {
  # endif
@@ -37,10 +37,10 @@ Index: work/cron.c
  		case 'x':
  			if (!set_debug_flags(optarg))
  				usage();
-Index: work/cron.h
+Index: patched/cron.h
 ===================================================================
---- work.orig/cron.h	2010-04-11 16:53:32.143070608 +0200
-+++ work/cron.h	2010-04-11 16:53:36.924070345 +0200
+--- patched.orig/cron.h	2010-05-06 18:18:54.665561020 +0200
++++ patched/cron.h	2010-05-06 18:18:55.651562056 +0200
 @@ -290,6 +290,7 @@
  time_min clockTime;
  static long GMToff;

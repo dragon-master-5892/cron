@@ -7,10 +7,10 @@ not cause fatal errors.
 Bug-Debian: http://bugs.debian.org/148809
 
 Acked-by: Christian Kastner <debian@kvr.at>
-Index: work/crontab.c
+Index: patched/crontab.c
 ===================================================================
---- work.orig/crontab.c	2010-04-11 16:51:15.596945363 +0200
-+++ work/crontab.c	2010-04-11 16:51:39.204945391 +0200
+--- patched.orig/crontab.c	2010-05-06 18:18:30.213560954 +0200
++++ patched/crontab.c	2010-05-06 18:18:33.711435964 +0200
 @@ -388,8 +388,12 @@
  	}
  	mtime = statbuf.st_mtime;
