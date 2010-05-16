@@ -1,3 +1,19 @@
+cron (3.0pl1-111) unstable; urgency=low
+
+  [ Christian Kastner ]
+  * debian/cron.init:
+    - When both /etc/environment and /etc/default/locale contain locale
+    information, warn that variables from /etc/environment will be ignored.
+    Closes: #543895, #580942
+    - Add autofs and NIS+ to Should-Starts, because especially NIS+ must be run
+    before cron, if present. Closes: #511757
+    - init script should be stopped in runlevel 0 and 6, too
+  [ Javier Fernandez-Sanguino ]
+  * do_command.c: Revert change so that mails are not sent if MAILTO
+    is null. Closes: #580938
+
+ -- Javier Fernandez-Sanguino Pen~a <jfs@debian.org>  Sun, 16 May 2010 15:16:24 +0200
+
 cron (3.0pl1-110) unstable; urgency=medium
   [ Christian Kastner ]
   * user.c
