@@ -510,8 +510,8 @@ child_process(e, u)
 
 	Debug(DPROC|DEXT, ("[%d] got %ld bytes data from grandchild tmpfile\n",
 				getpid(), (long) pos))
-	if (pos == 0 && status == 0)
-		return;
+	if (pos == 0)
+		goto mail_finished;
 
 	// get name of recipient.
 	if (mailto == NULL)
@@ -589,15 +589,6 @@ child_process(e, u)
 		fprintf(mail, "X-Cron-Env: <%s>\n",
 				*env);
 	fputc('\n', mail);
-
-	if (WIFEXITED(status) && WEXITSTATUS(status)) {
-		status = WEXITSTATUS(status);
-		fprintf(mail, "command failed with exit status %d\n\n", status);
-	} else if (WIFSIGNALED(status)) {
-		fprintf(mail, "command terminated by signal %d%s\n\n",
-				WTERMSIG(status),
-				WCOREDUMP(status)?", dumped core":"");
-	}
 
 // Append the actual output of the child to the mail
 	
