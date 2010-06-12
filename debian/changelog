@@ -1,3 +1,12 @@
+cron (3.0pl1-113) unstable; urgency=medium
+
+  [ Christian Kastner ]
+  * debian/postinst:
+    - Now that permissions and ownership of crontabs are changed unconditionally,
+      do not attempt to chown user crontabs if none are present. Closes: #585636
+
+ -- Christian Kastner <debian@kvr.at>  Sat, 12 Jun 2010 18:25:59 +0200
+
 cron (3.0pl1-112) unstable; urgency=low
 
   [ Christian Kastner ]
