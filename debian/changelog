@@ -40,6 +40,9 @@ cron (3.0pl1-112) unstable; urgency=low
   * debian/REFS:
     - Summary of links to relevant development threads; re-added for
       informational purposes.
+  [ Javier Fernandez-Sanguino ]
+  * debian/cron.init:
+    - Fix typo (Closes: #585399)
 
  -- Christian Kastner <debian@kvr.at>  Thu, 10 Jun 2010 15:21:39 +0200
 
