@@ -43,7 +43,7 @@ cd $crondir/crontabs
 set +e
 ls -1 |  xargs -r -n 1 --replace=xxx  chown 'xxx:crontab' 'xxx'
 set -e
-ls -1 | xargs chmod 600
+ls -1 | xargs -r -n 1 chmod 600
 if [ -x /etc/init.d/cron ]; then
 	if [ -x /usr/sbin/invoke-rc.d ] ; then
 	       invoke-rc.d cron start
