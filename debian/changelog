@@ -1,4 +1,4 @@
-cron (3.0pl1-128) unstable; urgency=medium
+cron (3.0pl1-127+deb8u1) jessie; urgency=medium
 
   * d/cron.service: Use KillMode=process to kill only the daemon.
     The default of KillMode=control-group kills all the processes in the control
