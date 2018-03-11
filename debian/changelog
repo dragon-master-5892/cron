@@ -1,7 +1,8 @@
 cron (3.0pl1-128+deb9u2) stretch; urgency=medium
 
-  * Make sure cron is started last and stopped first, with patch provided by
-    Harald Dunkel (Closes: #767016)
+  * debian/cron.init, debian/cron.service: Make sure cron is started last and
+    stopped first, with patch provided by Harald Dunkel 
+   (Closes: #767016, #801384, #783665) (LP: #1593317)
 
  -- Javier Fernández-Sanguino Peña <jfs@debian.org>  Sun, 11 Mar 2018 22:32:18 +0100
 
