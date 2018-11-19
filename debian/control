@@ -5,11 +5,10 @@ Maintainer: Javier Fernández-Sanguino Peña <jfs@debian.org>
 Uploaders: Christian Kastner <ckk@debian.org>
 Standards-Version: 3.9.8
 Build-Depends:
-    debhelper (>= 9),
+    debhelper (>= 9.20160709),
     libpam0g-dev,
     libselinux1-dev [linux-any],
-    libaudit-dev [linux-any],
-    debhelper (>= 9.20160709)
+    libaudit-dev [linux-any]
 Homepage: http://ftp.isc.org/isc/cron/
 Vcs-Git: https://anonscm.debian.org/git/pkg-cron/pkg-cron.git
 Vcs-Browser: http://anonscm.debian.org/cgit/pkg-cron/pkg-cron.git
