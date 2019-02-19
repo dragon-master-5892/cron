@@ -5,7 +5,7 @@ Maintainer: Javier Fernández-Sanguino Peña <jfs@debian.org>
 Uploaders: Christian Kastner <ckk@debian.org>
 Standards-Version: 3.9.8
 Build-Depends:
-    debhelper-compat (= 9),
+    debhelper-compat (= 12),
     libpam0g-dev,
     libselinux1-dev [linux-any],
     libaudit-dev [linux-any]
