@@ -71,7 +71,3 @@ override_dh_install:
 	install -m 644 debian/placeholder debian/cron/etc/cron.daily/.placeholder
 	install -m 644 debian/placeholder debian/cron/etc/cron.weekly/.placeholder
 	install -m 644 debian/placeholder debian/cron/etc/cron.monthly/.placeholder
-
-
-override_dh_compress:
-	dh_compress -Xexamples
