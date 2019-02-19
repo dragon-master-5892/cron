@@ -16,8 +16,6 @@ Vcs-Browser: https://salsa.debian.org/debian/cron
 
 Package: cron
 Architecture: any
-Pre-Depends:
-    dpkg (>= 1.16.1)
 Depends:
     ${shlibs:Depends},
     ${misc:Depends},
@@ -32,8 +30,6 @@ Suggests:
     anacron (>=2.0-1),
     logrotate,
     checksecurity
-Breaks:
-    dpkg (<< 1.15.4)
 Provides: cron-daemon
 Description: process scheduling daemon
  The cron daemon is a background process that runs particular programs at
