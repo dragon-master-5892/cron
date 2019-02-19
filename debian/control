@@ -10,7 +10,7 @@ Build-Depends:
     libselinux1-dev [linux-any],
     libaudit-dev [linux-any]
 Rules-Requires-Root: no
-Homepage: http://ftp.isc.org/isc/cron/
+Homepage: https://ftp.isc.org/isc/cron/
 Vcs-Git: https://salsa.debian.org/debian/cron.git
 Vcs-Browser: https://salsa.debian.org/debian/cron
 
