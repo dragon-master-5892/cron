@@ -25,7 +25,7 @@ Depends:
     lsb-base (>= 3.0-10),
     libpam-runtime (>= 1.0.1-11)
 Recommends:
-    exim4 | postfix | mail-transport-agent
+    default-mta | mail-transport-agent
 Suggests:
     anacron (>= 2.0-1),
     logrotate,
