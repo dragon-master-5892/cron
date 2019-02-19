@@ -1,6 +1,6 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: vixie-cron
-Ustream-Contact: Paul Vixie <paul@vix.com>
+Upstream-Contact: Paul Vixie <paul@vix.com>
 Source:
  The original source for this package could be obtained from 
  ftp://ftp.vix.com/pub/vixie/cron-3.0, although that link appears to have gone
