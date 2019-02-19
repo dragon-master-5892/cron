@@ -27,7 +27,7 @@ Depends:
 Recommends:
     exim4 | postfix | mail-transport-agent
 Suggests:
-    anacron (>=2.0-1),
+    anacron (>= 2.0-1),
     logrotate,
     checksecurity
 Provides: cron-daemon
