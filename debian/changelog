@@ -1,3 +1,54 @@
+cron (3.0pl1-131) unstable; urgency=medium
+
+  [ Boyuan Yang ]
+  * debian/control:
+    - Merge duplicated build-dependency entry for debhelper
+    - Update Vcs-* fields and use git repo under Salsa Debian group
+      (Closes: #913484)
+    - Add dependency to sensible-utils (Closes: #913483)
+  * debian/rules: Do not explicitly invoke dpkg-architecture for architecture
+    variables. Instead we are now using /usr/share/dpkg/architecture.mk to
+    provide them
+
+  [ Bjarni Ingi Gislason ]
+  * crontab.1: Some format fixes in the manual. (Closes: #893576)
+
+  [ Christian Kastner ]
+  * d/control:
+    - Switch Build-Depends from debhelper to debhelper-compat
+    - Add Rules-Requires-Root: no
+      We don't need (fake)root for building the package
+    - Drop ancient dpkg Pre-Depends and Breaks
+      The versioned dependencies are older than oldoldstable
+    - Bump debhelper compatibility level to 12
+    - Switch to https in Homepage field
+    - Bump Standards-Version to 4.3.0
+    - binary package cron:
+      + Add Pre-Depends: ${misc:Pre-Depends} for init-system-helpers
+      + Switch cron MTA Recommends to default-mta | mail-transport-agent
+        Recommend these virtual packages rather than specific MTAs
+      + Move unqualified debhelper control files to from * to cron.*
+  * Remove now obsolete d/compat
+  * d/rules:
+    - systemd sequence has been removed in compatibility level 11
+    - Drop override_dh_compress
+      Examples are no longer compressed in compatibility level 12
+  * d/copyright:
+    - Switch URL to official MRCF 1.0 policy
+    - Ustream-Contact -> Upstream-Contact
+  * Remove ancient cruft from maintainer scripts
+    This cruft dealt with conffile tasks from before oldoldstable. As we don't
+    provide a direct upgrade path from older releases, this is just maintenance
+    overhead
+  * Drop empty preinst maintainer script, as a result of the cruft removal
+  * d/watch
+    - Update to format version 4
+    - Switch to https
+  * Remove trailing whitespace from changelog
+  * Remove trailing whitespace from debian/control
+
+ -- Christian Kastner <ckk@debian.org>  Wed, 20 Feb 2019 17:44:49 +0100
+
 cron (3.0pl1-130) unstable; urgency=medium
 
   * debian/postinst: Do not do check if /var/spool/cron/crontabs if empty
