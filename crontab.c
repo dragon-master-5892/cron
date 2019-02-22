@@ -597,7 +597,7 @@ edit_cmd() {
 "# \n"
 "# To define the time you can provide concrete values for\n"
 "# minute (m), hour (h), day of month (dom), month (mon),\n"
-"# and day of week (dow) or use '*' in these fields (for 'any')."
+"# and day of week (dow) or use '*' in these fields (for 'any').\n"
 "# \n"
 "# Notice that tasks will be started based on the cron's system\n"
 "# daemon's notion of time and timezones.\n"
