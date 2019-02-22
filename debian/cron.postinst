@@ -33,11 +33,10 @@ if [ -d $crondir/crontabs ] ; then
     for tab_name in *
     do
         [ "$tab_name" = "*" ] && continue
-        tab_type=`stat -c '%F' "$tab_name"`
         tab_links=`stat -c '%h' "$tab_name"`
         tab_owner=`stat -c '%U' "$tab_name"`
 
-        if [ "$tab_type" != "regular file" -a "$tab_type" != "regular empty file" ]
+        if [ ! -f "$tab_name" ]
         then
             echo "Warning: $tab_name is not a regular file!"
             continue
@@ -45,7 +44,7 @@ if [ -d $crondir/crontabs ] ; then
         then
             echo "Warning: $tab_name has more than one hard link!"
             continue
-        elif [ "$tab_name" != "$tab_owner" ]
+        elif [ "$tab_owner" != "$tab_name" ]
         then
             echo "Warning: $tab_name name differs from owner $tab_owner!"
             continue
