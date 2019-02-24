@@ -1,3 +1,16 @@
+cron (3.0pl1-132) unstable; urgency=medium
+
+  [ Christian Kastner ]
+  * postinst: Properly test for regular file
+    cron.postinst checked for a regular file by parsing the stat output,
+    instead of simply relying on test(1)
+  * Mark package cron as Multi-Arch: foreign (Closes: #878363)
+
+  [ Stéphane Blondon ]
+  * Add forgotten '\n' to a line in the crontab header (Closes: #898119)
+
+ -- Christian Kastner <ckk@debian.org>  Sun, 24 Feb 2019 21:56:40 +0100
+
 cron (3.0pl1-131) unstable; urgency=medium
 
   [ Boyuan Yang ]
