@@ -57,8 +57,8 @@ INCLUDE		=	-I.
 #<<need getopt()>>
 LIBS		= $(PAM_LIBS) $(SELINUX_LIBS) $(AUDIT_LIBS)
 #<<optimize or debug?>>
-OPTIM		=	-O2
-#OPTIM		=	-g
+#OPTIM		=	-O
+OPTIM		=	-g
 #<<ATT or BSD or POSIX?>>
 # (ATT untested)
 #COMPAT		=	-DATT
@@ -79,11 +79,9 @@ DEFS = -DDEBIAN -DUSE_SIGCHLD $(DEBUG_DEFS) $(PAM_DEFS) $(SELINUX_DEFS) $(AUDIT_
 #DEFS		=	-D_BSD_SIGNALS -Dconst=
 #<<the name of the BSD-like install program>>
 #INSTALL = installbsd
-INSTALL = install -s
+INSTALL = install
 #<<any special load flags>>
-# LDFLAGS		=	-s
-# Let install do the strip
-
+#LDFLAGS		=
 #################################### end configurable stuff
 
 SHELL		=	/bin/sh
