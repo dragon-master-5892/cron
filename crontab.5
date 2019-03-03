@@ -58,18 +58,23 @@ The
 string may be placed in quotes (single or double, but matching) to preserve
 leading or trailing blanks.  To define an empty variable, quotes
 .B must
-be used.  The
+be used.
+.PP
+The
 .I value
 string is
 .B not
-parsed for environmental substitutions or replacement of variables, thus lines
-like
+parsed for environmental substitutions or replacement of variables or
+tilde(~) expansion, thus lines like
 .PP
 .in +4n
+.nf
 PATH = $HOME/bin:$PATH
+PATH = ~/bin:/usr/bin:/bin
+.fi
 .in
 .PP
-will not work as you might expect.  And neither will this work
+will not work as you might expect. And neither will this work
 .PP
 .in +4n
 .nf
@@ -81,18 +86,6 @@ C=$A $B
 .PP
 There will not be any substitution for the defined variables in the
 last value.
-.PP
-An alternative for setting up the commands path is using the fact that
-many shells will treat the tilde(~) as substitution of $HOME, so if you use
-.I bash
-for your tasks you can use this:
-.PP
-.in +4n
-.nf
-SHELL=/bin/bash
-PATH=~/bin:/usr/bin/:/bin
-.fi
-.in
 .PP
 Several environment variables are set up automatically by the
 .IR cron (8)
