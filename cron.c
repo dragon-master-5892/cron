@@ -281,7 +281,6 @@ run_reboot_jobs(db)
 	register entry		*e;
     int rbfd;
 
-#define REBOOT_FILE "/var/run/crond.reboot"
 	/* Run on actual reboot, rather than cron restart */
 	if (access(REBOOT_FILE, F_OK) == 0) {
 		/* File exists, return */

@@ -78,6 +78,10 @@
 # define _PATH_DEFPATH "/usr/bin:/bin"
 #endif
 
+#ifndef REBOOT_FILE
+# define REBOOT_FILE "/var/run/crond.reboot"
+#endif
+
 
 #ifndef CRONDIR_MODE
 			/* Create mode for CRONDIR; must be in sync with
