@@ -36,105 +36,102 @@ static char rcsid[] = "$Id: user.c,v 2.8 1994/01/15 20:43:43 vixie Exp $";
 #include <selinux/get_context_list.h>
 
 static int get_security_context(char *name, int crontab_fd, security_context_t
-                                *rcontext, char *tabname) {
-    security_context_t *context_list = NULL;
-    security_context_t current_con;
-    int list_count = 0;
-    security_context_t  file_context=NULL;
-    struct av_decision avd;
-    int retval=0;
-    char *seuser = NULL;
-    char *level = NULL;
-    int i;
+				*rcontext, char *tabname) {
+	security_context_t *context_list = NULL;
+	security_context_t current_con;
+	int list_count = 0;
+	security_context_t  file_context=NULL;
+	struct av_decision avd;
+	int retval=0;
+	char *seuser = NULL;
+	char *level = NULL;
+	int i;
 
-    if(getcon(&current_con)) {
-        log_it(name, getpid(), "Can't get current context", tabname);
-        return -1;
-    }
+	if (getcon(&current_con)) {
+		log_it(name, getpid(), "Can't get current context", tabname);
+		return -1;
+	}
 
-    if (name != NULL) {
-        if (getseuserbyname(name, &seuser, &level)) {
-            log_it(name, getpid(), "getseuserbyname FAILED", tabname);
-            freecon(current_con);
-            return (security_getenforce() > 0);
-        }
-    }
-    else
-    {
-        context_t temp_con = context_new(current_con);
-        if (temp_con == NULL) {
-            log_it(name, getpid(), "context_new FAILED", tabname);
-            freecon(current_con);
-            return (security_getenforce() > 0);
-        }
-        seuser = strdup(context_user_get(temp_con));
-        context_free(temp_con);
-    }
+	if (name != NULL) {
+		if (getseuserbyname(name, &seuser, &level)) {
+			log_it(name, getpid(), "getseuserbyname FAILED", tabname);
+			freecon(current_con);
+			return (security_getenforce() > 0);
+		}
+	} else {
+		context_t temp_con = context_new(current_con);
+		if (temp_con == NULL) {
+			log_it(name, getpid(), "context_new FAILED", tabname);
+			freecon(current_con);
+			return (security_getenforce() > 0);
+		}
+		seuser = strdup(context_user_get(temp_con));
+		context_free(temp_con);
+	}
 
-    *rcontext = NULL;
-    list_count = get_ordered_context_list_with_level(seuser, level, current_con, &context_list);
-    freecon(current_con);
-    free(seuser);
-    free(level);
-    if (list_count == -1) {
-        if (security_getenforce() > 0) {
-            log_it(name, getpid(), "No SELinux security context", tabname);
-            return -1;
-        } else {
-            log_it(name, getpid(),
-                   "No security context but SELinux in permissive mode,"
-                   " continuing", tabname);
-	    return 0;
-        }
-    }
+	*rcontext = NULL;
+	list_count = get_ordered_context_list_with_level(seuser, level, current_con, &context_list);
+	freecon(current_con);
+	free(seuser);
+	free(level);
+	if (list_count == -1) {
+		if (security_getenforce() > 0) {
+			log_it(name, getpid(), "No SELinux security context", tabname);
+			return -1;
+		} else {
+			log_it(name, getpid(),
+				"No security context but SELinux in permissive mode,"
+				" continuing", tabname);
+			return 0;
+		}
+	}
 
-    if (fgetfilecon(crontab_fd, &file_context) < OK) {
-        if (security_getenforce() > 0) {
-            log_it(name, getpid(), "getfilecon FAILED", tabname);
-            freeconary(context_list);
-            return -1;
-        } else {
-            log_it(name, getpid(), "getfilecon FAILED but SELinux in "
-                   "permissive mode, continuing", tabname);
-            *rcontext = strdup(context_list[0]);
-            freeconary(context_list);
-            return 0;
-        }
-    }
+	if (fgetfilecon(crontab_fd, &file_context) < OK) {
+		if (security_getenforce() > 0) {
+			log_it(name, getpid(), "getfilecon FAILED", tabname);
+			freeconary(context_list);
+			return -1;
+		} else {
+			log_it(name, getpid(), "getfilecon FAILED but SELinux in "
+				"permissive mode, continuing", tabname);
+			*rcontext = strdup(context_list[0]);
+			freeconary(context_list);
+			return 0;
+		}
+	}
 
-    /*
-     * Since crontab files are not directly executed,
-     * crond must ensure that the crontab file has
-     * a context that is appropriate for the context of
-     * the user cron job.  It performs an entrypoint
-     * permission check for this purpose.
-     */
+	/*
+	* Since crontab files are not directly executed,
+	* crond must ensure that the crontab file has
+	* a context that is appropriate for the context of
+	* the user cron job.  It performs an entrypoint
+	* permission check for this purpose.
+	*/
 
-    for(i = 0; i < list_count; i++)
-    {
-        retval = security_compute_av(context_list[i],
-                                 file_context,
-                                 SECCLASS_FILE,
-                                 FILE__ENTRYPOINT,
-                                 &avd);
-        if(!retval && ((FILE__ENTRYPOINT & avd.allowed) == FILE__ENTRYPOINT)) {
-            *rcontext = strdup(context_list[i]);
-            freecon(file_context);
-            freeconary(context_list);
-            return 0;
-        }
-    }
-    freecon(file_context);
-    if (security_getenforce() > 0) {
-        log_it(name, getpid(), "ENTRYPOINT FAILED", tabname);
-        freeconary(context_list);
-        return -1;
-    } else {
-        log_it(name, getpid(), "ENTRYPOINT FAILED but SELinux in permissive mode, continuing", tabname);
-        *rcontext = strdup(context_list[0]);
-        freeconary(context_list);
-    }
-    return 0;
+	for (i = 0; i < list_count; i++) {
+		retval = security_compute_av(context_list[i],
+						 file_context,
+						 SECCLASS_FILE,
+						 FILE__ENTRYPOINT,
+						 &avd);
+		if (!retval && ((FILE__ENTRYPOINT & avd.allowed) == FILE__ENTRYPOINT)) {
+			*rcontext = strdup(context_list[i]);
+			freecon(file_context);
+			freeconary(context_list);
+			return 0;
+		}
+	}
+	freecon(file_context);
+	if (security_getenforce() > 0) {
+		log_it(name, getpid(), "ENTRYPOINT FAILED", tabname);
+		freeconary(context_list);
+		return -1;
+	} else {
+		log_it(name, getpid(), "ENTRYPOINT FAILED but SELinux in permissive mode, continuing", tabname);
+		*rcontext = strdup(context_list[0]);
+		freeconary(context_list);
+	}
+	return 0;
 }
 #endif
 
@@ -143,24 +140,24 @@ static int get_security_context(char *name, int crontab_fd, security_context_t
 /* Function used to log errors in crontabs from cron daemon. (User
    crontabs are checked before they're accepted, but system crontabs
    are not. */
-static char *err_user=NULL;
+static char *err_user = NULL;
 
 void
 crontab_error(msg)
-     char *msg;
+	char *msg;
 {
-  const char *fn;
-  /* Figure out the file name from the username */
-  if (0 == strcmp(err_user,"*system*")) {
-    syslog(LOG_ERR|LOG_CRON,"Error: %s; while reading %s", msg, SYSCRONTAB);
-  } else if (0 == strncmp(err_user,"*system*",8)) {
-    fn = err_user+8;
-    syslog(LOG_ERR|LOG_CRON,"Error: %s; while reading %s/%s", msg, 
-	   SYSCRONDIR,fn);
-  } else {
-    syslog(LOG_ERR|LOG_CRON, "Error: %s; while reading crontab for user %s",
-	   msg, err_user);
-  }
+	const char *fn;
+	/* Figure out the file name from the username */
+	if (0 == strcmp(err_user, "*system*")) {
+		syslog(LOG_ERR|LOG_CRON, "Error: %s; while reading %s", msg, SYSCRONTAB);
+	} else if (0 == strncmp(err_user,"*system*",8)) {
+		fn = err_user+8;
+		syslog(LOG_ERR|LOG_CRON, "Error: %s; while reading %s/%s", msg,
+		SYSCRONDIR,fn);
+	} else {
+		syslog(LOG_ERR|LOG_CRON, "Error: %s; while reading crontab for user %s",
+			msg, err_user);
+	}
 }
 
 #endif
@@ -221,19 +218,19 @@ load_user(crontab_fd, pw, uname, fname, tabname)
 
 #ifdef WITH_SELINUX
 	u->scontext = NULL;
-        if (is_selinux_enabled() > 0) {
-            char *sname=uname;
-            if (pw==NULL) {
-                sname=NULL;
-            }
-            if (get_security_context(sname, crontab_fd, 
-                                     &u->scontext, tabname) != 0 ) {
-		u->scontext = NULL;
-                free_user(u);
-                u = NULL;
-                goto done;
-            }
-        }
+	if (is_selinux_enabled() > 0) {
+		char *sname=uname;
+		if (pw==NULL) {
+			sname=NULL;
+		}
+		if (get_security_context(sname, crontab_fd,
+					&u->scontext, tabname) != 0 ) {
+			u->scontext = NULL;
+			free_user(u);
+			u = NULL;
+			goto done;
+		}
+	}
 #endif
 
 
@@ -254,15 +251,15 @@ load_user(crontab_fd, pw, uname, fname, tabname)
 		switch (status) {
 		case ERR:
 			/* If envstr has no content, we reached a proper EOF
- 			 * and we can return to continue regular processing.
+			 * and we can return to continue regular processing.
 			 *
- 			 * If it does have content, we reached EOF without a
- 			 * newline, so we bail out
+			 * If it does have content, we reached EOF without a
+			 * newline, so we bail out
 			 */
 			if (envstr[0] != '\0') {
-                                log_it(u->name, getpid(), "ERROR", "Missing "
-                                "newline before EOF, this crontab file will be "
-                                "ignored");
+				log_it(u->name, getpid(), "ERROR", "Missing "
+				"newline before EOF, this crontab file will be "
+				"ignored");
 				free_user(u);
 				u = NULL;
 			}
@@ -282,7 +279,7 @@ load_user(crontab_fd, pw, uname, fname, tabname)
 				/* stop processing on syntax error */
 				log_it(u->name, getpid(), "ERROR", "Syntax "
 					"error, this crontab file will be "
-					"ignored"); 
+					"ignored");
 				free_user(u);
 				u = NULL;
 				goto done;

@@ -41,7 +41,7 @@ static const struct pam_conv conv = {
 	fprintf(stderr,"\n%s\n",pam_strerror(pamh, retcode)); \
 	syslog(LOG_ERR,"%s",pam_strerror(pamh, retcode)); \
 	pam_end(pamh, retcode); exit(1); \
-   }
+	}
 #endif
 
 #ifdef WITH_SELINUX
@@ -55,26 +55,26 @@ static void		child_process __P((entry *, user *)),
 
 /* Build up the job environment from the PAM environment plus the
    crontab environment */
-static char ** build_env(char **cronenv)
+static char **build_env(char **cronenv)
 {
-        char **jobenv = cronenv;
+	char **jobenv = cronenv;
 #if defined(USE_PAM)
-        char **pamenv = pam_getenvlist(pamh);
-        char *cronvar;
-        int count = 0;
+	char **pamenv = pam_getenvlist(pamh);
+	char *cronvar;
+	int count = 0;
 
-        jobenv = env_copy(pamenv);
+	jobenv = env_copy(pamenv);
 
-        /* Now add the cron environment variables. Since env_set()
-           overwrites existing variables, this will let cron's
-           environment settings override pam's */
+	/* Now add the cron environment variables. Since env_set()
+	   overwrites existing variables, this will let cron's
+	   environment settings override pam's */
 
-        while ((cronvar = cronenv[count++])) {
-                if (!(jobenv = env_set(jobenv, cronvar))) {
-                        syslog(LOG_ERR, "Setting Cron environment variable %s failed", cronvar);
-                        return NULL;
-                }
-        }
+	while ((cronvar = cronenv[count++])) {
+		if (!(jobenv = env_set(jobenv, cronvar))) {
+			syslog(LOG_ERR, "Setting Cron environment variable %s failed", cronvar);
+			return NULL;
+		}
+	}
 #endif
     return jobenv;
 }
@@ -132,7 +132,6 @@ child_process(e, u)
 	char		*usernm, *mailto;
 	int		children = 0;
 	pid_t		job_pid;
-
 #if defined(USE_PAM)
 	int		retcode = 0;
 #endif
@@ -245,7 +244,6 @@ child_process(e, u)
 	PAM_FAIL_CHECK;
 	retcode = pam_open_session(pamh, PAM_SILENT);
 	PAM_FAIL_CHECK;
-
 #endif
 
 	/* fork again, this time so we can exec the user's command.
@@ -259,12 +257,12 @@ child_process(e, u)
 		Debug(DPROC, ("[%d] grandchild process fork()'ed\n",
 			      getpid()))
 
-		/* write a log message .  we've waited this long to do it
+		/* write a log message.  we've waited this long to do it
 		 * because it was not until now that we knew the PID that
 		 * the actual user command shell was going to get and the
 		 * PID is part of the log message.
 		 */
-		if ( (log_level & CRON_LOG_JOBSTART) && ! (log_level & CRON_LOG_JOBPID)) {
+		if ((log_level & CRON_LOG_JOBSTART) && ! (log_level & CRON_LOG_JOBPID)) {
 			char *x = mkprints((u_char *)e->cmd, strlen(e->cmd));
 			log_it(usernm, getpid(), "CMD", x);
 			free(x);
@@ -310,35 +308,35 @@ child_process(e, u)
 		 * we set uid, we've lost root privledges.
 		 */
 		if (setgid(e->gid) !=0) {
-		  char msg[256];
-		  snprintf(msg, 256, "do_command:setgid(%lu) failed: %s",
-			   (unsigned long) e->gid, strerror(errno));
-		  log_it("CRON",getpid(),"error",msg);
-		  exit(ERROR_EXIT);
+			char msg[256];
+			snprintf(msg, 256, "do_command:setgid(%lu) failed: %s",
+				(unsigned long) e->gid, strerror(errno));
+			log_it("CRON",getpid(),"error",msg);
+			exit(ERROR_EXIT);
 		}
 # if defined(BSD) || defined(POSIX)
 		if (initgroups(env_get("LOGNAME", e->envp), e->gid) !=0) {
-		  char msg[256];
-		  snprintf(msg, 256, "do_command:initgroups(%lu) failed: %s",
-			   (unsigned long) e->gid, strerror(errno));
+			char msg[256];
+			snprintf(msg, 256, "do_command:initgroups(%lu) failed: %s",
+				(unsigned long) e->gid, strerror(errno));
 		  log_it("CRON",getpid(),"error",msg);
 		  exit(ERROR_EXIT);
 		}
 # endif
 		if (setuid(e->uid) !=0) { /* we aren't root after this... */
-		  char msg[256];
-		  snprintf(msg, 256, "do_command:setuid(%lu) failed: %s",
-			   (unsigned long) e->uid, strerror(errno)); 
-		  log_it("CRON",getpid(),"error",msg);
-		  exit(ERROR_EXIT);
-		}	
+			char msg[256];
+			snprintf(msg, 256, "do_command:setuid(%lu) failed: %s",
+				(unsigned long) e->uid, strerror(errno));
+			log_it("CRON",getpid(),"error",msg);
+			exit(ERROR_EXIT);
+		}
 		chdir(env_get("HOME", e->envp));
 
 		/* exec the command.
 		 */
 		{
-                        char    **jobenv = build_env(e->envp); 
-                        char	*shell = env_get("SHELL", jobenv);
+			char	**jobenv = build_env(e->envp);
+			char	*shell = env_get("SHELL", jobenv);
 # if DEBUGGING
 			if (DebugFlags & DTEST) {
 				fprintf(stderr,
@@ -372,7 +370,7 @@ child_process(e, u)
 			    }
 			}
 #endif
-                        execle(shell, shell, "-c", e->cmd, (char *)0, jobenv);
+			execle(shell, shell, "-c", e->cmd, (char *)0, jobenv);
 			fprintf(stderr, "%s: execle: %s\n", shell, strerror(errno));
 			_exit(ERROR_EXIT);
 		}
@@ -502,7 +500,7 @@ child_process(e, u)
 					" %d%s", pid, WTERMSIG(waiter),
 					WCOREDUMP(waiter) ? ", dumped core" : "");
 				log_it("CRON", getpid(), "error", msg);
-			} 
+			}
 		}
 	}
 
@@ -510,7 +508,7 @@ child_process(e, u)
 // the user if their job failed.  Avoid popening the mailcmd until now
 // since sendmail may time out, and to write info about the exit
 // status.
-	
+
 	long pos;
 	struct stat	mcsb;
 	int		statret;	
@@ -545,10 +543,10 @@ child_process(e, u)
 	register int	bytes = 0;
 
 	register char	**env;
-	char    	**jobenv = build_env(e->envp); 
+	char		**jobenv = build_env(e->envp);
 	auto char	mailcmd[MAX_COMMAND];
 	auto char	hostname[MAXHOSTNAMELEN];
-	char    	*content_type = env_get("CONTENT_TYPE",jobenv),
+	char		*content_type = env_get("CONTENT_TYPE",jobenv),
 			*content_transfer_encoding = env_get("CONTENT_TRANSFER_ENCODING",jobenv);
 
 	(void) gethostname(hostname, MAXHOSTNAMELEN);
@@ -606,7 +604,7 @@ child_process(e, u)
 	fputc('\n', mail);
 
 // Append the actual output of the child to the mail
-	
+
 	char buf[4096];
 	int ret, remain;
 

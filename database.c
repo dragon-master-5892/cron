@@ -39,7 +39,7 @@ going to be lazy */
 #ifndef PATH_MAX
 
 #ifdef MAXPATHLEN
-#define PATH_MAX MAXPATHLEN 
+#define PATH_MAX MAXPATHLEN
 #else
 #define PATH_MAX 2048
 #endif
@@ -63,7 +63,7 @@ void
 load_database(old_db)
 	cron_db		*old_db;
 {
-        DIR		*dir;
+	DIR		*dir;
 	struct stat	statbuf;
 	struct stat	syscron_stat;
 	DIR_T   	*dp;
@@ -97,8 +97,8 @@ load_database(old_db)
 
 #ifdef DEBIAN
 	/* Check mod time of SYSCRONDIR. This won't tell us if a file
-         * in it changed, but will capture deletions, which the individual
-         * file check won't
+	 * in it changed, but will capture deletions, which the individual
+	 * file check won't
 	 */
 	if (stat(SYSCRONDIR, &syscrond_stat) < OK) {
 		log_it("CRON", getpid(), "STAT FAILED", SYSCRONDIR);
@@ -113,20 +113,20 @@ load_database(old_db)
 	 * This is especially important on laptops with APM.
 	 */
 	if (old_db->sysd_mtime != syscrond_stat.st_mtime) {
-	        syscrond_change = 1;
+		syscrond_change = 1;
 	} else {
 	        /* Look through the individual files */
 		user *systab;
 
 		Debug(DLOAD, ("[%d] system dir mtime unch, check files now.\n",
-			      getpid()))
+				getpid()))
 
 		for (systab = old_db->head;
-		     (systab = get_next_system_crontab (systab)) != NULL;
-		     systab = systab->next) {
+			(systab = get_next_system_crontab (systab)) != NULL;
+			systab = systab->next) {
 
 			sprintf(syscrond_fname, "%s/%s", SYSCRONDIR,
-							 systab->name + 8);
+				systab->name + 8);
 
 			Debug(DLOAD, ("\t%s:", syscrond_fname))
 
@@ -134,8 +134,8 @@ load_database(old_db)
 				syscrond_file_stat.st_mtime = 0;
 
 			if (syscrond_file_stat.st_mtime != systab->mtime ||
-				systab->mtime == 0) {
-			        syscrond_change = 1;
+					systab->mtime == 0) {
+				syscrond_change = 1;
                         }
 
 			Debug(DLOAD, (" [checked]\n"))
@@ -189,7 +189,7 @@ load_database(old_db)
 
 	while (dir != NULL && NULL != (dp = readdir(dir))) {
 		char	fname[MAXNAMLEN+1],
-		        tabname[PATH_MAX+1];
+			tabname[PATH_MAX+1];
 
 
 		/* avoid file names beginning with ".".  this is good
@@ -350,14 +350,14 @@ process_crontab(uname, fname, tabname, statbuf, new_db, old_db)
 		goto next_crontab;
 	}
 
-        if (pw) {
-            /* Path for user crontabs (including root's!) */
-            if ((crontab_fd = open(tabname, O_RDONLY|O_NOFOLLOW, 0)) < OK) {
-		/* crontab not accessible?
-		 */
-		log_it(fname, getpid(), "CAN'T OPEN", tabname);
-		goto next_crontab;
-            }
+	if (pw) {
+		/* Path for user crontabs (including root's!) */
+		if ((crontab_fd = open(tabname, O_RDONLY|O_NOFOLLOW, 0)) < OK) {
+			/* crontab not accessible?
+			 */
+			log_it(fname, getpid(), "CAN'T OPEN", tabname);
+			goto next_crontab;
+		}
 
             if (fstat(crontab_fd, statbuf) < OK) {
 		log_it(fname, getpid(), "FSTAT FAILED", tabname);
@@ -507,8 +507,7 @@ process_crontab(uname, fname, tabname, statbuf, new_db, old_db)
                  * has actually taken place.
                  */
                 force_rescan_user(old_db, new_db, fname, statbuf->st_mtime);
-        }   
-
+        }
 
 next_crontab:
 	if (crontab_fd >= OK) {
@@ -593,19 +592,19 @@ force_rescan_user(cron_db *old_db, cron_db *new_db, const char *fname, time_t ol
 	}
 
 	/* Allocate an empty crontab with the specified mtime, add it to new DB */
-        if ((u = (user *) malloc(sizeof(user))) == NULL) {
-                errno = ENOMEM;
-        }   
-        if ((u->name = strdup(fname)) == NULL) {
-                free(u);
-                errno = ENOMEM;
-        }   
-        u->mtime = old_mtime;
-        u->crontab = NULL;
+	if ((u = (user *) malloc(sizeof(user))) == NULL) {
+		errno = ENOMEM;
+	}
+	if ((u->name = strdup(fname)) == NULL) {
+		free(u);
+		errno = ENOMEM;
+	}
+	u->mtime = old_mtime;
+	u->crontab = NULL;
 #ifdef WITH_SELINUX
-        u->scontext = NULL;
+	u->scontext = NULL;
 #endif
-        Debug(DLOAD, ("\t%s: [added empty placeholder to force rescan]\n", fname))
+	Debug(DLOAD, ("\t%s: [added empty placeholder to force rescan]\n", fname))
 	link_user(new_db, u);
 }
 
@@ -614,42 +613,42 @@ static orphan *orphans;
 
 static void
 free_orphan(orphan *o) {
-        free(o->tabname);
-        free(o->fname);
-        free(o->uname);
-        free(o);
+	free(o->tabname);
+	free(o->fname);
+	free(o->uname);
+	free(o);
 }
 
 void
 check_orphans(cron_db *db) {
-        orphan *prev_orphan = NULL;
-        orphan *o = orphans;
+	orphan *prev_orphan = NULL;
+	orphan *o = orphans;
 	struct stat statbuf;
 
-        while (o != NULL) {
-                if (getpwnam(o->uname) != NULL) {
-                        orphan *next = o->next;
+	while (o != NULL) {
+		if (getpwnam(o->uname) != NULL) {
+			orphan *next = o->next;
 
-                        if (prev_orphan == NULL) {
-                                orphans = next;
-                        } else {
-                                prev_orphan->next = next;
-                        }   
+			if (prev_orphan == NULL) {
+				orphans = next;
+			} else {
+				prev_orphan->next = next;
+			}
 
-                        process_crontab(o->uname, o->fname, o->tabname,
-                                &statbuf, db, NULL);
+			process_crontab(o->uname, o->fname, o->tabname,
+				&statbuf, db, NULL);
 
-                        /* process_crontab could have added a new orphan */
-                        if (prev_orphan == NULL && orphans != next) {
-                                prev_orphan = orphans;
-                        }   
-                        free_orphan(o);
-                        o = next;
-                } else {
-                        prev_orphan = o;
-                        o = o->next;
-                }   
-        }   
+			/* process_crontab could have added a new orphan */
+			if (prev_orphan == NULL && orphans != next) {
+				prev_orphan = orphans;
+			}
+			free_orphan(o);
+			o = next;
+		} else {
+			prev_orphan = o;
+			o = o->next;
+		}
+	}
 }
 
 static void

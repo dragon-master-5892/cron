@@ -98,19 +98,19 @@ main(argc, argv)
 	setenv("PATH", _PATH_DEFPATH, 1);
 #endif
 
-       /* Get the default locale character set for the mail
-        * "Content-Type: ...; charset=" header
-        */
-       setlocale(LC_ALL,""); /* set locale to system defaults or to
-                                that specified by any  LC_* env vars */
-       setlocale(LC_COLLATE, "C"); /* Except for collation, since load_database() uses a-z */
-       /* Except that "US-ASCII" is preferred to "ANSI_x3.4-1968" in MIME,
-        * even though "ANSI_x3.4-1968" is the official charset name. */
-       if ( ( cs = nl_langinfo( CODESET ) ) != 0L && 
-               strcasecmp(cs, "ANSI_x3.4-1968") != 0 )
-           strncpy( cron_default_mail_charset, cs, MAX_ENVSTR );
-       else
-           strcpy( cron_default_mail_charset, "US-ASCII" );
+	/* Get the default locale character set for the mail
+	* "Content-Type: ...; charset=" header
+	*/
+	setlocale(LC_ALL,""); /* set locale to system defaults or to
+				that specified by any  LC_* env vars */
+	setlocale(LC_COLLATE, "C"); /* Except for collation, since load_database() uses a-z */
+	/* Except that "US-ASCII" is preferred to "ANSI_x3.4-1968" in MIME,
+	* even though "ANSI_x3.4-1968" is the official charset name. */
+	if ((cs = nl_langinfo(CODESET)) != 0L &&
+			strcasecmp(cs, "ANSI_x3.4-1968") != 0)
+		strncpy(cron_default_mail_charset, cs, MAX_ENVSTR);
+	else
+		strcpy( cron_default_mail_charset, "US-ASCII");
 
 	/* if there are no debug flags turned on, fork as a daemon should.
 	 */
@@ -186,7 +186,7 @@ main(argc, argv)
 		timeDiff = timeRunning - virtualTime;
 
 		Debug(DSCH, ("[%d] pulse: %d = %d - %d\n",
-            	    getpid(), timeDiff, timeRunning, virtualTime));
+			getpid(), timeDiff, timeRunning, virtualTime));
 
 		/* shortcut for the most common case */
 		if (timeDiff == 1) {
@@ -211,7 +211,7 @@ main(argc, argv)
 				 * until caught up.
 				 */
 				Debug(DSCH, ("[%d], normal case %d minutes to go\n",
-				    getpid(), timeRunning - virtualTime))
+					getpid(), timeRunning - virtualTime))
 				do {
 					if (job_runqueue())
 						sleep(10);
@@ -231,11 +231,11 @@ main(argc, argv)
 				 * a chance to run, and we do our housekeeping
 				 */
 				Debug(DSCH, ("[%d], DST begins %d minutes to go\n",
-				    getpid(), timeRunning - virtualTime))
+					getpid(), timeRunning - virtualTime))
 				/* run wildcard jobs for current minute */
 				find_jobs(timeRunning, &database, TRUE, FALSE);
-	
-				/* run fixed-time jobs for each minute missed */ 
+
+				/* run fixed-time jobs for each minute missed */
 				do {
 					if (job_runqueue())
 						sleep(10);
@@ -243,9 +243,9 @@ main(argc, argv)
 					find_jobs(virtualTime, &database, FALSE, TRUE);
 					set_time(FALSE);
 				} while (virtualTime< timeRunning &&
-				    clockTime == timeRunning);
+					clockTime == timeRunning);
 				break;
-	
+
 			case 0:
 				/*
 				 * case 3: timeDiff is a small or medium-sized
@@ -255,7 +255,7 @@ main(argc, argv)
 				 * virtual time does not change until we are caught up
 				 */
 				Debug(DSCH, ("[%d], DST ends %d minutes to go\n",
-				    getpid(), virtualTime - timeRunning))
+					getpid(), virtualTime - timeRunning))
 				find_jobs(timeRunning, &database, TRUE, FALSE);
 				break;
 			default:
@@ -289,15 +289,15 @@ run_reboot_jobs(db)
 #define REBOOT_FILE "/var/run/crond.reboot"
 	/* Run on actual reboot, rather than cron restart */
 	if (access(REBOOT_FILE, F_OK) == 0) {
-	        /* File exists, return */
-     	        log_it("CRON", getpid(),"INFO",
-		       "Skipping @reboot jobs -- not system startup");
-	        return;
+		/* File exists, return */
+		log_it("CRON", getpid(),"INFO",
+			"Skipping @reboot jobs -- not system startup");
+		return;
 	}
 	/* Create the file */
-	if ((rbfd = creat(REBOOT_FILE, S_IRUSR&S_IWUSR)) < 0) {
+	if ((rbfd = creat(REBOOT_FILE, S_IRUSR & S_IWUSR)) < 0) {
 		/* Bad news, bail out */
-	        log_it("CRON",getpid(),"DEATH","Can't create reboot check file");
+		log_it("CRON",getpid(),"DEATH","Can't create reboot check file");
 		exit(0);
 	} else {
 		close(rbfd);
@@ -328,7 +328,7 @@ find_jobs(vtime, db, doWild, doNonWild)
 	int doNonWild;
 {
 	time_t   virtualSecond  = vtime * SECONDS_PER_MINUTE;
-	register struct tm 	*tm = gmtime(&virtualSecond);
+	register struct tm	*tm = gmtime(&virtualSecond);
 	register int		minute, hour, dom, month, dow;
 	register user		*u;
 	register entry		*e;
@@ -419,7 +419,7 @@ cron_sleep(target)
 #ifdef USE_SIGCHLD
 static void
 sigchld_handler(x) {
-	int save_errno = errno;
+	int		save_errno = errno;
 	WAIT_T		waiter;
 	PID_T		pid;
 
@@ -455,7 +455,7 @@ static void
 sighup_handler(x) {
 	log_close();
 
-	/* we should use sigaction for proper signal blocking as this 
+	/* we should use sigaction for proper signal blocking as this
 	   has a race, but... */
 	signal(SIGHUP, sighup_handler);
 }
