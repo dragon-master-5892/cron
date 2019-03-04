@@ -24,9 +24,7 @@ static char rcsid[] = "$Id: database.c,v 2.8 1994/01/15 20:43:43 vixie Exp $";
 
 
 #include "cron.h"
-#define __USE_GNU /* For O_NOFOLLOW */
 #include <fcntl.h>
-#undef __USE_GNU
 #include <sys/stat.h>
 #include <sys/file.h>
 #include <time.h>
