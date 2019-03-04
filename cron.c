@@ -450,6 +450,12 @@ sighup_handler(x) {
 }
 
 
+#if DEBUGGING
+const char *getoptarg = "flL:nx:";
+#else
+const char *getoptarg = "flL:n";
+#endif
+
 static void
 parse_args(argc, argv)
 	int	argc;
@@ -462,7 +468,7 @@ parse_args(argc, argv)
 	log_level = 1;
 	fqdn_in_subject = 0;
 
-	while (EOF != (argch = getopt(argc, argv, "lfnx:L:"))) {
+	while (EOF != (argch = getopt(argc, argv, getoptarg))) {
 		switch (argch) {
 		default:
 			usage();
@@ -478,10 +484,12 @@ parse_args(argc, argv)
 		case 'n':
 			fqdn_in_subject = 1;
 			break;
+#if DEBUGGING
 		case 'x':
 			if (!set_debug_flags(optarg))
 				usage();
 			break;
+#endif
 		}
 	}
 }
