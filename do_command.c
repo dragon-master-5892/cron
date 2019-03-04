@@ -352,10 +352,10 @@ child_process(e, u)
 #ifdef WITH_SELINUX
 			if (is_selinux_enabled() > 0) {
 				if (u->scontext != 0L) {
-					if (setexeccon(u->scontext) < 0) {
-						if (security_getenforce() > 0) {
-							fprintf(stderr, "Could not set exec context to %s for user  %s\n", u->scontext,u->name);
-							_exit(ERROR_EXIT);
+					if (setexeccon(u->scontext) < 0 &&
+							security_getenforce() > 0) {
+						fprintf(stderr, "Could not set exec context to %s for user  %s\n", u->scontext,u->name);
+						_exit(ERROR_EXIT);
 						}
 					}
 				} else if (security_getenforce() > 0) {
