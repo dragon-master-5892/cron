@@ -457,10 +457,10 @@ parse_args(argc, argv)
 {
 	int	argch;
 
-	log_level = 1;
 	stay_foreground = 0;
-        lsbsysinit_mode = 0;
-        fqdn_in_subject = 0;
+	lsbsysinit_mode = 0;
+	log_level = 1;
+	fqdn_in_subject = 0;
 
 	while (EOF != (argch = getopt(argc, argv, "lfnx:L:"))) {
 		switch (argch) {
@@ -469,18 +469,18 @@ parse_args(argc, argv)
 		case 'f':
 			stay_foreground = 1;
 			break;
-		case 'x':
-			if (!set_debug_flags(optarg))
-				usage();
-			break;
 		case 'l':
 			lsbsysinit_mode = 1;
+			break;
+		case 'L':
+			log_level = atoi(optarg);
 			break;
 		case 'n':
 			fqdn_in_subject = 1;
 			break;
-		case 'L':
-			log_level = atoi(optarg);
+		case 'x':
+			if (!set_debug_flags(optarg))
+				usage();
 			break;
 		}
 	}
