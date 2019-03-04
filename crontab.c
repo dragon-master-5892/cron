@@ -155,9 +155,9 @@ main(argc, argv)
 }
 
 #if DEBUGGING
-char *getoptarg = "u:lerix:";
+const char *getoptarg = "u:lerix:";
 #else
-char *getoptarg = "u:leri";
+const char *getoptarg = "u:leri";
 #endif
 
 static void
@@ -189,7 +189,6 @@ parse_args(argc, argv)
 		case 'x':
 			if (!set_debug_flags(optarg))
 				usage("bad debug option");
-			usage("unrecognized option");
 			break;
 #endif
 		case 'u':
@@ -327,18 +326,22 @@ list_cmd() {
 	if (!(ctnh = getenv("CRONTAB_NOHEADER")) || toupper(*ctnh) != 'N') {
 		for (x = 0;  x < NHEADER_LINES;  x++) {
 			ch = get_char(f);
-			if (EOF == ch)
+			if (EOF == ch) {
 				break;
+			}
 
 			if ('#' != ch) {
 				putchar(ch);
 				break;
 			}
-			while (EOF != (ch = get_char(f)))
-				if (ch == '\n')
+			while (EOF != (ch = get_char(f))) {
+				if (ch == '\n') {
 					break;
-			if (EOF == ch)
+				}
+			}
+			if (EOF == ch) {
 				break;
+			}
 		}
 	}
 
@@ -641,10 +644,6 @@ edit_cmd() {
 		perror("unable to stat temp file");
 		goto fatal;
 	}
-
-
-
-        /* Okay, edit the file */
 
 	if ((!((editor = getenv("VISUAL")) && strlen(editor)))
 	 && (!((editor = getenv("EDITOR")) && strlen(editor)))

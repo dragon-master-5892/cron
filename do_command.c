@@ -171,7 +171,7 @@ child_process(e, u)
 #ifdef USE_SIGCHLD
 	/* our parent is watching for our death by catching SIGCHLD.  we
 	 * do not care to watch for our children's deaths this way -- we
-	 * use wait() explictly.  so we have to disable the signal (which
+	 * use wait() explictly.  so we have to reset the signal (which
 	 * was inherited from the parent).
 	 */
 	(void) signal(SIGCHLD, SIG_DFL);
@@ -282,11 +282,9 @@ child_process(e, u)
 		/* grandchild process.  make std{in,out} be the ends of
 		 * pipes opened by our daddy; make stderr go to stdout.
 		 */
-		/* Closes are unnecessary -- let dup2() do it */
-
-		  /* close(STDIN) */; dup2(stdin_pipe[READ_PIPE], STDIN);
-		  dup2(fileno(tmpout), STDOUT);
-		  /* close(STDERR)*/; dup2(STDOUT, STDERR);
+		dup2(stdin_pipe[READ_PIPE], STDIN);
+		dup2(fileno(tmpout), STDOUT);
+		dup2(STDOUT, STDERR);
 
 
 		/* close the pipe we just dup'ed.  The resources will remain.
@@ -342,24 +340,20 @@ child_process(e, u)
 				_exit(OK_EXIT);
 			}
 # endif /*DEBUGGING*/
-#if 0
-			{
-			  struct sigaction oact;
-			  sigaction(SIGCHLD, NULL, &oact);
-			}
-			fprintf(stdout,"error");
-#endif
 #ifdef WITH_SELINUX
 			if (is_selinux_enabled() > 0) {
 				if (u->scontext != 0L) {
 					if (setexeccon(u->scontext) < 0 &&
 							security_getenforce() > 0) {
-						fprintf(stderr, "Could not set exec context to %s for user  %s\n", u->scontext,u->name);
+						fprintf(stderr, "Could not set exec context "
+								"to %s for user  %s\n",
+								u->scontext,u->name);
 						_exit(ERROR_EXIT);
-						}
 					}
 				} else if (security_getenforce() > 0) {
-					fprintf(stderr, "Error, must have a security context for the cron job when in enforcing mode.\nUser %s.\n", u->name);
+					fprintf(stderr, "Error, must have a security context "
+							"for the cron job when in enforcing "
+							"mode.\nUser %s.\n", u->name);
 					_exit(ERROR_EXIT);
 				}
 			}
@@ -505,7 +499,6 @@ child_process(e, u)
 
 	long pos;
 	struct stat	mcsb;
-	int		statret;	
 
 	fseek(tmpout, 0, SEEK_END);
 	pos = ftell(tmpout);
@@ -523,7 +516,7 @@ child_process(e, u)
                 goto mail_finished;
 
 	/* Don't send mail if MAILCMD is not available */
-	if ((statret = stat(MAILCMD, &mcsb)) != 0) {
+	if (stat(MAILCMD, &mcsb) != 0) {
 		Debug(DPROC|DEXT, ("%s not found, not sending mail\n", MAILCMD))
 		if (pos > 0) {
 			log_it("CRON", getpid(), "info", "No MTA installed, discarding output");

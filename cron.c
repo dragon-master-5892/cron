@@ -85,12 +85,9 @@ main(argc, argv)
 #endif
 	(void) signal(SIGHUP, sighup_handler);
 
-        /* Reopen stdin in case some idiot closed it before starting
-           us - it will only be closed, but not having it open here
-           screws up other things that will be opened */
-        if (fdopen(0,"r") == NULL) {
-            (void) open("dev/null", 0);
-        }
+	if (fdopen(0, "r") == NULL) {
+		(void) open("dev/null", 0);
+	}
 
 	acquire_daemonlock(0);
 	set_cron_uid();
@@ -407,7 +404,7 @@ cron_sleep(target)
 
 #ifdef USE_SIGCHLD
 static void
-sigchld_handler(x) {
+sigchld_handler(int x) {
 	int		save_errno = errno;
 	WAIT_T		waiter;
 	PID_T		pid;
@@ -441,7 +438,7 @@ sigchld_handler(x) {
 
 
 static void
-sighup_handler(x) {
+sighup_handler(int x) {
 	log_close();
 
 	/* we should use sigaction for proper signal blocking as this

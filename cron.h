@@ -261,7 +261,7 @@ char		*env_get __P((char *, char **)),
 		**env_set __P((char **, char *));
 
 user		*load_user __P((int, struct passwd *, char *, char *, char *)),
-		*find_user __P((cron_db *, char *));
+		*find_user __P((cron_db *, const char *));
 
 entry		*load_entry __P((FILE *, void (*)(),
 				 struct passwd *, char **));
@@ -303,7 +303,7 @@ static long GMToff;
 
 int	stay_foreground;
 int	lsbsysinit_mode;
-int	log_level = 1;
+int	log_level;
 int	fqdn_in_subject;
 
 char	cron_default_mail_charset[MAX_ENVSTR] = "";

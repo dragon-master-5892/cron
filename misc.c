@@ -513,8 +513,8 @@ log_it(username, xpid, event, detail)
 	char	*event;
 	char	*detail;
 {
-#if defined(LOG_FILE)
 	PID_T			pid = xpid;
+#if defined(LOG_FILE)
 	char			*msg;
 	TIME_T			now = time((TIME_T) 0);
 	register struct tm	*t = localtime(&now);
@@ -564,15 +564,6 @@ log_it(username, xpid, event, detail)
 #endif /*LOG_FILE*/
 
 #if defined(SYSLOG)
-
-
-	    /* we don't use LOG_PID since the pid passed to us by
-	     * our client may not be our own.  therefore we want to
-	     * print the pid ourselves.
-	     */
-	    /* SteveG says: That comment is not consistent with the
-	       code, and makes no sense -- I suspect it's a remnant
-	       of a cut-n-paster... */
 # ifdef LOG_CRON
 	openlog(ProgramName, LOG_PID, LOG_CRON);
 # else
@@ -581,7 +572,6 @@ log_it(username, xpid, event, detail)
   
 	syslog(LOG_INFO, "(%s) %s (%s)", username, event, detail);
 
-	closelog();
 #endif /*SYSLOG*/
 
 #if DEBUGGING

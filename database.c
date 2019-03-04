@@ -291,7 +291,7 @@ unlink_user(db, u)
 user *
 find_user(db, name)
 	cron_db		*db;
-	char		*name;
+	const char	*name;
 {
 	char	*env_get();
 	user	*u;
@@ -384,20 +384,20 @@ process_crontab(uname, fname, tabname, statbuf, new_db, old_db)
 		}
 		if ((crontab_fd = open(tabname, O_RDONLY, 0)) < OK) {
 			/* crontab not accessible?
-
-		   If tabname is a symlink, it's most probably just broken, so
-		   we force a rescan. Once the link is fixed, it will get picked
-		   up and processed again. If tabname is a regular file, this
-		   error is bad so we skip it instead.
-		 */
+			 *
+			 * If tabname is a symlink, it's most probably just
+			 * broken, so we force a rescan. Once the link is
+			 * fixed, it will get picked up and processed again. If
+			 * tabname is a regular file, this error is bad, so we
+			 * skip it instead.
+			 */
 			if (S_ISLNK(statbuf->st_mode)) {
 				log_it(fname, getpid(), "CAN'T OPEN SYMLINK", tabname);
 				force_rescan_user(old_db, new_db, fname, 0);
-				goto next_crontab;
 			} else {
 				log_it(fname, getpid(), "CAN'T OPEN", tabname);
-				goto next_crontab;
 			}
+			goto next_crontab;
 		}
 
 		if (fstat(crontab_fd, statbuf) < OK) {
