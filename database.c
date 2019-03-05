@@ -49,10 +49,8 @@ going to be lazy */
 static	void		process_crontab __P((char *, char *, char *,
 					     struct stat *,
 					     cron_db *, cron_db *));
-#ifdef DEBIAN
 static int valid_name (char *filename);
 static user *get_next_system_crontab __P((user *));
-#endif
 
 void force_rescan_user(cron_db *old_db, cron_db *new_db, const char *fname, time_t old_mtime);
 
@@ -69,13 +67,10 @@ load_database(old_db)
 	DIR_T   	*dp;
 	cron_db		new_db;
 	user		*u, *nu;
-#ifdef DEBIAN
 	struct stat     syscrond_stat;
 	struct stat     syscrond_file_stat;
-	
-        char            syscrond_fname[PATH_MAX+1];
-	int             syscrond_change = 0;
-#endif
+	char		syscrond_fname[PATH_MAX+1];
+	int		syscrond_change = 0;
 
 	Debug(DLOAD, ("[%d] load_database()\n", getpid()))
 
@@ -95,7 +90,6 @@ load_database(old_db)
 		syscron_stat.st_mtime = 0;
 	}
 
-#ifdef DEBIAN
 	/* Check mod time of SYSCRONDIR. This won't tell us if a file
 	 * in it changed, but will capture deletions, which the individual
 	 * file check won't
@@ -141,7 +135,6 @@ load_database(old_db)
 			Debug(DLOAD, (" [checked]\n"))
 		}
 	}
-#endif /* DEBIAN */
 
 	/* if spooldir's mtime has not changed, we don't need to fiddle with
 	 * the database.
@@ -150,14 +143,9 @@ load_database(old_db)
 	 * so is guaranteed to be different than the stat() mtime the first
 	 * time this function is called.
 	 */
-#ifdef DEBIAN
 	if ((old_db->user_mtime == statbuf.st_mtime) &&
-	    (old_db->sys_mtime == syscron_stat.st_mtime) &&
-	    (!syscrond_change)) {
-#else
-	if ((old_db->user_mtime == statbuf.st_mtime) &&
-	    (old_db->sys_mtime == syscron_stat.st_mtime)) {
-#endif
+		(old_db->sys_mtime == syscron_stat.st_mtime) &&
+		(!syscrond_change)) {
 		Debug(DLOAD, ("[%d] spool dir mtime unch, no load needed.\n",
 			      getpid()))
 		return;
@@ -170,9 +158,7 @@ load_database(old_db)
 	 */
 	new_db.user_mtime = statbuf.st_mtime;
 	new_db.sys_mtime = syscron_stat.st_mtime;
-#ifdef DEBIAN
 	new_db.sysd_mtime = syscrond_stat.st_mtime;
-#endif
 	new_db.head = new_db.tail = NULL;
 
 	if (syscron_stat.st_mtime) {
@@ -181,7 +167,6 @@ load_database(old_db)
 				&new_db, old_db);
 	}
 
-#ifdef DEBIAN
 	/* Read all the package crontabs. */
 	if (!(dir = opendir(SYSCRONDIR))) {
 		log_it("CRON", getpid(), "OPENDIR FAILED", SYSCRONDIR);
@@ -219,7 +204,6 @@ load_database(old_db)
 	}
 	if (dir)
 		closedir(dir);
-#endif
 
 	/* we used to keep this dir open all the time, for the sake of
 	 * efficiency.  however, we need to close it in every fork, and
@@ -333,13 +317,9 @@ process_crontab(uname, fname, tabname, statbuf, new_db, old_db)
 	int		crontab_fd = OK - 1;
 	user		*u = NULL;
 
-#ifdef DEBIAN
 	/* If the name begins with *system*, don't worry about password -
 	 it's part of the system crontab */
 	if (strncmp(fname, "*system*", 8) && !(pw = getpwnam(uname))) {
-#else
-	if (strcmp(fname, "*system*") && !(pw = getpwnam(uname))) {
-#endif
 		/* file doesn't have a user in passwd file.
 		 */
 		if (strncmp(fname, "tmp.", 4)) {
@@ -516,7 +496,6 @@ next_crontab:
 	}
 }
 
-#ifdef DEBIAN
 
 #include <regex.h>
 
@@ -566,8 +545,6 @@ get_next_system_crontab (curtab)
 			break;
 	return curtab;
 }
-
-#endif
 
 /* Force rescan of a crontab the next time cron wakes up
  *

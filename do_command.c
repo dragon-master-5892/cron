@@ -174,11 +174,7 @@ child_process(e, u)
 	 * use wait() explictly.  so we have to disable the signal (which
 	 * was inherited from the parent).
 	 */
-#ifdef DEBIAN
 	(void) signal(SIGCHLD, SIG_DFL);
-#else
-	(void) signal(SIGCHLD, SIG_IGN);
-#endif
 #else
 	/* on system-V systems, we are ignoring SIGCLD.  we have to stop
 	 * ignoring it now or the wait() in cron_pclose() won't work.

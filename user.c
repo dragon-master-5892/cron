@@ -136,7 +136,6 @@ static int get_security_context(char *name, int crontab_fd, security_context_t
 #endif
 
 
-#ifdef DEBIAN
 /* Function used to log errors in crontabs from cron daemon. (User
    crontabs are checked before they're accepted, but system crontabs
    are not. */
@@ -159,8 +158,6 @@ crontab_error(msg)
 			msg, err_user);
 	}
 }
-
-#endif
 
 void
 free_user(u)
@@ -233,7 +230,6 @@ load_user(crontab_fd, pw, uname, fname, tabname)
 	}
 #endif
 
-
 	/* 
 	 * init environment.  this will be copied/augmented for each entry.
 	 */
@@ -265,13 +261,9 @@ load_user(crontab_fd, pw, uname, fname, tabname)
 			}
 			goto done;
 		case FALSE:
-#ifdef DEBIAN
 			err_user = fname;
 			e = load_entry(file, crontab_error, pw, envp);
 			err_user = NULL;
-#else
-			e = load_entry(file, NULL, pw, envp);
-#endif
 			if (e) {
 				e->next = u->crontab;
 				u->crontab = e;

@@ -303,10 +303,8 @@ list_cmd() {
 	char	n[MAX_FNAME];
 	FILE	*f;
 	int	ch;
-#ifdef DEBIAN
 	int     x;
 	char    *ctnh;
-#endif
 
 	log_it(RealUser, Pid, "LIST", User);
 	(void) snprintf(n, MAX_FNAME, CRON_TAB(User));
@@ -322,10 +320,9 @@ list_cmd() {
 	/* file is open. copy to stdout, close.
 	 */
 	Set_LineNum(1)
-#ifdef DEBIAN
-	  /* DEBIAN: Don't list header lines unless CRONTAB_NOHEADER is
-	     'N'. */
-	  /* ignore the top few comments since we probably put them there.
+	  /* Don't list header lines unless CRONTAB_NOHEADER is 'N'.
+	   *
+	   * ignore the top few comments since we probably put them there.
 	   */
 	  if (!(ctnh = getenv("CRONTAB_NOHEADER")) ||
 	      toupper(*ctnh) != 'N') 
@@ -345,7 +342,6 @@ list_cmd() {
 		break;
 	    }
 	  }
-#endif
 	while (EOF != (ch = get_char(f)))
 		putchar(ch);
 	fclose(f);

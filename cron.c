@@ -26,6 +26,7 @@ static char rcsid[] = "$Id: cron.c,v 2.11 1994/01/15 20:43:43 vixie Exp $";
 #include "cron.h"
 #include <signal.h>
 
+#include <sys/stat.h>
 #include <sys/types.h>
 #include <fcntl.h>
 #include <libgen.h>
@@ -145,9 +146,7 @@ main(argc, argv)
 	database.tail = NULL;
 	database.sys_mtime = (time_t) 0;
 	database.user_mtime = (time_t) 0;
-#ifdef DEBIAN
 	database.sysd_mtime = (time_t) 0;
-#endif
 	load_database(&database);
 
 	set_time(TRUE);
@@ -273,10 +272,6 @@ main(argc, argv)
 	}
 }
 
-#ifdef DEBIAN
-#include <sys/stat.h>
-#include <fcntl.h>
-#endif
 
 static void
 run_reboot_jobs(db)
@@ -285,7 +280,7 @@ run_reboot_jobs(db)
 	register user		*u;
 	register entry		*e;
     int rbfd;
-#ifdef DEBIAN
+
 #define REBOOT_FILE "/var/run/crond.reboot"
 	/* Run on actual reboot, rather than cron restart */
 	if (access(REBOOT_FILE, F_OK) == 0) {
@@ -303,12 +298,7 @@ run_reboot_jobs(db)
 		close(rbfd);
 		log_it("CRON", getpid(),"INFO", "Running @reboot jobs");
 	}
-      
-
-        Debug(DMISC, ("[%d], Debian running reboot jobs\n",getpid()));
-    
-#endif
-        Debug(DMISC, ("[%d], vixie running reboot jobs\n", getpid()));
+        Debug(DMISC, ("[%d], running reboot jobs\n",getpid()));
 	for (u = db->head;  u != NULL;  u = u->next) {
 		for (e = u->crontab;  e != NULL;  e = e->next) {
 			if (e->flags & WHEN_REBOOT) {
