@@ -663,9 +663,6 @@ again: /* Loop point for retrying edit after error */
 	(void)signal(SIGINT, SIG_IGN);
 	(void)signal(SIGQUIT, SIG_IGN);
 
-        /* Give up privileges while editing */
-        swap_uids();
-
 	switch (pid = fork()) {
 	case -1:
 		perror("fork");
@@ -728,9 +725,6 @@ again: /* Loop point for retrying edit after error */
 	(void)signal(SIGINT, SIG_DFL);
 	(void)signal(SIGQUIT, SIG_DFL);
 	(void)signal(SIGTSTP, SIG_DFL);
-
-        /* Need privs again */
-        swap_uids_back();
 
 	switch (open_tmp_crontab(&fsbuf)) {
 	case -1:
