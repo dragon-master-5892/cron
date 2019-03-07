@@ -50,8 +50,9 @@ usage() {
 	char **dflags;
 
 	fprintf(stderr, "usage:  %s [-x [", ProgramName);
-	for(dflags = DebugFlagNames; *dflags; dflags++)
+	for (dflags = DebugFlagNames; *dflags; dflags++) {
 		fprintf(stderr, "%s%s", *dflags, dflags[1] ? "," : "]");
+	}
 	fprintf(stderr, "]\n");
 #else
 	fprintf(stderr, "usage: %s\n", ProgramName);
@@ -66,7 +67,7 @@ main(argc, argv)
 	char	*argv[];
 {
 	cron_db	database;
-	char *cs;
+	char	*cs;
 
 	ProgramName = basename(argv[0]);
 
@@ -148,7 +149,6 @@ main(argc, argv)
 	database.user_mtime = (time_t) 0;
 	database.sysd_mtime = (time_t) 0;
 	load_database(&database);
-
 	set_time(TRUE);
 	run_reboot_jobs(&database);
 	timeRunning = virtualTime = clockTime;
@@ -279,7 +279,7 @@ run_reboot_jobs(db)
 {
 	register user		*u;
 	register entry		*e;
-    int rbfd;
+	int			rbfd;
 
 	/* Run on actual reboot, rather than cron restart */
 	if (access(REBOOT_FILE, F_OK) == 0) {
@@ -297,7 +297,7 @@ run_reboot_jobs(db)
 		close(rbfd);
 		log_it("CRON", getpid(),"INFO", "Running @reboot jobs");
 	}
-        Debug(DMISC, ("[%d], running reboot jobs\n",getpid()));
+	Debug(DMISC, ("[%d], running reboot jobs\n", getpid()));
 	for (u = db->head;  u != NULL;  u = u->next) {
 		for (e = u->crontab;  e != NULL;  e = e->next) {
 			if (e->flags & WHEN_REBOOT) {

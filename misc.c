@@ -213,8 +213,7 @@ set_cron_cwd()
 			fprintf(stderr, "%s: created\n", CRONDIR);
 			stat(CRONDIR, &sb);
 		} else {
-			fprintf(stderr, "%s: mkdir: %s\n", CRONDIR,
-				strerror(errno));
+			fprintf(stderr, "%s: mkdir: %s\n", CRONDIR, strerror(errno));
 			exit(ERROR_EXIT);
 		}
 		(void) umask(um);
@@ -357,7 +356,7 @@ unget_char(ch, file)
 {
 	ungetc(ch, file);
 	if (ch == '\n')
-	       Set_LineNum(LineNumber - 1)
+		Set_LineNum(LineNumber - 1)
 }
 
 
@@ -522,7 +521,6 @@ log_it(username, xpid, event, detail)
 	int			msg_size;
 #endif /*LOG_FILE*/
 
-
 #if defined(LOG_FILE)
 	/* we assume that MAX_TEMPSTR will hold the date, time, &punctuation.
 	 */
@@ -578,9 +576,9 @@ log_it(username, xpid, event, detail)
 # ifdef LOG_CRON
 	openlog(ProgramName, LOG_PID, LOG_CRON);
 # else
-		openlog(ProgramName, LOG_PID);
+	openlog(ProgramName, LOG_PID);
 # endif
-	  
+  
 	syslog(LOG_INFO, "(%s) %s (%s)", username, event, detail);
 
 	closelog();

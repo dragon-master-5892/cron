@@ -31,6 +31,7 @@ static char rcsid[] = "$Id: database.c,v 2.8 1994/01/15 20:43:43 vixie Exp $";
 #include <sys/file.h>
 #include <time.h>
 
+
 #define TMAX(a,b) ((a)>(b)?(a):(b))
 
 /* Try to get maximum path name -- this isn't really correct, but we're
@@ -291,8 +292,8 @@ unlink_user(db, u)
 
 user *
 find_user(db, name)
-	cron_db	*db;
-	char	*name;
+	cron_db		*db;
+	char		*name;
 {
 	char	*env_get();
 	user	*u;
@@ -339,108 +340,110 @@ process_crontab(uname, fname, tabname, statbuf, new_db, old_db)
 			goto next_crontab;
 		}
 
-            if (fstat(crontab_fd, statbuf) < OK) {
-		log_it(fname, getpid(), "FSTAT FAILED", tabname);
-		goto next_crontab;
-            }
-            /* Check to make sure that the crontab is owned by the correct user
-               (or root) */
-            if (statbuf->st_uid != pw->pw_uid && statbuf->st_uid != ROOT_UID) {
-                log_it(fname, getpid(), "WRONG FILE OWNER", tabname);
-                force_rescan_user(old_db, new_db, fname, 0);
-		goto next_crontab;
-            }
+		if (fstat(crontab_fd, statbuf) < OK) {
+			log_it(fname, getpid(), "FSTAT FAILED", tabname);
+			goto next_crontab;
+		}
+		/* Check to make sure that the crontab is owned by the correct user
+		   (or root) */
 
-	    /* Check to make sure that the crontab is a regular file */
-            if (!S_ISREG(statbuf->st_mode)) {
-		log_it(fname, getpid(), "NOT A REGULAR FILE", tabname);
-		goto next_crontab;
-	    }
+		if (statbuf->st_uid != pw->pw_uid && statbuf->st_uid != ROOT_UID) {
+			log_it(fname, getpid(), "WRONG FILE OWNER", tabname);
+			force_rescan_user(old_db, new_db, fname, 0);
+			goto next_crontab;
+		}
 
-	    /* Check to make sure that the crontab's permissions are secure */
-            if ((statbuf->st_mode & 07777) != 0600) {
-		log_it(fname, getpid(), "INSECURE MODE (mode 0600 expected)", tabname);
-                force_rescan_user(old_db, new_db, fname, 0);
-		goto next_crontab;
-	    }
+		/* Check to make sure that the crontab is a regular file */
+		if (!S_ISREG(statbuf->st_mode)) {
+			log_it(fname, getpid(), "NOT A REGULAR FILE", tabname);
+			goto next_crontab;
+		}
 
-	    /* Check to make sure that there are no hardlinks to the crontab */
-            if (statbuf->st_nlink != 1) {
-		log_it(fname, getpid(), "NUMBER OF HARD LINKS > 1", tabname);
-                force_rescan_user(old_db, new_db, fname, 0);
-		goto next_crontab;
-	    }
-        } else {
-            /* System crontab path. These can be symlinks, but the
-               symlink and the target must be owned by root. */
-            if (lstat(tabname, statbuf) < OK) {
-		log_it(fname, getpid(), "LSTAT FAILED", tabname);
-		goto next_crontab;
-            }
-            if (S_ISLNK(statbuf->st_mode) && statbuf->st_uid != ROOT_UID) {
-                log_it(fname, getpid(), "WRONG SYMLINK OWNER", tabname);
-                force_rescan_user(old_db, new_db, fname, 0);
-		goto next_crontab;
-            }
-            if ((crontab_fd = open(tabname, O_RDONLY, 0)) < OK) {
-		/* crontab not accessible?
+		/* Check to make sure that the crontab's permissions are secure */
+		if ((statbuf->st_mode & 07777) != 0600) {
+			log_it(fname, getpid(), "INSECURE MODE (mode 0600 expected)", tabname);
+			force_rescan_user(old_db, new_db, fname, 0);
+			goto next_crontab;
+		}
+
+		/* Check to make sure that there are no hardlinks to the crontab */
+		if (statbuf->st_nlink != 1) {
+			log_it(fname, getpid(), "NUMBER OF HARD LINKS > 1", tabname);
+			force_rescan_user(old_db, new_db, fname, 0);
+			goto next_crontab;
+		}
+	} else {
+		/* System crontab path. These can be symlinks, but the
+		   symlink and the target must be owned by root. */
+		if (lstat(tabname, statbuf) < OK) {
+			log_it(fname, getpid(), "LSTAT FAILED", tabname);
+			goto next_crontab;
+		}
+		if (S_ISLNK(statbuf->st_mode) && statbuf->st_uid != ROOT_UID) {
+			log_it(fname, getpid(), "WRONG SYMLINK OWNER", tabname);
+			force_rescan_user(old_db, new_db, fname, 0);
+			goto next_crontab;
+		}
+		if ((crontab_fd = open(tabname, O_RDONLY, 0)) < OK) {
+			/* crontab not accessible?
 
 		   If tabname is a symlink, it's most probably just broken, so
 		   we force a rescan. Once the link is fixed, it will get picked
 		   up and processed again. If tabname is a regular file, this
 		   error is bad so we skip it instead.
 		 */
-		if (S_ISLNK(statbuf->st_mode)) {
-                    log_it(fname, getpid(), "CAN'T OPEN SYMLINK", tabname);
-                    force_rescan_user(old_db, new_db, fname, 0);
-                    goto next_crontab;
-                } else {
-		    log_it(fname, getpid(), "CAN'T OPEN", tabname);
-		    goto next_crontab;
+			if (S_ISLNK(statbuf->st_mode)) {
+				log_it(fname, getpid(), "CAN'T OPEN SYMLINK", tabname);
+				force_rescan_user(old_db, new_db, fname, 0);
+				goto next_crontab;
+			} else {
+				log_it(fname, getpid(), "CAN'T OPEN", tabname);
+				goto next_crontab;
+			}
 		}
-            }
 
-            if (fstat(crontab_fd, statbuf) < OK) {
-		log_it(fname, getpid(), "FSTAT FAILED", tabname);
-		goto next_crontab;
-            }
+		if (fstat(crontab_fd, statbuf) < OK) {
+			log_it(fname, getpid(), "FSTAT FAILED", tabname);
+			goto next_crontab;
+		}
 
-            /* Check to make sure that the crontab is owned by root */
-            if (statbuf->st_uid != ROOT_UID) {
-                log_it(fname, getpid(), "WRONG FILE OWNER", tabname);
-                force_rescan_user(old_db, new_db, fname, 0);
-		goto next_crontab;
-            }
+		/* Check to make sure that the crontab is owned by root */
+		if (statbuf->st_uid != ROOT_UID) {
+			log_it(fname, getpid(), "WRONG FILE OWNER", tabname);
+			force_rescan_user(old_db, new_db, fname, 0);
+			goto next_crontab;
+		}
 
-            /* Check to make sure that the crontab is a regular file */
-            if (!S_ISREG(statbuf->st_mode)) {
-		log_it(fname, getpid(), "NOT A REGULAR FILE", tabname);
-		goto next_crontab;
-	    }
+		/* Check to make sure that the crontab is a regular file */
+		if (!S_ISREG(statbuf->st_mode)) {
+			log_it(fname, getpid(), "NOT A REGULAR FILE", tabname);
+			goto next_crontab;
+		}
 
-            /* Check to make sure that the crontab is writable only by root
-	     * This should really be in sync with the check for users above
-	     * (mode 0600). An upgrade path could be implemented for 4.1
-	     */
-	    if ((statbuf->st_mode & S_IWGRP) || (statbuf->st_mode & S_IWOTH)) {
-		log_it(fname, getpid(), "INSECURE MODE (group/other writable)", tabname);
-                force_rescan_user(old_db, new_db, fname, 0);
-		goto next_crontab;
-	    }
-            /* Technically, we should also check whether the parent dir is
- 	     * writable, and so on. This would only make proper sense for
- 	     * regular files; we can't realistically check all possible
- 	     * security issues resulting from symlinks. We'll just assume that
- 	     * root will handle responsible when creating them.
-	     */
+		/* Check to make sure that the crontab is writable only by root
+		 * This should really be in sync with the check for users above
+		 * (mode 0600). An upgrade path could be implemented for 4.1
+		 */
+		if ((statbuf->st_mode & S_IWGRP) || (statbuf->st_mode & S_IWOTH)) {
+			log_it(fname, getpid(), "INSECURE MODE (group/other writable)", tabname);
+			force_rescan_user(old_db, new_db, fname, 0);
+			goto next_crontab;
+		}
+		/* Technically, we should also check whether the parent dir is
+		 * writable, and so on. This would only make proper sense for
+		 * regular files; we can't realistically check all possible
+		 * security issues resulting from symlinks. We'll just assume that
+		 * root will handle responsible when creating them.
+		 */
 
-	    /* Check to make sure that there are no hardlinks to the crontab */
-            if (statbuf->st_nlink != 1) {
-		log_it(fname, getpid(), "NUMBER OF HARD LINKS > 1", tabname);
-                force_rescan_user(old_db, new_db, fname, 0);
-		goto next_crontab;
-	    }
-        }
+		/* Check to make sure that there are no hardlinks to the crontab */
+		if (statbuf->st_nlink != 1) {
+			log_it(fname, getpid(), "NUMBER OF HARD LINKS > 1", tabname);
+			force_rescan_user(old_db, new_db, fname, 0);
+			goto next_crontab;
+		}
+	}
+
         /*
          * The link count check is not sufficient (the owner may
          * delete their original link, reducing the link count back to
@@ -630,27 +633,27 @@ check_orphans(cron_db *db) {
 
 static void
 add_orphan(const char *uname, const char *fname, const char *tabname) {
-        orphan *o; 
+	orphan *o;
 
-        o = calloc(1, sizeof(*o));
-        if (o == NULL)
-                return;
+	o = calloc(1, sizeof(*o));
+	if (o == NULL)
+		return;
 
-        if (uname)
-                if ((o->uname=strdup(uname)) == NULL)
-                        goto cleanup;
+	if (uname)
+		if ((o->uname=strdup(uname)) == NULL)
+			goto cleanup;
 
-        if (fname)
-                if ((o->fname=strdup(fname)) == NULL)
-                        goto cleanup;
+	if (fname)
+		if ((o->fname=strdup(fname)) == NULL)
+			goto cleanup;
 
-        if (tabname)
-                if ((o->tabname=strdup(tabname)) == NULL)
-                        goto cleanup;
+	if (tabname)
+		if ((o->tabname=strdup(tabname)) == NULL)
+			goto cleanup;
 
-        o->next = orphans;
-        orphans = o;
-        return;
+	o->next = orphans;
+	orphans = o;
+	return;
 
 cleanup:
         free_orphan(o);

@@ -351,19 +351,17 @@ child_process(e, u)
 #endif
 #ifdef WITH_SELINUX
 			if (is_selinux_enabled() > 0) {
-			    if (u->scontext != 0L) {
-                                if (setexeccon(u->scontext) < 0) {
-                                    if (security_getenforce() > 0) {
-                                        fprintf(stderr, "Could not set exec context to %s for user  %s\n", u->scontext,u->name);
-                                        _exit(ERROR_EXIT);
-                                    }
-			        }
-                            }
-			    else if(security_getenforce() > 0)
-			    {
-                                fprintf(stderr, "Error, must have a security context for the cron job when in enforcing mode.\nUser %s.\n", u->name);
-                                _exit(ERROR_EXIT);
-			    }
+				if (u->scontext != 0L) {
+					if (setexeccon(u->scontext) < 0) {
+						if (security_getenforce() > 0) {
+							fprintf(stderr, "Could not set exec context to %s for user  %s\n", u->scontext,u->name);
+							_exit(ERROR_EXIT);
+						}
+					}
+				} else if (security_getenforce() > 0) {
+					fprintf(stderr, "Error, must have a security context for the cron job when in enforcing mode.\nUser %s.\n", u->name);
+					_exit(ERROR_EXIT);
+				}
 			}
 #endif
 			execle(shell, shell, "-c", e->cmd, (char *)0, jobenv);
@@ -468,7 +466,7 @@ child_process(e, u)
 	/* wait for children to die.
 	 */
 	int status = 0;
-	for (;  children > 0;  children--)
+	for (; children > 0; children--)
 	{
 		char		msg[256];
 		WAIT_T		waiter;
@@ -563,36 +561,40 @@ child_process(e, u)
 			arpadate(&StartTime));
 # endif /* MAIL_DATE */
 	fprintf(mail, "MIME-Version: 1.0\n");
-	if ( content_type == 0L ) {
+
+	if (content_type == 0L) {
 		fprintf(mail, "Content-Type: text/plain; charset=%s\n",
-				cron_default_mail_charset
-		       );
-	} else {   
+			cron_default_mail_charset);
+	} else {
 		/* user specified Content-Type header.
 		 * disallow new-lines for security reasons
 		 * (else users could specify arbitrary mail headers!)
 		 */
-		char *nl=content_type;
+		char *nl = content_type;
 		size_t ctlen = strlen(content_type);
 
-		while(  (*nl != '\0')
-				&& ((nl=strchr(nl,'\n')) != 0L)
-				&& (nl < (content_type+ctlen))
-		     ) *nl = ' ';
-		fprintf(mail,"Content-Type: %s\n", content_type);
+		while ((*nl != '\0') &&
+				((nl=strchr(nl,'\n')) != 0L) &&
+				(nl < (content_type+ctlen))) {
+			*nl = ' ';
+		}
+	       fprintf(mail,"Content-Type: %s\n", content_type);
 	}
-	if ( content_transfer_encoding != 0L ) {
-		char *nl=content_transfer_encoding;
-		size_t ctlen = strlen(content_transfer_encoding);
-		while(  (*nl != '\0')
-				&& ((nl=strchr(nl,'\n')) != 0L)
-				&& (nl < (content_transfer_encoding+ctlen))
-		     ) *nl = ' ';
 
-		fprintf(mail,"Content-Transfer-Encoding: %s\n", content_transfer_encoding);
+	if (content_transfer_encoding != 0L) {
+		char *nl = content_transfer_encoding;
+		size_t ctlen = strlen(content_transfer_encoding);
+		while ((*nl != '\0') &&
+				((nl = strchr(nl,'\n')) != 0L) &&
+				(nl < (content_transfer_encoding+ctlen))) {
+			*nl = ' ';
+		}
+
+		fprintf(mail,"Content-Transfer-Encoding: %s\n",
+				content_transfer_encoding);
+	} else {
+		fprintf(mail,"Content-Transfer-Encoding: 8bit\n");
 	}
-	else
-		fprintf(mail, "Content-Transfer-Encoding: 8bit\n");
 
 	for (env = e->envp;  *env;  env++)
 		fprintf(mail, "X-Cron-Env: <%s>\n",

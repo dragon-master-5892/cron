@@ -153,13 +153,12 @@ main(argc, argv)
 	exit(exitstatus);
 	/*NOTREACHED*/
 }
-	
+
 #if DEBUGGING
 char *getoptarg = "u:lerix:";
 #else
 char *getoptarg = "u:leri";
 #endif
-
 
 static void
 parse_args(argc, argv)
@@ -303,8 +302,8 @@ list_cmd() {
 	char	n[MAX_FNAME];
 	FILE	*f;
 	int	ch;
-	int     x;
-	char    *ctnh;
+	int	x;
+	char	*ctnh;
 
 	log_it(RealUser, Pid, "LIST", User);
 	(void) snprintf(n, MAX_FNAME, CRON_TAB(User));
@@ -320,28 +319,29 @@ list_cmd() {
 	/* file is open. copy to stdout, close.
 	 */
 	Set_LineNum(1)
-	  /* Don't list header lines unless CRONTAB_NOHEADER is 'N'.
-	   *
-	   * ignore the top few comments since we probably put them there.
-	   */
-	  if (!(ctnh = getenv("CRONTAB_NOHEADER")) ||
-	      toupper(*ctnh) != 'N') 
-	    {
-	    for (x = 0;  x < NHEADER_LINES;  x++) {
-	      ch = get_char(f);
-	      if (EOF == ch)
-		break;
-	      if ('#' != ch) {
-		putchar(ch);
-		break;
-	      }
-	      while (EOF != (ch = get_char(f)))
-		if (ch == '\n')
-		  break;
-	      if (EOF == ch)
-		break;
-	    }
-	  }
+
+	/* Don't list header lines unless CRONTAB_NOHEADER is 'N'.
+	 *
+	 * ignore the top few comments since we probably put them there.
+	 */
+	if (!(ctnh = getenv("CRONTAB_NOHEADER")) || toupper(*ctnh) != 'N') {
+		for (x = 0;  x < NHEADER_LINES;  x++) {
+			ch = get_char(f);
+			if (EOF == ch)
+				break;
+
+			if ('#' != ch) {
+				putchar(ch);
+				break;
+			}
+			while (EOF != (ch = get_char(f)))
+				if (ch == '\n')
+					break;
+			if (EOF == ch)
+				break;
+		}
+	}
+
 	while (EOF != (ch = get_char(f)))
 		putchar(ch);
 	fclose(f);
@@ -418,38 +418,37 @@ create_tmp_crontab()
 	/* Create the temp directory. Note that since crontab is
 	setuid(root), TMPDIR only work for root. */
 	if ((tmp=getenv("TMPDIR")) && strlen(tmp) < MAX_FNAME) {
-	  strcpy(Directory, tmp);
+		strcpy(Directory, tmp);
 	} else {
-	  strcpy(Directory,"/tmp");
+		strcpy(Directory,"/tmp");
 	}
 
-        if (strlen(Directory) + strlen(template) < MAX_FNAME) {
-                strcat(Directory, template);
-        } else {
-                fprintf(stderr, "TMPDIR value is to long -- exiting\n");
-                Directory[0] = '\0';
-                return -1;
-        }
+	if (strlen(Directory) + strlen(template) < MAX_FNAME) {
+		strcat(Directory, template);
+	} else {
+		fprintf(stderr, "TMPDIR value is to long -- exiting\n");
+		Directory[0] = '\0';
+		return -1;
+	}
 
-        if (!mkdtemp(Directory)) {
-                perror(Directory);
-                Directory[0] = '\0';
-                return -1;
-        }
+	if (!mkdtemp(Directory)) {
+		perror(Directory);
+		Directory[0] = '\0';
+		return -1;
+	}
 
-        /* Now create the actual temporary crontab file */
-        if (snprintf(Filename, MAX_FNAME, "%s/crontab", Directory)
-            >= MAX_FNAME) {
-                fprintf(stderr, "Temporary filename too long - aborting\n");
-                Filename[0] = '\0';
-                return -1;
-        }
-        if ((nfd=open(Filename, O_CREAT|O_EXCL|O_WRONLY, 0600)) == -1) {
-                perror(Filename);
-                Filename[0] = '\0';
-                return -1;
-        }
-        return nfd;
+	/* Now create the actual temporary crontab file */
+	if (snprintf(Filename, MAX_FNAME, "%s/crontab", Directory) >= MAX_FNAME) {
+		fprintf(stderr, "Temporary filename too long - aborting\n");
+		Filename[0] = '\0';
+		return -1;
+	}
+	if ((nfd=open(Filename, O_CREAT|O_EXCL|O_WRONLY, 0600)) == -1) {
+		perror(Filename);
+		Filename[0] = '\0';
+		return -1;
+	}
+	return nfd;
 }
 
 /* Re-open the new (temporary) crontab, and check to make sure that
@@ -634,12 +633,10 @@ edit_cmd() {
 		while (EOF != (ch = get_char(f)))
 			putc(ch, NewCrontab);
 	fclose(f);
-
 	if (ferror(NewCrontab)) {
 		fprintf(stderr, "%s: error while writing new crontab to %s\n",
 			ProgramName, Filename);
 	}
-
 	if (fstat(t, &fsbuf) < 0) {
 		perror("unable to stat temp file");
 		goto fatal;
@@ -739,20 +736,20 @@ again: /* Loop point for retrying edit after error */
         /* Need privs again */
         swap_uids_back();
 
-        switch (open_tmp_crontab(&fsbuf)) {
-        case -1:
-                fprintf(stderr, "Error while editing crontab\n");
-                goto fatal;
-        case 1:
-                fprintf(stderr, "No modification made\n");
-                goto remove;
-        case 0:
-                break;
-        default:
-                fprintf(stderr,
-                        "cron@packages.debian.org fscked up. Send him a nasty note\n");
-                break;
-        }
+	switch (open_tmp_crontab(&fsbuf)) {
+	case -1:
+		fprintf(stderr, "Error while editing crontab\n");
+		goto fatal;
+	case 1:
+		fprintf(stderr, "No modification made\n");
+		goto remove;
+	case 0:
+		break;
+	default:
+		fprintf(stderr,
+			"cron@packages.debian.org fscked up. Send him a nasty note\n");
+		break;
+	}
 
 	fprintf(stderr, "%s: installing new crontab\n", ProgramName);
 	switch (replace_cmd()) {
@@ -925,21 +922,20 @@ replace_cmd() {
 		return (-2);
 	}
 
-
 	if (fclose(tmp) == EOF) {
 		perror("fclose");
 		unlink(tn);
 		return (-2);
 	}
 
-        /* Root on behalf of another user must set file owner to that user */
-        if (getuid() == ROOT_UID && strcmp(User, RealUser) != 0) {
-            if (chown(tn, pw->pw_uid, -1) != 0) {
-                perror("chown");
-                unlink(tn);
-                return -2;
-            }
-        }
+	/* Root on behalf of another user must set file owner to that user */
+	if (getuid() == ROOT_UID && strcmp(User, RealUser) != 0) {
+		if (chown(tn, pw->pw_uid, -1) != 0) {
+			perror("chown");
+			unlink(tn);
+			return -2;
+		}
+	}
 
 	(void) snprintf(n, sizeof(n), CRON_TAB(User));
 	if (rename(tn, n)) {
@@ -948,8 +944,6 @@ replace_cmd() {
 		unlink(tn);
 		return (-2);
 	}
-
-
 	log_it(RealUser, Pid, "REPLACE", User);
 
 	poke_daemon();
