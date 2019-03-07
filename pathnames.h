@@ -79,7 +79,7 @@
 #endif
 
 #ifndef REBOOT_FILE
-# define REBOOT_FILE "/var/run/crond.reboot"
+# define REBOOT_FILE "/run/crond.reboot"
 #endif
 
 
