@@ -1,5 +1,6 @@
 cron (3.0pl1-127+deb8u2) jessie-security; urgency=medium
 
+  [ Christian Kastner ]
   * SECURITY: Fix bypass of /etc/cron.{allow,deny} on failure to open
     If these files exist, then they must be readable by the user executing
     crontab(1). Users will now be denied by default if they aren't.
@@ -22,7 +23,10 @@ cron (3.0pl1-127+deb8u2) jessie-security; urgency=medium
     (CVE-2017-9525)
   * Add d/NEWS altering to the new 1000 lines limit.
 
- -- Christian Kastner <ckk@debian.org>  Sun, 17 Mar 2019 14:12:24 +0100
+  [ Mike Gabriel ]
+  * debian/NEWS: Fix <distribution> from unstable to jessie-security.
+
+ -- Mike Gabriel <sunweaver@debian.org>  Thu, 21 Mar 2019 20:43:10 +0100
 
 cron (3.0pl1-127+deb8u1) jessie; urgency=medium
 
