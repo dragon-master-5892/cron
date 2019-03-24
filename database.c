@@ -63,7 +63,7 @@ load_database(old_db)
 	DIR		*dir;
 	struct stat	statbuf;
 	struct stat	syscron_stat;
-	DIR_T		*dp;
+	DIR_T   	*dp;
 	cron_db		new_db;
 	user		*u, *nu;
 	struct stat     syscrond_stat;
