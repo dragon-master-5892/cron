@@ -1,3 +1,19 @@
+cron (3.0pl1-135) unstable; urgency=medium
+
+  [ Laurent Bigonville ]
+  * Stop using obsolete SELinux API (Closes: #924716)
+
+  [ Christian Kastner ]
+  * d/control: Bump Standards-Version to 4.4.0 (no changes needed)
+  * cron.8: Add missing reference to .dpkg-old. Thanks, Vincent Lefevre!
+    (Closes: #926713)
+
+  [ Jakub Wilk ]
+  * crontab.5: Fix misuse of en-dash in examples, and remove stray character
+    from the LIMITATIONS example. (Closes: #934543)
+
+ -- Christian Kastner <ckk@debian.org>  Sun, 15 Sep 2019 09:13:43 +0200
+
 cron (3.0pl1-134) unstable; urgency=medium
 
   * Increase maximum crontab length to 10,000 lines.
