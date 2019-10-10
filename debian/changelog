@@ -1,3 +1,12 @@
+cron (3.0pl1-136) unstable; urgency=medium
+
+  * Convert package to source format 3.0 (quilt). Finally.
+    The conversion was mostly manual, and the process was documented in
+    debian/source-format-3.md. (Closes: #806225)
+  * Bump Standards-Version to 4.5.0 (no changes needed)
+
+ -- Christian Kastner <ckk@debian.org>  Mon, 10 Feb 2020 20:16:06 +0100
+
 cron (3.0pl1-135) unstable; urgency=medium
 
   [ Laurent Bigonville ]
