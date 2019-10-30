@@ -541,8 +541,9 @@ replace_cmd() {
 	Set_LineNum(1)
 	while (EOF != (ch = get_char(NewCrontab)))
 		putc(ch, tmp);
+	fflush(tmp);  rewind(tmp);
 
-	if (ferror(tmp) || fflush(tmp) || fsync(fileno(tmp))) {
+	if (ferror(tmp)) {
 		fprintf(stderr, "%s: %s: %s\n",
 			ProgramName, tn, strerror(errno));
 		fclose(tmp);  unlink(tn);
@@ -551,7 +552,7 @@ replace_cmd() {
 
 	/* check the syntax of the file being installed.
 	 */
-	rewind(tmp);
+
 	/* BUG: was reporting errors after the EOF if there were any errors
 	 * in the file proper -- kludged it by stopping after first error.
 	 *		vix 31mar87
