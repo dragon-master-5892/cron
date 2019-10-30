@@ -53,10 +53,7 @@ strdup(str)
 {
 	char	*temp;
 
-	if ((temp = malloc(strlen(str) + 1)) == NULL) {
-		errno = ENOMEM;
-		return NULL;
-	}
+	temp = malloc(strlen(str) + 1);
 	(void) strcpy(temp, str);
 	return temp;
 }

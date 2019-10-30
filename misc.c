@@ -479,12 +479,7 @@ log_it(username, xpid, event, detail)
 		     + strlen(event)
 		     + strlen(detail)
 		     + MAX_TEMPSTR);
-	if (msg == NULL) {
-		/* damn, out of mem and we did not test that before... */
-		fprintf(stderr, "%s: Run OUT OF MEMORY while %s\n",
-		    ProgramName, __FUNCTION__);
-	    return;
-	}
+
 	if (LogFD < OK) {
 		LogFD = open(LOG_FILE, O_WRONLY|O_APPEND|O_CREAT, 0600);
 		if (LogFD < OK) {
@@ -629,8 +624,7 @@ mkprints(src, len)
 {
 	register char *dst = malloc(len*4 + 1);
 
-	if (dst)
-		mkprint(dst, src, len);
+	mkprint(dst, src, len);
 
 	return dst;
 }

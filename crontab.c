@@ -503,10 +503,6 @@ replace_cmd() {
 	time_t	now = time(NULL);
 	char	**envp = env_init();
 
-	if (envp == NULL) {
-		fprintf(stderr, "%s: Cannot allocate memory.\n", ProgramName);
-		return (-2);
-	}
 	(void) sprintf(n, "tmp.%d", Pid);
 	(void) sprintf(tn, CRON_TAB(n));
 	if (!(tmp = fopen(tn, "w+"))) {

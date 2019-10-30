@@ -91,7 +91,6 @@ load_entry(file, error_func, pw, envp)
 	int	ch;
 	char	cmd[MAX_COMMAND];
 	char	envstr[MAX_ENVSTR];
-	char	**tenvp;
 
 	Debug(DPARS, ("load_entry()...about to eat comments\n"))
 
@@ -107,10 +106,6 @@ load_entry(file, error_func, pw, envp)
 	 */
 
 	e = (entry *) calloc(sizeof(entry), sizeof(char));
-	if (e == NULL) {
-		log_it("CRON", getpid(), "OOM", "Out of memory parsing crontab");
-		return NULL;
-	}
 
 	if (ch == '@') {
 		/* all of these should be flagged and load-limited; i.e.,
@@ -252,52 +247,24 @@ load_entry(file, error_func, pw, envp)
 	/* copy and fix up environment.  some variables are just defaults and
 	 * others are overrides.
 	 */
-	if ((e->envp = env_copy(envp)) == NULL) {
-		ecode = e_none;
-		goto eof;
-	}
+	e->envp = env_copy(envp);
 	if (!env_get("SHELL", e->envp)) {
 		sprintf(envstr, "SHELL=%s", _PATH_BSHELL);
-		if ((tenvp = env_set(e->envp, envstr))) {
-			e->envp = tenvp;
-		} else {
-			ecode = e_none;
-			goto eof;
-		}
+		e->envp = env_set(e->envp, envstr);
 	}
 	if (!env_get("HOME", e->envp)) {
 		sprintf(envstr, "HOME=%s", pw->pw_dir);
-		if ((tenvp = env_set(e->envp, envstr))) {
-			e->envp = tenvp;
-		} else {
-			ecode = e_none;
-			goto eof;
-		}
+		e->envp = env_set(e->envp, envstr);
 	}
 	if (!env_get("PATH", e->envp)) {
 		sprintf(envstr, "PATH=%s", _PATH_DEFPATH);
-		if ((tenvp = env_set(e->envp, envstr))) {
-			e->envp = tenvp;
-		} else {
-			ecode = e_none;
-			goto eof;
-		}
+		e->envp = env_set(e->envp, envstr);
 	}
 	sprintf(envstr, "%s=%s", "LOGNAME", pw->pw_name);
-	if ((tenvp = env_set(e->envp, envstr))) {
-		e->envp = tenvp;
-	} else {
-		ecode = e_none;
-		goto eof;
-	}
+	e->envp = env_set(e->envp, envstr);
 #if defined(BSD)
 	sprintf(envstr, "%s=%s", "USER", pw->pw_name);
-	if ((tenvp = env_set(e->envp, envstr))) {
-		e->envp = tenvp;
-	} else {
-		ecode = e_none;
-		goto eof;
-	}
+	e->envp = env_set(e->envp, envstr);
 #endif
 
 	Debug(DPARS, ("load_entry()...about to parse command\n"))
@@ -318,10 +285,7 @@ load_entry(file, error_func, pw, envp)
 
 	/* got the command in the 'cmd' string; save it in *e.
 	 */
-	if ((e->cmd = strdup(cmd)) == NULL) {
-		ecode = e_none;
-		goto eof;
-	}
+	e->cmd = strdup(cmd);
 
 	Debug(DPARS, ("load_entry()...returning successfully\n"))
 
@@ -330,10 +294,6 @@ load_entry(file, error_func, pw, envp)
 	return e;
 
  eof:
-	if (e->envp)
-		env_free(e->envp);
-	if (e->cmd)
-		free(e->cmd);
 	free(e);
 	if (ecode != e_none && error_func)
 		(*error_func)(ecodes[(int)ecode]);
