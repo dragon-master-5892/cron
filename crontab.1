@@ -118,11 +118,6 @@ There is one file for each user's crontab under the /var/spool/cron/crontabs
 directory.  Users are not allowed to edit the files under that directory
 directly to ensure that only users allowed by the system to run periodic tasks
 can add them, and only syntactically correct crontabs will be written there.
-This is enforced by having the directory writable only by the
-.I crontab
-group and configuring
-.I crontab
-command with the setgid bid set for that specific group.
 .SH STANDARDS
 The
 .I crontab

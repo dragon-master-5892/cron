@@ -110,6 +110,7 @@ main(argc, argv)
 		argv[1] = "-";
 	}
 	parse_args(argc, argv);		/* sets many globals, opens a file */
+	set_cron_uid();
 	set_cron_cwd();
 	if (!allowed(User)) {
 		if (getuid() != 0) {
@@ -372,6 +373,12 @@ create_tmp_crontab()
 		return -1;
 	}
 
+	if (chown(Directory, getuid(), getgid()) < 0) {
+		perror(Directory);
+		Directory[0] = '\0';
+		return -1;
+	}
+
 	/* Now create the actual temporary crontab file */
 	if (snprintf(Filename, MAX_FNAME, "%s/crontab", Directory) >= MAX_FNAME) {
 		fprintf(stderr, "Temporary filename too long - aborting\n");
@@ -406,7 +413,7 @@ open_tmp_crontab(fsbuf)
 		perror("fstat");
 		return -1;
 	}
-	if (statbuf.st_uid != getuid()) {
+	if (statbuf.st_uid != getuid() || statbuf.st_gid != getgid()) {
 		fprintf(stderr, "Temporary crontab no longer owned by you.\n");
 		return -1;;
 	}
@@ -575,10 +582,6 @@ again: /* Loop point for retrying edit after error */
 		goto fatal;
 	case 0:
 		/* child */
-		if (setgid(getgid()) < 0) {
-			perror("setgid(getgid())");
-			exit(ERROR_EXIT);
-		}
 		if (setuid(getuid()) < 0) {
 			perror("setuid(getuid())");
 			exit(ERROR_EXIT);
@@ -813,6 +816,16 @@ replace_cmd() {
 		return (-1);
 	}
 
+#ifdef HAS_FCHOWN
+	if (fchown(fileno(tmp), ROOT_UID, -1) < OK)
+#else
+	if (chown(tn, ROOT_UID, -1) < OK)
+#endif
+	{
+		perror("chown");
+		fclose(tmp);  unlink(tn);
+		return (-2);
+	}
 
 #ifdef HAS_FCHMOD
 	if (fchmod(fileno(tmp), 0600) < OK)
@@ -829,15 +842,6 @@ replace_cmd() {
 		perror("fclose");
 		unlink(tn);
 		return (-2);
-	}
-
-	/* Root on behalf of another user must set file owner to that user */
-	if (getuid() == ROOT_UID && strcmp(User, RealUser) != 0) {
-		if (chown(tn, pw->pw_uid, -1) != 0) {
-			perror("chown");
-			unlink(tn);
-			return -2;
-		}
 	}
 
 	(void) snprintf(n, sizeof(n), CRON_TAB(User));
