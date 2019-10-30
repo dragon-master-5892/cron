@@ -308,7 +308,6 @@ static long GMToff;
 int	stay_foreground;
 int	lsbsysinit_mode;
 int	log_level;
-int	fqdn_in_subject;
 
 char	cron_default_mail_charset[MAX_ENVSTR] = "";
 
@@ -326,7 +325,6 @@ extern	char	*copyright[],
 		*ProgramName;
 extern	int	lsbsysinit_mode;
 extern	int	log_level;
-extern	int	fqdn_in_subject;
 extern	int	LineNumber;
 extern	time_t	StartTime;
 extern  time_min timeRunning;

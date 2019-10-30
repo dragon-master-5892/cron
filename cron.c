@@ -448,9 +448,9 @@ sighup_handler(int x) {
 
 
 #if DEBUGGING
-const char *getoptarg = "flL:nx:";
+const char *getoptarg = "flL:x:";
 #else
-const char *getoptarg = "flL:n";
+const char *getoptarg = "flL:";
 #endif
 
 static void
@@ -463,7 +463,6 @@ parse_args(argc, argv)
 	stay_foreground = 0;
 	lsbsysinit_mode = 0;
 	log_level = 1;
-	fqdn_in_subject = 0;
 
 	while (EOF != (argch = getopt(argc, argv, getoptarg))) {
 		switch (argch) {
@@ -477,9 +476,6 @@ parse_args(argc, argv)
 			break;
 		case 'L':
 			log_level = atoi(optarg);
-			break;
-		case 'n':
-			fqdn_in_subject = 1;
 			break;
 #if DEBUGGING
 		case 'x':
