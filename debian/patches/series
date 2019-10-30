@@ -1,3 +1,4 @@
+fixes/Handle-escapes-in-job-input.patch
 fixes/Tolerate-empty-EDITOR-and-VISUAL-envvars.patch
 fixes/Use-strftime-to-print-time.patch
 fixes/fsync-to-check-for-full-disk.patch

@@ -138,21 +138,13 @@ child_process(e, u)
 	 * command, and subsequent characters are the additional input to
 	 * the command.  Subsequent %'s will be transformed into newlines,
 	 * but that happens later.
-	 *
-	 * If there are escaped %'s, remove the escape character.
 	 */
 	/*local*/{
 		register int escaped = FALSE;
 		register int ch;
-		register char *p;
 
-		for (input_data = p = e->cmd; (ch = *input_data);
-		    input_data++, p++) {
-			if (p != input_data)
-				*p = ch;
+		for (input_data = e->cmd;  ch = *input_data;  input_data++) {
 			if (escaped) {
-				if (ch == '%' || ch == '\\')
-					*--p = ch;
 				escaped = FALSE;
 				continue;
 			}
@@ -165,7 +157,6 @@ child_process(e, u)
 				break;
 			}
 		}
-		*p = '\0';
 	}
 
 	/* fork again, this time so we can exec the user's command.
@@ -322,7 +313,7 @@ child_process(e, u)
 		 *	%  -> \n
 		 *	\x -> \x	for all x != %
 		 */
-		while ((ch = *input_data++) != '\0') {
+		while (ch = *input_data++) {
 			if (escaped) {
 				if (ch != '%')
 					putc('\\', out);
