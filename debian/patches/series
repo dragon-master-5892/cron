@@ -1,3 +1,4 @@
+fixes/crontab-must-be-regular-file.patch
 fixes/Allow-editors-with-tmpfiles.patch
 fixes/Improve-retry-prompt.patch
 fixes/Dont-die-on-missing-spool-dir.patch
