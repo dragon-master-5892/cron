@@ -1,3 +1,4 @@
+fixes/Avoid-predictable-filenames.patch
 fixes/Cleanup-tmpfiles.patch
 fixes/Set-umask-while-editing-crontab.patch
 fixes/crontab-must-be-regular-file.patch
