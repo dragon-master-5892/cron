@@ -31,7 +31,6 @@ static char rcsid[] = "$Id: cron.c,v 2.11 1994/01/15 20:43:43 vixie Exp $";
 # include <time.h>
 #endif
 
-#include <sys/stat.h>
 #include <sys/types.h>
 #include <fcntl.h>
 
@@ -149,25 +148,7 @@ run_reboot_jobs(db)
 {
 	register user		*u;
 	register entry		*e;
-	int			rbfd;
 
-	/* Run on actual reboot, rather than cron restart */
-	if (access(REBOOT_FILE, F_OK) == 0) {
-		/* File exists, return */
-		log_it("CRON", getpid(),"INFO",
-			"Skipping @reboot jobs -- not system startup");
-		return;
-	}
-	/* Create the file */
-	if ((rbfd = creat(REBOOT_FILE, S_IRUSR & S_IWUSR)) < 0) {
-		/* Bad news, bail out */
-		log_it("CRON",getpid(),"DEATH","Can't create reboot check file");
-		exit(0);
-	} else {
-		close(rbfd);
-		log_it("CRON", getpid(),"INFO", "Running @reboot jobs");
-	}
-	Debug(DMISC, ("[%d], running reboot jobs\n", getpid()));
 	for (u = db->head;  u != NULL;  u = u->next) {
 		for (e = u->crontab;  e != NULL;  e = e->next) {
 			if (e->flags & WHEN_REBOOT) {

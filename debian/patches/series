@@ -1,3 +1,4 @@
+fixes/Dont-run-reboot-jobs-on-restart.patch
 fixes/Backport-crontab-envparser-from-v4.1.patch
 fixes/Send-proper-8-bit-emails.patch
 fixes/Dont-silently-truncate-commands.patch
