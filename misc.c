@@ -288,8 +288,7 @@ acquire_daemonlock(closeflag)
 			log_it("CRON", getpid(), "DEATH", buf);
 			exit(ERROR_EXIT);
 		}
-		snprintf(buf, MAX_TEMPSTR, "pidfile fd = %d", fd);
-		log_it("CRON", getpid(), "INFO", buf);
+
 		(void) fcntl(fd, F_SETFD, 1);
 	}
 

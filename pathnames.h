@@ -49,7 +49,7 @@
 			 */
 #define	ALLOW_FILE	"/etc/cron.allow"		/*-*/
 #define DENY_FILE	"/etc/cron.deny"		/*-*/
-/* #define LOG_FILE	"log"		/*-*/
+#define LOG_FILE	"log"		/*-*/
 
 			/* where should the daemon stick its PID?
 			 */

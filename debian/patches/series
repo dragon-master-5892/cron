@@ -1,3 +1,4 @@
+features/Logging-enhancements.patch
 features/Make-crontab-SGID-crontab.patch
 features/Enable-setting-content-headers-in-email.patch
 features/Open-close-syslog-on-every-call.patch
