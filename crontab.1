@@ -24,7 +24,7 @@ crontab \- maintain crontab files for individual users (Vixie Cron)
 .SH SYNOPSIS
 crontab [ \-u user ] file
 .br
-crontab [ \-u user ] [ \-i ] { \-e | \-l | \-r }
+crontab [ \-u user ] [ \-e ] { \-l | \-r }
 .SH DESCRIPTION
 .I crontab
 is the program used to install, deinstall or list the tables
@@ -100,10 +100,6 @@ from the editor, the modified crontab will be installed automatically.  If
 neither of the environment variables is defined, then the
 default editor /usr/bin/editor is used.
 .PP
-The
-.I \-i
-option modifies the \-r option to prompt the user for a 'y/Y' response
-before actually removing the crontab.
 .SH DEBIAN SPECIFIC
 The "out-of-the-box" behaviour for
 .I crontab \-l
