@@ -292,7 +292,6 @@ time_min virtualTime;
 time_min clockTime;
 static long GMToff;
 
-int	stay_foreground;
 int	lsbsysinit_mode;
 
 char	cron_default_mail_charset[MAX_ENVSTR] = "";
