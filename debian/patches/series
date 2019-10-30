@@ -1,3 +1,4 @@
+fixes/crontab-detect-missing-eol.patch
 fixes/crontab-allow-deny-logic-fix.patch
 fixes/Entry-time-range-check.patch
 fixes/Abort-processing-of-crontabs-with-errors.patch
