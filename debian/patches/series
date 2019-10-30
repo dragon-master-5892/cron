@@ -1,3 +1,4 @@
+fixes/Tolerate-empty-EDITOR-and-VISUAL-envvars.patch
 fixes/Use-strftime-to-print-time.patch
 fixes/fsync-to-check-for-full-disk.patch
 fixes/Signal-handling-issues.patch
