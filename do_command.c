@@ -21,8 +21,7 @@ static char rcsid[] = "$Id: do_command.c,v 2.12 1994/01/15 20:43:43 vixie Exp $"
 
 
 #include "cron.h"
-#include <signal.h>
-#include <grp.h>
+#include <sys/signal.h>
 #if defined(sequent)
 # include <sys/universe.h>
 #endif
@@ -208,7 +207,7 @@ child_process(e, u)
 		 * we set uid, we've lost root privledges.
 		 */
 		setgid(e->gid);
-# if defined(BSD) || defined(POSIX)
+# if defined(BSD)
 		initgroups(env_get("LOGNAME", e->envp), e->gid);
 # endif
 		setuid(e->uid);		/* we aren't root after this... */

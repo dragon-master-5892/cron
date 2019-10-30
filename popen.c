@@ -29,7 +29,7 @@ static char sccsid[] = "@(#)popen.c	5.7 (Berkeley) 2/14/89";
 #endif /* not lint */
 
 #include "cron.h"
-#include <signal.h>
+#include <sys/signal.h>
 
 
 #define WANT_GLOBBING 0
