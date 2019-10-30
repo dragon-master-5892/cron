@@ -1,3 +1,4 @@
+fixes/Use-safe-string-functions.patch
 fixes/Entry-symbolic-name-fixes.patch
 fixes/Limit-number-of-command-arguments.patch
 fixes/Validate-MAILTO-input.patch

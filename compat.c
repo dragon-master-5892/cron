@@ -76,7 +76,7 @@ strerror(error)
 		return sys_errlist[error];
 	}
 
-	snprintf(buf, 32, "Unknown error: %d", error);
+	sprintf(buf, "Unknown error: %d", error);
 	return buf;
 }
 #endif
@@ -221,18 +221,16 @@ setenv(name, value, overwrite)
 	int overwrite;
 {
 	char *tmp;
-	int tmp_size;
 
 	if (overwrite && getenv(name))
 		return -1;
 
-	tmp_size = strlen(name) + strlen(value) + 2;
-	if (!(tmp = malloc(tmp_size))) {
+	if (!(tmp = malloc(strlen(name) + strlen(value) + 2))) {
 		errno = ENOMEM;
 		return -1;
 	}
 
-	snprintf(tmp, tmp_size, "%s=%s", name, value);
+	sprintf(tmp, "%s=%s", name, value);
 	return putenv(tmp);	/* intentionally orphan 'tmp' storage */
 }
 #endif
