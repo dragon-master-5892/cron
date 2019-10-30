@@ -1,3 +1,4 @@
+fixes/Miscellaneous-coding-errors.patch
 fixes/Memory-allocation-issues.patch
 fixes/Use-safe-string-functions.patch
 fixes/Entry-symbolic-name-fixes.patch

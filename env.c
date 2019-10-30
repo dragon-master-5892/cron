@@ -39,9 +39,6 @@ env_free(envp)
 {
 	char	**p;
 
-	if(!envp)
-		return;
-
 	for (p = envp;  *p;  p++)
 		free(*p);
 	free(envp);
@@ -171,7 +168,7 @@ env_get(name, envp)
 	register int	len = strlen(name);
 	register char	*p, *q;
 
-	while ((p = *envp++) != NULL) {
+	while (p = *envp++) {
 		if (!(q = strchr(p, '=')))
 			continue;
 		if ((q - p) == len && !strncmp(p, name, len))

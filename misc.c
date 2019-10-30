@@ -44,10 +44,6 @@ static char rcsid[] = "$Id: misc.c,v 2.9 1994/01/15 20:43:43 vixie Exp $";
 #define LOG_CRON LOG_DAEMON
 #endif
 
-#if defined(SYSLOG)
-	static int		syslog_open = 0;
-#endif
-
 
 static int		LogFD = ERR;
 
@@ -472,6 +468,10 @@ log_it(username, xpid, event, detail)
 	register struct tm	*t = localtime(&now);
 #endif /*LOG_FILE*/
 
+#if defined(SYSLOG)
+	static int		syslog_open = 0;
+#endif
+
 #if defined(LOG_FILE)
 	/* we assume that MAX_TEMPSTR will hold the date, time, &punctuation.
 	 */
@@ -514,7 +514,11 @@ log_it(username, xpid, event, detail)
 
 #if defined(SYSLOG)
 	if (!syslog_open) {
-# ifdef LOG_CRON
+		/* we don't use LOG_PID since the pid passed to us by
+		 * our client may not be our own.  therefore we want to
+		 * print the pid ourselves.
+		 */
+# ifdef LOG_DAEMON
 		openlog(ProgramName, LOG_PID, LOG_CRON);
 # else
 		openlog(ProgramName, LOG_PID);
@@ -522,14 +526,14 @@ log_it(username, xpid, event, detail)
 		syslog_open = TRUE;		/* assume openlog success */
 	}
 
-	syslog(LOG_INFO, "(%s) %s (%s)", username, event, detail);
+	syslog(LOG_INFO, "(%s) %s (%s)\n", username, event, detail);
 
 #endif /*SYSLOG*/
 
 #if DEBUGGING
 	if (DebugFlags) {
 		fprintf(stderr, "log_it: (%s %d) %s (%s)\n",
-			username, xpid, event, detail);
+			username, pid, event, detail);
 	}
 #endif
 }
@@ -537,16 +541,10 @@ log_it(username, xpid, event, detail)
 
 void
 log_close() {
-#if defined(LOG_FILE)
 	if (LogFD != ERR) {
 		close(LogFD);
 		LogFD = ERR;
 	}
-#endif
-#if defined(SYSLOG)
-	closelog();
-	syslog_open = FALSE;
-#endif
 }
 
 
@@ -656,7 +654,7 @@ arpadate(clock)
 #endif /*MAIL_DATE*/
 
 
-#ifdef HAVE_SAVED_UIDS
+#ifdef HAVE_SAVED_SUIDS
 static int save_euid;
 int swap_uids() { save_euid = geteuid(); return seteuid(getuid()); }
 int swap_uids_back() { return seteuid(save_euid); }

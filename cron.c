@@ -246,7 +246,7 @@ cron_sleep() {
 
 #ifdef USE_SIGCHLD
 static void
-sigchld_handler(int x) {
+sigchld_handler(x) {
 	WAIT_T		waiter;
 	PID_T		pid;
 
@@ -276,7 +276,7 @@ sigchld_handler(int x) {
 
 
 static void
-sighup_handler(int x) {
+sighup_handler(x) {
 	log_close();
 }
 
