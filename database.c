@@ -68,7 +68,7 @@ load_database(old_db)
 	 */
 	if (stat(SPOOL_DIR, &statbuf) < OK) {
 		log_it("CRON", getpid(), "STAT FAILED", SPOOL_DIR);
-		statbuf.st_mtime = 0;
+		(void) exit(ERROR_EXIT);
 	}
 
 	/* track system crontab file
@@ -109,9 +109,10 @@ load_database(old_db)
 	 */
 	if (!(dir = opendir(SPOOL_DIR))) {
 		log_it("CRON", getpid(), "OPENDIR FAILED", SPOOL_DIR);
+		(void) exit(ERROR_EXIT);
 	}
 
-	while (dir != NULL && NULL != (dp = readdir(dir))) {
+	while (NULL != (dp = readdir(dir))) {
 		char	fname[MAXNAMLEN+1],
 			tabname[PATH_MAX+1];
 
@@ -129,8 +130,7 @@ load_database(old_db)
 		process_crontab(fname, fname, tabname,
 				&statbuf, &new_db, old_db);
 	}
-	if (dir)
-		closedir(dir);
+	closedir(dir);
 
 	/* if we don't do this, then when our children eventually call
 	 * getpwnam() in do_command.c's child_process to verify MAILTO=,
