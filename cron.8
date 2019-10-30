@@ -25,8 +25,6 @@ cron \- daemon to execute scheduled commands (Vixie Cron)
 cron
 .RB [ \-f ]
 .RB [ \-l ]
-.RB [ \-L
-.IR loglevel ]
 .SH DESCRIPTION
 .I cron
 is started automatically from /etc/init.d on entering multi-user
@@ -40,27 +38,6 @@ Stay in foreground mode, don't daemonize.
 Enable LSB compliant names for /etc/cron.d files.  This setting, however, does
 not affect the parsing of files under /etc/cron.hourly, /etc/cron.daily,
 /etc/cron.weekly or /etc/cron.monthly.
-.TP
-.B \-L loglevel
-Tell cron what to log about \fBjobs\fR (errors are logged regardless of this
-value) as the sum of the following values:
-.br
-.RS 12
-.IP \fB1\fR
-will log the start of all cron jobs
-.IP \fB2\fR
-will log the end of all cron jobs
-.IP \fB4\fR
-will log all failed jobs (exit status != 0)
-.IP \fB8\fR
-will log the process number of all cron jobs
-.RE
-.IP
-The default is to log the start of all jobs (1).
-Logging will be disabled if
-.I levels
-is set to zero (0).
-A value of fifteen (15) will select all options.
 .SH NOTES
 .PP
 .I cron
@@ -294,7 +271,7 @@ daemon.  This file determines whether
 will read the system's environment variables and makes it possible to add
 additional options to the
 .I cron
-program before it is executed, either to configure its logging or to define how
+program before it is executed, for example to define how
 it will treat the files under /etc/cron.d.
 
 .SH "SEE ALSO"
