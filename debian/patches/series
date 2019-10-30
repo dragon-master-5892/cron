@@ -1,3 +1,4 @@
+fixes/Abort-processing-of-crontabs-with-errors.patch
 fixes/Check-privilege-drop-results-CVE-2006-2607.patch
 fixes/Drop-privileges-when-sending-mail.patch
 fixes/Proper-use-of-error-functions.patch
