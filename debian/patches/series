@@ -1,3 +1,4 @@
+fixes/Entry-symbolic-name-fixes.patch
 fixes/Limit-number-of-command-arguments.patch
 fixes/Validate-MAILTO-input.patch
 fixes/Manpage-corrections-and-improvements.patch
