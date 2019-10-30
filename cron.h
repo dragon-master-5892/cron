@@ -40,13 +40,6 @@
 #include "config.h"
 #include "externs.h"
 
-#ifdef WITH_SELINUX
-#include <selinux/selinux.h>
-#endif
-
-#define SYSUSERNAME "root"
-
-
 	/* these are really immutable, and are
 	 *   defined for symbolic convenience only
 	 * TRUE, FALSE, and ERR must be distinct
@@ -185,9 +178,6 @@ typedef	struct _user {
 	char		*name;
 	time_t		mtime;		/* last modtime of crontab */
 	entry		*crontab;	/* this person's crontab */
-#ifdef WITH_SELINUX
-	security_context_t scontext;    /* SELinux security context */
-#endif
 } user;
 
 typedef	struct _cron_db {
@@ -234,7 +224,7 @@ char		*env_get __P((char *, char **)),
 		**env_copy __P((char **)),
 		**env_set __P((char **, char *));
 
-user		*load_user __P((int, struct passwd *, char *, char *, char *)),
+user		*load_user __P((int, struct passwd *, char *)),
 		*find_user __P((cron_db *, const char *));
 
 entry		*load_entry __P((FILE *, void (*)(),
