@@ -1,3 +1,4 @@
+features/Suppress-crontab-header-by-default.patch
 features/Prompt-on-crontab-deletion.patch
 features/Add-helpful-header-to-new-crontab.patch
 features/Avoid-a-mailcmd-timeout.patch
