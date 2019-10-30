@@ -46,31 +46,6 @@ static const struct pam_conv conv = {
 static void		child_process __P((entry *, user *)),
 			do_univ __P((user *));
 
-/* Build up the job environment from the PAM environment plus the
-   crontab environment */
-static char **build_env(char **cronenv)
-{
-	char **jobenv = cronenv;
-#if defined(USE_PAM)
-	char **pamenv = pam_getenvlist(pamh);
-	char *cronvar;
-	int count = 0;
-
-	jobenv = env_copy(pamenv);
-
-	/* Now add the cron environment variables. Since env_set()
-	   overwrites existing variables, this will let cron's
-	   environment settings override pam's */
-
-	while ((cronvar = cronenv[count++])) {
-		if (!(jobenv = env_set(jobenv, cronvar))) {
-			syslog(LOG_ERR, "Setting Cron environment variable %s failed", cronvar);
-			return NULL;
-		}
-	}
-#endif
-    return jobenv;
-}
 
 void
 do_command(e, u)
@@ -311,8 +286,8 @@ child_process(e, u)
 		/* exec the command.
 		 */
 		{
-			char	**jobenv = build_env(e->envp);
-			char	*shell = env_get("SHELL", jobenv);
+			char	*shell = env_get("SHELL", e->envp);
+
 # if DEBUGGING
 			if (DebugFlags & DTEST) {
 				fprintf(stderr,
@@ -322,7 +297,7 @@ child_process(e, u)
 				_exit(OK_EXIT);
 			}
 # endif /*DEBUGGING*/
-			execle(shell, shell, "-c", e->cmd, (char *)0, jobenv);
+			execle(shell, shell, "-c", e->cmd, (char *)0, e->envp);
 			fprintf(stderr, "%s: execle: %s\n", shell, strerror(errno));
 			_exit(ERROR_EXIT);
 		}

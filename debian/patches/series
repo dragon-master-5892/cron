@@ -1,3 +1,4 @@
+features/PAM-pam_env-support-for-jobs.patch
 features/SELinux-support.patch
 features/Linux-Audit-support.patch
 features/Drop-in-drop.d-directory-support.patch
