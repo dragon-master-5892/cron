@@ -74,10 +74,6 @@ main(argc, argv)
 #endif
 	(void) signal(SIGHUP, sighup_handler);
 
-	if (fdopen(0, "r") == NULL) {
-		(void) open("dev/null", 0);
-	}
-
 	acquire_daemonlock(0);
 	set_cron_uid();
 	set_cron_cwd();

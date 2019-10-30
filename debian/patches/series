@@ -1,3 +1,4 @@
+fixes/Ensure-stdin-is-open.patch
 fixes/Redirect-daemon-standard-streams-to-dev-null.patch
 fixes/Handle-escapes-in-job-input.patch
 fixes/Tolerate-empty-EDITOR-and-VISUAL-envvars.patch
