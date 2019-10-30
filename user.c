@@ -87,20 +87,11 @@ load_user(crontab_fd, pw, name)
 	 * load the crontab
 	 */
 	Set_LineNum(1)
-	do {
-		status = load_env(envstr, file);
+	while ((status = load_env(envstr, file)) >= OK) {
 		switch (status) {
 		case ERR:
-			/* If envstr has no content, we reached a proper EOF
-			 * and we can return to continue regular processing.
-			 *
-			 * If it does have content, we reached EOF without a
-			 * newline, so we bail out
-			 */
-			if (envstr[0] != '\0') {
-				log_it(u->name, getpid(), "ERROR", "Missing "
-				"newline before EOF");
-			}
+			free_user(u);
+			u = NULL;
 			goto done;
 		case FALSE:
 			e = load_entry(file, NULL, pw, envp);
@@ -119,7 +110,7 @@ load_user(crontab_fd, pw, name)
 			}
 			break;
 		}
-	} while (status >= OK);
+	}
 
  done:
 	env_free(envp);
