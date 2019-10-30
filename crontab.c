@@ -317,7 +317,6 @@ edit_cmd() {
 	time_t		mtime;
 	WAIT_T		waiter;
 	PID_T		pid, xpid;
-	mode_t		um;
 
 	log_it(RealUser, Pid, "BEGIN EDIT", User);
 	(void) snprintf(n, MAX_FNAME, CRON_TAB(User));
@@ -334,7 +333,6 @@ edit_cmd() {
 		}
 	}
 
-	um = umask(077);
 	(void) snprintf(Filename, sizeof(Filename)-1, "/tmp/crontab.XXXXXX");
 	Filename[sizeof(Filename)-1] = '\0';
 	if (-1 == (t = mkstemp(Filename))) {
@@ -349,8 +347,6 @@ edit_cmd() {
 		perror("fchown");
 		goto fatal;
 	}
-
-	(void) umask(um);
 	if (!(NewCrontab = fdopen(t, "r+"))) {
 		perror("fdopen");
 		goto fatal;
@@ -534,7 +530,6 @@ replace_cmd() {
 	entry	*e;
 	time_t	now = time(NULL);
 	char	**envp = env_init();
-	mode_t	um;
 
 	if (envp == NULL) {
 		fprintf(stderr, "%s: Cannot allocate memory.\n", ProgramName);
@@ -552,7 +547,6 @@ replace_cmd() {
 	signal(SIGTSTP, SIG_IGN);
 
 	(void) snprintf(tn, MAX_FNAME, CRON_TAB("tmp.XXXXXX"));
-	um = umask(077);
 	fd = mkstemp(tn);
 	if (fd < 0) {
 		fprintf(stderr, "%s/: mkstemp: %s\n", CRONDIR, strerror(errno));
@@ -563,7 +557,6 @@ replace_cmd() {
 		fprintf(stderr, "%s/: fdopen: %s\n", CRONDIR, strerror(errno));
 		return (-2);
 	}
-	(void) umask(um);
 
 	/* write a signature at the top of the file.
 	 *
