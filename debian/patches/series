@@ -1,3 +1,4 @@
+features/Open-close-syslog-on-every-call.patch
 features/Enable-running-daemon-in-foreground.patch
 features/Suppress-crontab-header-by-default.patch
 features/Prompt-on-crontab-deletion.patch
