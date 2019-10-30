@@ -1,3 +1,4 @@
+features/Drop-in-drop.d-directory-support.patch
 features/Better-timeskip-handling.patch
 features/Logging-enhancements.patch
 features/Make-crontab-SGID-crontab.patch

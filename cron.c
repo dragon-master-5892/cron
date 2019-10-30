@@ -131,9 +131,7 @@ main(argc, argv)
 	acquire_daemonlock(0);
 	database.head = NULL;
 	database.tail = NULL;
-	database.sys_mtime = (time_t) 0;
-	database.user_mtime = (time_t) 0;
-	database.sysd_mtime = (time_t) 0;
+	database.mtime = (time_t) 0;
 	load_database(&database);
 	run_reboot_jobs(&database);
 	cron_sync();
@@ -331,9 +329,9 @@ sighup_handler(int x) {
 
 
 #if DEBUGGING
-const char *getoptarg = "lx:";
+const char *getoptarg = "x:";
 #else
-const char *getoptarg = "l";
+const char *getoptarg = "";
 #endif
 
 static void
@@ -343,15 +341,10 @@ parse_args(argc, argv)
 {
 	int	argch;
 
-	lsbsysinit_mode = 0;
-
 	while (EOF != (argch = getopt(argc, argv, getoptarg))) {
 		switch (argch) {
 		default:
 			usage();
-		case 'l':
-			lsbsysinit_mode = 1;
-			break;
 #if DEBUGGING
 		case 'x':
 			if (!set_debug_flags(optarg))
