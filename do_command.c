@@ -260,7 +260,8 @@ child_process(e, u)
 			}
 # endif /*DEBUGGING*/
 			execle(shell, shell, "-c", e->cmd, (char *)0, e->envp);
-			fprintf(stderr, "%s: execle: %s\n", shell, strerror(errno));
+			fprintf(stderr, "execl: couldn't exec `%s'\n", shell);
+			perror("execl");
 			_exit(ERROR_EXIT);
 		}
 		break;

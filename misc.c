@@ -204,7 +204,8 @@ set_cron_cwd()
 			fprintf(stderr, "%s: created\n", CRONDIR);
 			stat(CRONDIR, &sb);
 		} else {
-			fprintf(stderr, "%s: mkdir: %s\n", CRONDIR, strerror(errno));
+			fprintf(stderr, "%s: ", CRONDIR);
+			perror("mkdir");
 			exit(ERROR_EXIT);
 		}
 	}
@@ -214,7 +215,8 @@ set_cron_cwd()
 		exit(ERROR_EXIT);
 	}
 	if (chdir(CRONDIR) < OK) {
-		fprintf(stderr, "%s: chdir: %s\n", CRONDIR, strerror(errno));
+		fprintf(stderr, "cannot chdir(%s), bailing out.\n", CRONDIR);
+		perror(CRONDIR);
 		exit(ERROR_EXIT);
 	}
 
@@ -226,7 +228,8 @@ set_cron_cwd()
 			fprintf(stderr, "%s: created\n", SPOOL_DIR);
 			stat(SPOOL_DIR, &sb);
 		} else {
-			fprintf(stderr, "%s: mkdir: %s\n", SPOOL_DIR, strerror(errno));
+			fprintf(stderr, "%s: ", SPOOL_DIR);
+			perror("mkdir");
 			exit(ERROR_EXIT);
 		}
 	}
@@ -509,8 +512,9 @@ log_it(username, xpid, event, detail)
 	if (LogFD < OK) {
 		LogFD = open(LOG_FILE, O_WRONLY|O_APPEND|O_CREAT, 0600);
 		if (LogFD < OK) {
-			fprintf(stderr, "%s: %s: open: %s\n",
-				ProgramName, LOG_FILE, strerror(errno));
+			fprintf(stderr, "%s: can't open log file\n",
+				ProgramName);
+			perror(LOG_FILE);
 		} else {
 			(void) fcntl(LogFD, F_SETFD, 1);
 		}

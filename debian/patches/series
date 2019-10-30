@@ -1,3 +1,4 @@
+fixes/Proper-use-of-error-functions.patch
 fixes/Ensure-stdin-is-open.patch
 fixes/Redirect-daemon-standard-streams-to-dev-null.patch
 fixes/Handle-escapes-in-job-input.patch

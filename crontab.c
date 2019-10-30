@@ -265,9 +265,8 @@ list_cmd() {
 	if (!(f = fopen(n, "r"))) {
 		if (errno == ENOENT)
 			fprintf(stderr, "no crontab for %s\n", User);
-		else {
-			fprintf(stderr, "%s/: fopen: %s\n", n, strerror(errno));
-		}
+		else
+			perror(n);
 		exit(ERROR_EXIT);
 	}
 
@@ -289,9 +288,8 @@ delete_cmd() {
 	if (unlink(n)) {
 		if (errno == ENOENT)
 			fprintf(stderr, "no crontab for %s\n", User);
-		else {
-			fprintf(stderr, "%s/: unlink: %s\n", CRONDIR, strerror(errno));
-		}
+		else
+			perror(n);
 		exit(ERROR_EXIT);
 	}
 	poke_daemon();
@@ -321,7 +319,7 @@ edit_cmd() {
 	(void) snprintf(n, MAX_FNAME, CRON_TAB(User));
 	if (!(f = fopen(n, "r"))) {
 		if (errno != ENOENT) {
-			fprintf(stderr, "%s/: fdopen: %s", n, strerror(errno));
+			perror(n);
 			exit(ERROR_EXIT);
 		}
 		fprintf(stderr, "no crontab for %s - using an empty one\n",
@@ -544,8 +542,8 @@ replace_cmd() {
 	fflush(tmp);  rewind(tmp);
 
 	if (ferror(tmp)) {
-		fprintf(stderr, "%s: %s: %s\n",
-			ProgramName, tn, strerror(errno));
+		fprintf(stderr, "%s: error while writing new crontab to %s\n",
+			ProgramName, tn);
 		fclose(tmp);  unlink(tn);
 		return (-2);
 	}
@@ -619,8 +617,9 @@ replace_cmd() {
 
 	(void) snprintf(n, sizeof(n), CRON_TAB(User));
 	if (rename(tn, n)) {
-		fprintf(stderr, "%s: %s: rename: %s\n",
-			ProgramName, n, strerror(errno));
+		fprintf(stderr, "%s: error renaming %s to %s\n",
+			ProgramName, tn, n);
+		perror("rename");
 		unlink(tn);
 		return (-2);
 	}
@@ -641,14 +640,14 @@ poke_daemon() {
 	(void) gettimeofday(&tvs[0], &tz);
 	tvs[1] = tvs[0];
 	if (utimes(SPOOL_DIR, tvs) < OK) {
-		fprintf(stderr, "%s/: utimes: %s", CRONDIR, strerror(errno));
-		fputs("crontab: can't update mtime on spooldir\n", stderr);
+		fprintf(stderr, "crontab: can't update mtime on spooldir\n");
+		perror(SPOOL_DIR);
 		return;
 	}
 #else
 	if (utime(SPOOL_DIR, NULL) < OK) {
-		fprintf(stderr, "%s: utime: %s\n", CRONDIR, strerror(errno));
-		fputs("crontab: can't update mtime on spooldir\n", stderr);
+		fprintf(stderr, "crontab: can't update mtime on spooldir\n");
+		perror(SPOOL_DIR);
 		return;
 	}
 #endif /*USE_UTIMES*/
