@@ -110,19 +110,11 @@ main(argc, argv)
 	set_cron_uid();
 	set_cron_cwd();
 	if (!allowed(User)) {
-		if (getuid() != 0) {
-			fprintf(stderr,
-				"You (%s) are not allowed to use this program (%s)\n",
-				User, ProgramName);
-			fprintf(stderr, "See crontab(1) for more information\n");
-			log_it(RealUser, Pid, "AUTH", "crontab command not allowed");
-		} else {
-		/* If the user is not allowed but root is running the
-		* program warn but do not log */
-			fprintf(stderr,
-				"The user %s cannot use this program (%s)\n",
-				User, ProgramName);
-		}
+		fprintf(stderr,
+			"You (%s) are not allowed to use this program (%s)\n",
+			User, ProgramName);
+		fprintf(stderr, "See crontab(1) for more information\n");
+		log_it(RealUser, Pid, "AUTH", "crontab command not allowed");
 		exit(ERROR_EXIT);
 	}
 	exitstatus = OK_EXIT;

@@ -1,3 +1,4 @@
+fixes/Improve-denied-user-warning.patch
 fixes/Permit-user-to-use--u-option-on-self.patch
 fixes/crontab-wo-arguments-reads-from-stdin.patch
 features/Debian-build-process-customizations.patch
