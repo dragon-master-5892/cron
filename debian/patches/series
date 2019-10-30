@@ -1,3 +1,4 @@
+fixes/Signal-handling-issues.patch
 fixes/Improve-waiting-for-spawned-editor.patch
 fixes/Avoid-predictable-filenames.patch
 fixes/Cleanup-tmpfiles.patch
