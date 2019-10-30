@@ -1,3 +1,4 @@
+features/Improved-debugging-options-handling.patch
 features/PAM-support-for-jobs.patch
 features/PAM-pam_env-support-for-jobs.patch
 features/SELinux-support.patch

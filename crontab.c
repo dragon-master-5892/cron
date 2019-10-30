@@ -149,12 +149,7 @@ main(argc, argv)
 	exit(exitstatus);
 	/*NOTREACHED*/
 }
-
-#if DEBUGGING
-const char *getoptarg = "u:lerix:";
-#else
-const char *getoptarg = "u:leri";
-#endif
+	
 
 static void
 parse_args(argc, argv)
@@ -177,15 +172,12 @@ parse_args(argc, argv)
 	}
 	Filename[0] = '\0';
 	Option = opt_unknown;
-
-	while (EOF != (argch = getopt(argc, argv, getoptarg))) {
+	while (EOF != (argch = getopt(argc, argv, "u:lerx:"))) {
 		switch (argch) {
-#if DEBUGGING
 		case 'x':
 			if (!set_debug_flags(optarg))
 				usage("bad debug option");
 			break;
-#endif
 		case 'u':
 			if (!(pw = getpwnam(optarg)))
 			{
