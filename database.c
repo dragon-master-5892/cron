@@ -222,7 +222,7 @@ process_crontab(uname, fname, tabname, statbuf, new_db, old_db)
 		goto next_crontab;
 	}
 
-	if ((crontab_fd = open(tabname, O_RDONLY|O_NOFOLLOW, 0)) < OK) {
+	if ((crontab_fd = open(tabname, O_RDONLY, 0)) < OK) {
 		/* crontab not accessible?
 		 */
 		log_it(fname, getpid(), "CAN'T OPEN", tabname);
@@ -231,32 +231,6 @@ process_crontab(uname, fname, tabname, statbuf, new_db, old_db)
 
 	if (fstat(crontab_fd, statbuf) < OK) {
 		log_it(fname, getpid(), "FSTAT FAILED", tabname);
-		goto next_crontab;
-	}
-	/* Check to make sure that the crontab is owned by the correct user
-	   (or root) */
-
-	if (statbuf->st_uid != pw->pw_uid &&
-		statbuf->st_uid != ROOT_UID) {
-		log_it(fname, getpid(), "WRONG FILE OWNER", tabname);
-		goto next_crontab;
-	}
-
-	/* Check to make sure that the crontab is a regular file */
-	if (!S_ISREG(statbuf->st_mode)) {
-		log_it(fname, getpid(), "NOT A REGULAR FILE", tabname);
-		goto next_crontab;
-	}
-
-	/* Check to make sure that the crontab's permissions are secure */
-	if ((statbuf->st_mode & 07777) != 0600) {
-		log_it(fname, getpid(), "INSECURE MODE (mode 0600 expected)", tabname);
-		goto next_crontab;
-	}
-
-	/* Check to make sure that there are no hardlinks to the crontab */
-	if (statbuf->st_nlink != 1) {
-		log_it(fname, getpid(), "NUMBER OF HARD LINKS > 1", tabname);
 		goto next_crontab;
 	}
 
