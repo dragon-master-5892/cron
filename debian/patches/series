@@ -1,3 +1,4 @@
+fixes/Hurd-MAXPATHLEN-workaround.patch
 fixes/Miscellaneous-coding-errors.patch
 fixes/Memory-allocation-issues.patch
 fixes/Use-safe-string-functions.patch

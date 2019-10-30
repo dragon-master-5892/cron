@@ -31,18 +31,6 @@ static char rcsid[] = "$Id: database.c,v 2.8 1994/01/15 20:43:43 vixie Exp $";
 
 #define TMAX(a,b) ((a)>(b)?(a):(b))
 
-/* Try to get maximum path name -- this isn't really correct, but we're
-going to be lazy */
-
-#ifndef PATH_MAX
-
-#ifdef MAXPATHLEN
-#define PATH_MAX MAXPATHLEN
-#else
-#define PATH_MAX 2048
-#endif
-
-#endif /* ifndef PATH_MAX */
 
 static	void		process_crontab __P((char *, char *, char *,
 					     struct stat *,
@@ -114,7 +102,7 @@ load_database(old_db)
 
 	while (NULL != (dp = readdir(dir))) {
 		char	fname[MAXNAMLEN+1],
-			tabname[PATH_MAX+1];
+			tabname[MAXNAMLEN+1];
 
 		/* avoid file names beginning with ".".  this is good
 		 * because we would otherwise waste two guaranteed calls
