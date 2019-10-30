@@ -1,3 +1,4 @@
+fixes/Manpage-corrections-and-improvements.patch
 fixes/cron-report-missing-newline-before-EOF.patch
 fixes/crontab-entry-parsing-fixes.patch
 fixes/crontab-detect-missing-eol.patch
