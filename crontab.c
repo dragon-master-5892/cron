@@ -471,7 +471,6 @@ edit_cmd() {
 	(void)signal(SIGHUP, SIG_DFL);
 	(void)signal(SIGINT, SIG_DFL);
 	(void)signal(SIGQUIT, SIG_DFL);
-	(void)signal(SIGTSTP, SIG_DFL);
 
 	fprintf(stderr, "%s: installing new crontab\n", ProgramName);
 	switch (replace_cmd()) {
@@ -508,14 +507,7 @@ edit_cmd() {
  done:
 	log_it(RealUser, Pid, "END EDIT", User);
 }
-
-static char tn[MAX_FNAME];
-
-static void sig_handler(int x)
-{
-	unlink(tn);
-	exit(1);
-}
+	
 
 /* returns	0	on success
  *		-1	on syntax error
@@ -523,7 +515,7 @@ static void sig_handler(int x)
  */
 static int
 replace_cmd() {
-	char	n[MAX_FNAME], envstr[MAX_ENVSTR];
+	char	n[MAX_FNAME], envstr[MAX_ENVSTR], tn[MAX_FNAME];
 	FILE	*tmp;
 	int	ch, eof, fd;
 	int	nl = FALSE;
@@ -535,17 +527,6 @@ replace_cmd() {
 		fprintf(stderr, "%s: Cannot allocate memory.\n", ProgramName);
 		return (-2);
 	}
-
-
-	/* Assumes Linux-style signal handlers (takes int, returns void) */
-	/* Signal handlers, to ensure we do not leave temp files in the
-	   spool dir.  We don't remove these on exiting this function;
-	   but that's OK, we exit immediately afterwards anyway. */
-	signal(SIGHUP, sig_handler);
-	signal(SIGINT, sig_handler);
-	signal(SIGQUIT, sig_handler);
-	signal(SIGTSTP, SIG_IGN);
-
 	(void) snprintf(tn, MAX_FNAME, CRON_TAB("tmp.XXXXXX"));
 	fd = mkstemp(tn);
 	if (fd < 0) {
