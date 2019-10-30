@@ -40,13 +40,6 @@
 #include "config.h"
 #include "externs.h"
 
-#if SYS_TIME_H
-# include <sys/time.h>
-#else
-# include <time.h>
-#endif
-
-
 #ifdef WITH_SELINUX
 #include <selinux/selinux.h>
 #endif
@@ -136,10 +129,6 @@
 			 LineNumber = ln; \
 			}
 
-typedef int time_min;
-
-#define SECONDS_PER_MINUTE 60
-
 #define	FIRST_MINUTE	0
 #define	LAST_MINUTE	59
 #define	MINUTE_COUNT	(LAST_MINUTE - FIRST_MINUTE + 1)
@@ -182,8 +171,6 @@ typedef	struct _entry {
 #define	DOM_STAR	0x01
 #define	DOW_STAR	0x02
 #define	WHEN_REBOOT	0x04
-#define	MIN_STAR	0x08
-#define	HR_STAR		0x10
 } entry;
 
 			/* the crontab database will be a list of the
@@ -241,8 +228,6 @@ int		job_runqueue __P((void)),
 		allowed __P((char *)),
 		strdtb __P((char *));
 
-long		get_gmtoff(time_t *, struct tm *);
-
 char		*env_get __P((char *, char **)),
 		*arpadate __P((time_t *)),
 		*mkprints __P((unsigned char *, unsigned int)),
@@ -286,11 +271,7 @@ char	*DowNames[] = {
 
 char	*ProgramName;
 int	LineNumber;
-time_t	StartTime;
-time_min timeRunning;
-time_min virtualTime;
-time_min clockTime;
-static long GMToff;
+time_t	TargetTime;
 
 int	lsbsysinit_mode;
 
@@ -308,10 +289,7 @@ extern	char	*copyright[],
 		*ProgramName;
 extern	int	lsbsysinit_mode;
 extern	int	LineNumber;
-extern	time_t	StartTime;
-extern  time_min timeRunning;
-extern  time_min virtualTime;
-extern  time_min clockTime;
+extern	time_t	TargetTime;
 # if DEBUGGING
 extern	int	DebugFlags;
 extern	char	*DebugFlagNames[];
