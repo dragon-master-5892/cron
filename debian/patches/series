@@ -1,3 +1,4 @@
+features/Dont-fail-on-missing-MTA.patch
 features/Recover-from-crontab-errors.patch
 features/Selective-logging.patch
 features/Check-orphaned-crontabs-for-adoption.patch

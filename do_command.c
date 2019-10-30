@@ -23,8 +23,6 @@ static char rcsid[] = "$Id: do_command.c,v 2.12 1994/01/15 20:43:43 vixie Exp $"
 #include "cron.h"
 #include <signal.h>
 #include <grp.h>
-#include <sys/stat.h>
-#include <unistd.h>
 #if defined(sequent)
 # include <sys/universe.h>
 #endif
@@ -487,7 +485,6 @@ child_process(e, u)
 // status.
 
 	long pos;
-	struct stat	mcsb;
 
 	fseek(tmpout, 0, SEEK_END);
 	pos = ftell(tmpout);
@@ -503,17 +500,6 @@ child_process(e, u)
 		mailto = usernm;
 	else if (!*mailto)
                 goto mail_finished;
-
-	/* Don't send mail if MAILCMD is not available */
-	if (stat(MAILCMD, &mcsb) != 0) {
-		Debug(DPROC|DEXT, ("%s not found, not sending mail\n", MAILCMD))
-		if (pos > 0) {
-			log_it("CRON", getpid(), "info", "No MTA installed, discarding output");
-		}
-		goto mail_finished;
-	} else {
-		Debug(DPROC|DEXT, ("%s found, will send mail\n", MAILCMD))
-	}
 
 	register FILE	*mail = NULL;
 	register int	bytes = 0;
