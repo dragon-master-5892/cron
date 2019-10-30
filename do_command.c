@@ -206,7 +206,6 @@ child_process(e, u)
 		dup2(stdout_pipe[WRITE_PIPE], STDOUT);
 		dup2(STDOUT, STDERR);
 
-
 		/* close the pipes we just dup'ed.  The resources will remain.
 		 */
 		close(stdin_pipe[READ_PIPE]);
