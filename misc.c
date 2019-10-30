@@ -432,38 +432,12 @@ allowed(username)
 {
 	static int	init = FALSE;
 	static FILE	*allow, *deny;
-	int		isallowed;
 
-	/* Root cannot be denied execution of cron jobs even if in the
-	 * 'DENY_FILE' so we return inmediately */
-	if (strcmp(username, ROOT_USER) == 0)
-		return (TRUE);
-
-	isallowed = FALSE;
-#if defined(ALLOW_ONLY_ROOT)
-	Debug(DMISC, "only root access is allowed")
-#else
 	if (!init) {
 		init = TRUE;
 #if defined(ALLOW_FILE) && defined(DENY_FILE)
 		allow = fopen(ALLOW_FILE, "r");
-		if (allow == NULL) {
-			/* Only if the file does not exist do we ignore the
-			 * error. Otherwise, we deny by default.
-			 */
-			if (errno != ENOENT) {
-				perror(ALLOW_FILE);
-				return FALSE;
-			}
-		}
 		deny = fopen(DENY_FILE, "r");
-		if (allow == NULL) {
-			/* See above */
-			if (errno != ENOENT) {
-				perror(DENY_FILE);
-				return FALSE;
-			}
-		}
 		Debug(DMISC, ("allow/deny enabled, %d/%d\n", !!allow, !!deny))
 #else
 		allow = NULL;
@@ -472,14 +446,15 @@ allowed(username)
 	}
 
 	if (allow)
-		isallowed = in_file(username, allow);
-	else
-		isallowed = TRUE; /* Allow access if ALLOW_FILE does not exist */
-	if (deny && !allow)
-		isallowed = !in_file(username, deny);
-#endif
+		return (in_file(username, allow));
+	if (deny)
+		return (!in_file(username, deny));
 
-	return isallowed;
+#if defined(ALLOW_ONLY_ROOT)
+	return (strcmp(username, ROOT_USER) == 0);
+#else
+	return TRUE;
+#endif
 }
 
 
