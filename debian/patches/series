@@ -1,3 +1,4 @@
+features/Enable-setting-content-headers-in-email.patch
 features/Open-close-syslog-on-every-call.patch
 features/Enable-running-daemon-in-foreground.patch
 features/Suppress-crontab-header-by-default.patch

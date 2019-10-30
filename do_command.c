@@ -479,12 +479,8 @@ child_process(e, u)
 
 			if (mailto) {
 				register char	**env;
-				char		**jobenv = build_env(e->envp);
 				auto char	mailcmd[MAX_COMMAND];
 				auto char	hostname[MAXHOSTNAMELEN];
-				char	*content_type = env_get("CONTENT_TYPE",jobenv),
-					*content_transfer_encoding = env_get("CONTENT_TRANSFER_ENCODING",jobenv);
-
 
 				(void) gethostname(hostname, MAXHOSTNAMELEN);
 				(void) snprintf(mailcmd, sizeof(mailcmd),
@@ -503,40 +499,7 @@ child_process(e, u)
 					arpadate(&StartTime));
 # endif /* MAIL_DATE */
 				fprintf(mail, "MIME-Version: 1.0\n");
-
-				if (content_type == 0L) {
-					fprintf(mail, "Content-Type: text/plain; charset=%s\n",
-						cron_default_mail_charset);
-				} else {
-					/* user specified Content-Type header.
-					 * disallow new-lines for security reasons
-					 * (else users could specify arbitrary mail headers!)
-					 */
-					char *nl=content_type;
-					size_t ctlen = strlen(content_type);
-
-					while ((*nl != '\0') &&
-							((nl=strchr(nl,'\n')) != 0L) &&
-							(nl < (content_type+ctlen))) {
-						*nl = ' ';
-					}
-				       fprintf(mail,"Content-Type: %s\n", content_type);
-				}
-
-				if (content_transfer_encoding != 0L) {
-					char *nl=content_transfer_encoding;
-					size_t ctlen = strlen(content_transfer_encoding);
-					while ((*nl != '\0') &&
-							((nl=strchr(nl,'\n')) != 0L) &&
-							(nl < (content_transfer_encoding+ctlen))) {
-						*nl = ' ';
-					}
-
-					fprintf(mail,"Content-Transfer-Encoding: %s\n",
-							content_transfer_encoding);
-				} else {
-					fprintf(mail,"Content-Transfer-Encoding: 8bit\n");
-				}
+				fprintf(mail, "Content-Transfer-Encoding: 8bit\n");
 
 				for (env = e->envp;  *env;  env++)
 					fprintf(mail, "X-Cron-Env: <%s>\n",
