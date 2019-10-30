@@ -1,3 +1,4 @@
+fixes/Validate-MAILTO-input.patch
 fixes/Manpage-corrections-and-improvements.patch
 fixes/cron-report-missing-newline-before-EOF.patch
 fixes/crontab-entry-parsing-fixes.patch
