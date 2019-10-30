@@ -226,9 +226,6 @@ load_entry(file, error_func, pw, envp)
 		bit_set(e->dow, 7);
 	}
 
-	/* If we used one of the @commands, we may be pointing at
-	   blanks, and if we don't skip over them, we'll miss the user/command */
-	Skip_Blanks(ch, file);
 	/* ch is the first character of a command, or a username */
 	unget_char(ch, file);
 
@@ -431,13 +428,6 @@ get_range(bits, low, high, names, ch, file)
 		if (ch != '-') {
 			/* not a range, it's a single number.
 			 */
-
-			/* Unsupported syntax: Step specified without range,
-			   eg:   1/20 * * * * /bin/echo "this fails"
-			 */
-			if (ch == '/')
-				return EOF;
-
 			if (EOF == set_element(bits, low, high, num1))
 				return EOF;
 			return ch;
@@ -471,7 +461,7 @@ get_range(bits, low, high, names, ch, file)
 		 * sent as a 0 since there is no offset either.
 		 */
 		ch = get_number(&num3, 0, PPC_NULL, ch, file);
-		if (ch == EOF || num3 <= 0)
+		if (ch == EOF)
 			return EOF;
 	} else {
 		/* no step.  default==1.
@@ -520,10 +510,6 @@ get_number(numptr, low, names, ch, file)
 		ch = get_char(file);
 	}
 	*pc = '\0';
-
-	if (len == 0) {
-		return EOF;
-	}
 
 	/* try to find the name in the name list
 	 */
