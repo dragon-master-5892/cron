@@ -1,3 +1,4 @@
+fixes/Check-privilege-drop-results-CVE-2006-2607.patch
 fixes/Drop-privileges-when-sending-mail.patch
 fixes/Proper-use-of-error-functions.patch
 fixes/Ensure-stdin-is-open.patch
