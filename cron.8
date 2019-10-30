@@ -17,7 +17,7 @@
 .\"
 .\" $Id: cron.8,v 2.2 1993/12/28 08:34:43 vixie Exp $
 .\"
-.TH CRON 8 "19 April 2010"
+.TH CRON 8 "20 December 1993"
 .UC 4
 .SH NAME
 cron \- daemon to execute scheduled commands (Vixie Cron)
@@ -41,12 +41,6 @@ command should be used to access and update them.
 .I cron
 also reads /etc/crontab, which is in a slightly different format (see
 .IR crontab (5)).
-In Debian, the content of /etc/crontab is predefined
-to run programs under /etc/cron.hourly, /etc/cron.daily,
-/etc/cron.weekly and /etc/cron.monthly.  This configuration is specific to
-Debian, see the note under
-.B DEBIAN SPECIFIC
-below.
 /etc/crontab must be owned by root, and must not
 be group-or other-writable.
 .I cron
@@ -78,78 +72,8 @@ logs its action to the syslog facility 'cron', and logging may be
 controlled using the standard
 .IR syslogd (8)
 facility.
-.SH ENVIRONMENT
-If configured in
-.I /etc/default/cron
-in Debian systems, the
-.I cron
-daemon localisation settings environment can be managed through the use of
-.I /etc/environment
-or through the use of
-.I /etc/default/locale
-with values from the latter overriding values from the former.  These
-files are read and they will be used to setup the LANG, LC_ALL, and
-LC_CTYPE environment variables.  These variables are then used to set the
-charset of mails, which defaults to 'C'.
-.PP
-This does
-.B NOT
-affect the environment of tasks running under cron.  For more information
-on how to modify the environment of tasks, consult
-.IR crontab (5).
-.PP
-The daemon will use, if present, the definition from
-.I /etc/timezone
-for the timezone.
-.PP
-The environment can be redefined in user's crontab definitions but
-.I cron
-will only handle tasks in a single timezone.
-
-.SH DEBIAN SPECIFIC
-.PP
-Debian introduces some changes to
-.I cron
-that were not originally available upstream.  The most significant
-changes introduced are:
-
-.IP \(em
-Support for /etc/cron.{hourly,daily,weekly,monthly} via /etc/crontab,
-.IP \(em
-Debian-specific file locations and commands,
-.IP \(em
-Debian-specific configuration (/etc/default/cron),
-.IP \(em
-numerous other smaller features and fixes.
-
-.PP
-Support for /etc/cron.hourly, /etc/cron.daily, /etc/cron.weekly and
-/etc/cron.monthly is provided in Debian through the default setting
-of the /etc/crontab file (see the system-wide example in
-.IR crontab (5)).
-The default system-wide crontab contains four tasks: run every hour, every
-day, every week and every month.  Each of these tasks will execute
-.B run-parts
-providing each one of the directories as an argument.
-These tasks are disabled if
-.B anacron
-is installed (except for the hourly task) to prevent conflicts between
-both daemons.
-is controlled by
-.I /etc/default/cron
-which is read by the init.d script that launches the
-.I cron
-daemon.  This file determines whether
-.I cron
-will read the system's environment variables and makes it possible to add
-additional options to the
-.I cron
-program before it is executed.
 .SH "SEE ALSO"
 crontab(1), crontab(5)
 .SH AUTHOR
-Paul Vixie <paul@vix.com> is the author of
-.I cron
-and original creator of this manual page.  This page has also been modified for
-Debian by Steve Greenland, Javier Fernandez-Sanguino and Christian Kastner.
-
+.nf
+Paul Vixie <paul@vix.com>
