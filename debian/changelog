@@ -1,3 +1,16 @@
+cron (3.0pl1-137) unstable; urgency=medium
+
+  [ Laurent Combe ]
+  * Add patch Add-MAILFROM-environment-variable.patch
+    (Closes: #898177, #1750051)
+
+  [ Christian Kastner ]
+  * Modify the above patch to use cronie's safe_p() function for email
+    validation
+  * Remove myself from Uploaders
+
+ -- Christian Kastner <ckk@debian.org>  Mon, 22 Feb 2021 23:43:24 +0100
+
 cron (3.0pl1-136) unstable; urgency=medium
 
   * Convert package to source format 3.0 (quilt). Finally.
