@@ -1,4 +1,4 @@
-cron (3.0pl1-137.1) UNRELEASED; urgency=medium
+cron (3.0pl1-137.1) unstable; urgency=medium
 
   * Non-maintainer upload.
   * authorized characters like "=", "/" in email addresses.
