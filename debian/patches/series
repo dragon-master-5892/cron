@@ -68,3 +68,4 @@ features/Selective-logging.patch
 features/Check-orphaned-crontabs-for-adoption.patch
 features/Add-option-to-include-FQDN-in-email.patch
 features/Add-MAILFROM-environment-variable.patch
+fixes/Missing_bistring_h.patch
