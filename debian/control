@@ -2,9 +2,9 @@ Source: cron
 Section: admin
 Priority: important
 Maintainer: Javier Fernández-Sanguino Peña <jfs@debian.org>
-Standards-Version: 4.5.0
+Standards-Version: 4.6.0
 Build-Depends:
-    debhelper-compat (= 12),
+    debhelper-compat (= 13),
     libpam0g-dev,
     libselinux1-dev [linux-any],
     libaudit-dev [linux-any]

@@ -1,6 +1,12 @@
 cron (3.0pl1-137.2) UNRELEASED; urgency=medium
 
+  * Non-maintainer upload.
   * Add bitstring.h as a dependency to CRON_OBJ and CRONTAB_OBJ
+  * applied changes proposed by debian Janitor
+    (https://salsa.debian.org/debian/cron/-/merge_requests/2/diffs)
+    - fixed a line length in d/changelog
+    - bumped Standards-Version: 4.6.0, debhelper-compat (= 13)
+    - erased debian/cron.prerm, which contined nothing useful.
 
  -- Georges Khaznadar <georgesk@debian.org>  Sun, 08 May 2022 15:14:55 +0200
 
@@ -8,7 +14,8 @@ cron (3.0pl1-137.1) unstable; urgency=medium
 
   * Non-maintainer upload.
   * authorized characters like "=", "/" in email addresses.
-    the modified file is debian/patches/features/Add-MAILFROM-environment-variable.patch
+    the modified file is
+    debian/patches/features/Add-MAILFROM-environment-variable.patch
     Closes: #990026
 
  -- Georges Khaznadar <georgesk@debian.org>  Tue, 13 Jul 2021 11:04:41 +0200
