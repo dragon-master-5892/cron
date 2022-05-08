@@ -7,6 +7,11 @@ cron (3.0pl1-137.2) UNRELEASED; urgency=medium
     - fixed a line length in d/changelog
     - bumped Standards-Version: 4.6.0, debhelper-compat (= 13)
     - erased debian/cron.prerm, which contined nothing useful.
+  * replaced a sequence of spaces by a tab in line 18 of debian/crontab.main,
+    so line 18 has the same syntax as following lines of the same file.
+    Closes: #930765
+  * added the command `dpkg-statoverride --remove /usr/bin/crontab`, to
+    be called when the package is purged. Closes: #984586
 
  -- Georges Khaznadar <georgesk@debian.org>  Sun, 08 May 2022 15:14:55 +0200
 
