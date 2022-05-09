@@ -2,6 +2,7 @@ Source: cron
 Section: admin
 Priority: important
 Maintainer: Javier Fernández-Sanguino Peña <jfs@debian.org>
+Uploaders: Georges Khaznadar <georgesk@debian.org>
 Standards-Version: 4.6.0
 Build-Depends:
     debhelper-compat (= 13),
