@@ -1,6 +1,6 @@
-cron (3.0pl1-137.2) UNRELEASED; urgency=medium
+cron (3.0pl1-138) UNRELEASED; urgency=medium
 
-  * Non-maintainer upload.
+  * Added myself as an Uploader
   * Add bitstring.h as a dependency to CRON_OBJ and CRONTAB_OBJ
   * applied changes proposed by debian Janitor
     (https://salsa.debian.org/debian/cron/-/merge_requests/2/diffs)
