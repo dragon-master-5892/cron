@@ -1,4 +1,4 @@
-cron (3.0pl1-138) UNRELEASED; urgency=medium
+cron (3.0pl1-138) unstable; urgency=medium
 
   * Added myself as an Uploader
   * Add bitstring.h as a dependency to CRON_OBJ and CRONTAB_OBJ
