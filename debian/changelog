@@ -1,3 +1,12 @@
+cron (3.0pl1-139) unstable; urgency=medium
+
+  * Created an additional binary package: cron-daemon-common; the new
+    package is there to separate the installation of /etc/crontab and
+    /etc/cron.* stuff, thus making easier to choose between cron and
+    cronie packages, both providing (hopefully) the same features.
+
+ -- Georges Khaznadar <georgesk@debian.org>  Sun, 15 May 2022 19:41:22 +0200
+
 cron (3.0pl1-138) unstable; urgency=medium
 
   * Added myself as an Uploader

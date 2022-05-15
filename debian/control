@@ -19,6 +19,7 @@ Architecture: any
 Multi-Arch: foreign
 Pre-Depends:
     ${misc:Pre-Depends},
+    cron-daemon-common
 Depends:
     ${shlibs:Depends},
     ${misc:Depends},
@@ -47,3 +48,21 @@ Description: process scheduling daemon
  This cron package does not provide any system maintenance tasks. Basic
  periodic maintenance tasks are provided by other packages, such
  as checksecurity.
+
+Package: cron-daemon-common
+Architecture: all
+Depends: ${misc:Depends}
+Conflicts:
+	cron (<< 3.0pl1-139),
+	cronie (<< 1.6.1-4)
+Replaces:
+	cron (<< 3.0pl1-139),
+	cronie (<< 1.6.1-4)
+Description: process scheduling daemon's configuration files
+ The cron daemon is a background process that runs particular programs at
+ particular times (for example, every minute, day, week, or month), as
+ specified in a crontab. By default, users may also create crontabs of
+ their own so that processes are run on their behalf.
+ .
+ This package provides configuration files which must be there to
+ define scheduled process sets.
