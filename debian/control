@@ -22,15 +22,14 @@ Pre-Depends:
 Depends:
     ${shlibs:Depends},
     ${misc:Depends},
-    debianutils (>= 1.7),
     sensible-utils,
     adduser,
-    lsb-base (>= 3.0-10),
-    libpam-runtime (>= 1.0.1-11)
+    lsb-base,
+    libpam-runtime
 Recommends:
     default-mta | mail-transport-agent
 Suggests:
-    anacron (>= 2.0-1),
+    anacron,
     logrotate,
     checksecurity
 Provides: cron-daemon
