@@ -6,6 +6,9 @@ cron (3.0pl1-140) unstable; urgency=medium
     cronie packages, both providing (hopefully) the same features.
 
  -- Georges Khaznadar <georgesk@debian.org>  Sun, 15 May 2022 21:41:22 +0200
+
+cron (3.0pl1-139) unstable; urgency=medium
+
   * applied simplifications proposed by Debian Janitor:
     - removed the dependency on debianutils,
     - removed the version constraints for dependencies lsb-base, libpam-runtime
