@@ -1,6 +1,6 @@
 cron (3.0pl1-139) unstable; urgency=medium
 
-  * applied simplifications proposed by Debain Janitor:
+  * applied simplifications proposed by Debian Janitor:
     - removed the dependency on debianutils,
     - removed the version constraints for dependencies lsb-base, libpam-runtime
     - removed the version constraint for the suggestion anacron
