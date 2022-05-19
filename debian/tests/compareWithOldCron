@@ -3,12 +3,18 @@
 echo "updating apt dictionaries"
 apt update
 
+# go to a directory where we have write access
+cd $AUTOPKGTEST_TMP
 echo "download and uncompress the old package cron=3.0pl1-137"
 apt-get download cron=3.0pl1-137
 # this creates the file data.tar.xz
 ar -x cron_3.0pl1-137*.deb
 
-# then we unpack files from the old cron package
+echo "======= downloaded file and its archived contents ======"
+ls *.deb *.tar.xz
+
+echo "======== we unpack files from the old cron package ====="
+
 mkdir $AUTOPKGTEST_TMP/old-cron
 tar xJf data.tar.xz -C $AUTOPKGTEST_TMP/old-cron
 
