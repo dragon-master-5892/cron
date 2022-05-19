@@ -1,7 +1,7 @@
 #! /bin/sh
 
 echo "updating apt dictionaries"
-sudo apt update
+apt update
 
 echo "download and uncompress the old package cron=3.0pl1-137"
 apt-get download cron=3.0pl1-137
