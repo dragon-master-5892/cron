@@ -11,4 +11,4 @@ include:
 
 variables:
   DEB_BUILD_OPTIONS: 'nocheck'
-    SALSA_CI_DISABLE_REPROTEST: 1
+  SALSA_CI_DISABLE_REPROTEST: 1
