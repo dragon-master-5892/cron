@@ -1,0 +1,3 @@
+Tests: compareWithOldCron
+Depends: apt
+Restrictions: needs-root, isolation-container, needs-internet
