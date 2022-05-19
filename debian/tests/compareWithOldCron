@@ -1,16 +1,24 @@
 #! /bin/sh
 
-# download and uncompress the old package cron
+echo "updating apt dictionaries"
+sudo apt update
+
+echo "download and uncompress the old package cron=3.0pl1-137"
 apt-get download cron=3.0pl1-137
 # this creates the file data.tar.xz
 ar -x cron_3.0pl1-137*.deb
+
+# then we unpack files from the old cron package
 mkdir $AUTOPKGTEST_TMP/old-cron
 tar xJf data.tar.xz -C $AUTOPKGTEST_TMP/old-cron
 
-# then we shall compare contents of installed cron-daemon-common and cron
+# we compare contents of installed cron-daemon-common and cron
 # with contents of $AUTOPKGTEST_TMP/old-cron/
 
+echo "====== contents under /etc =============="
 ls -laR /etc/cron*
+
+echo "====== older contents ==================="
 ls -laR $AUTOPKGTEST_TMP/old-cron/
 
 
