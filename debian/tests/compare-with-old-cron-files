@@ -23,12 +23,6 @@ unfoldPackage "cron=3.0pl1-137" "old-cron"
 unfoldPackage "cron" "new-cron"
 unfoldPackage "cron-daemon-common" "new-cron"
 
-echo "===== contents under new-cron/etc ======"
-ls -laR $AUTOPKGTEST_TMP/new-cron/etc/cron*
-
-echo "===== contents under old-cron/etc ======"
-ls -laR $AUTOPKGTEST_TMP/old-cron/etc/cron*
-
 echo "====== differences in etc/cron.* ======="
 
 diff -ruN \
