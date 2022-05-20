@@ -6,7 +6,7 @@ unfoldPackage (){
     echo "==== unfolding $package into $destdir ===="
     cd $AUTOPKGTEST_TMP
     mkdir "$destdir"
-    apt-get download "$package"
+    apt-get download "$package" 2>/dev/null
     ar -x *.deb
     tar xJf data.tar.xz -C "$destdir"
     rm -f *.deb *.tar.xz debian-binary
