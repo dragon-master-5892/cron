@@ -27,6 +27,9 @@ sleep 70
 
 # search the output of 'log_it("CRON",getpid(),"error","bad mailto")'
 # in /var/log/syslog
+echo "====== contents of /var/log/syslog ==============="
+cat /var/log/syslog
+
 grep -Ei '.*CRON.*bad mailto.*' /var/log/syslog
 
 
