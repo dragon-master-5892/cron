@@ -3,7 +3,7 @@
 unfoldPackage (){
     package="$1"
     destdir="$2"
-    echo "==== unfolding $package into $destidir ===="
+    echo "==== unfolding $package into $destdir ===="
     cd $AUTOPKGTEST_TMP
     mkdir "$destdir"
     apt-get download "$package"
@@ -14,7 +14,7 @@ unfoldPackage (){
 
 # "==== including bullseye, updating apt dictionaries ===="
 echo "deb http://deb.debian.org/debian/ bullseye main" > /etc/apt/sources.list.d/bullseye.list
-apt update
+apt-get update 2>/dev/null
 
 # "= download, uncompress the old package cron=3.0pl1-137 ="
 unfoldPackage "cron=3.0pl1-137" "old-cron"
