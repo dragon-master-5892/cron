@@ -1,0 +1,24 @@
+#! /bin/sh
+
+# This test is there to check that the fix provided by
+# debian/patches/fixes/Validate-MAILTO-input.patch of cron_3.0pl1-137
+# is effective
+
+adduser --disabled-password --gecos "" test
+
+# add a crontab for user "test", with an insvalide MAILTO
+crontab -u test - <<EOF
+MAILTO=-test@localhost
+* * * * * /bin/ls
+EOF
+
+# wait one minute and ten seconds
+sleep 70
+
+# search the output of 'log_it("CRON",getpid(),"error","bad mailto")'
+# in /var/log/syslog
+grep -Ei '.*CRON.*bad mailto.*' /var/log/syslog
+
+
+
+
