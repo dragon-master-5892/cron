@@ -6,12 +6,8 @@
 
 adduser --disabled-password --gecos "" test
 
-# ensure rsyslog is running
-systemctl enable rsyslog.service
-systemctl restart rsyslog.service
-
-echo "=== display kernel messages, if useful =========="
-dmesg
+# ensure syslog will be running
+apt-get install rsyslog 2>/dev/null
 
 # add a crontab for user "test", with an insvalide MAILTO
 crontab -u test - <<EOF
