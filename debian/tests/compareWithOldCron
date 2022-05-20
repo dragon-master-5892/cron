@@ -24,7 +24,7 @@ mkdir -p $AUTOPKGTEST_TMP/new-cron/etc
 rsync -av /etc/cron* $AUTOPKGTEST_TMP/new-cron/etc
 
 echo "===== contents under new-cron/etc ======"
-ls -laR $AUTOPKGTEST_TMP/old-cron/etc/cron*
+ls -laR $AUTOPKGTEST_TMP/new-cron/etc/cron*
 
 echo "===== contents under old-cron/etc ======"
 ls -laR $AUTOPKGTEST_TMP/old-cron/etc/cron*
@@ -32,6 +32,7 @@ ls -laR $AUTOPKGTEST_TMP/old-cron/etc/cron*
 echo "====== significant differences =========="
 
 diff -ruN \
+     --exclude init.d --exclude pam.d \
      $AUTOPKGTEST_TMP/old-cron/etc \
      $AUTOPKGTEST_TMP/new-cron/etc
 
