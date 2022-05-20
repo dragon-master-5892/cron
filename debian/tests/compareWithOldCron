@@ -30,8 +30,8 @@ ls -laR $AUTOPKGTEST_TMP/old-cron/etc
 
 echo "====== significant differences =========="
 
-mkdir $AUTOPKGTEST_T/new-cron/
-rsync -av /etc/cron* $AUTOPKGTEST_T/new-cron/
-diff -ruN $AUTOPKGTEST_TMP/old-cron/etc $AUTOPKGTEST_T/new-cron/etc
+mkdir $AUTOPKGTEST_TMP/new-cron/
+rsync -av /etc/cron* $AUTOPKGTEST_TMP/new-cron/
+diff -ruN $AUTOPKGTEST_TMP/old-cron/etc $AUTOPKGTEST_TMP/new-cron/etc
 
 
