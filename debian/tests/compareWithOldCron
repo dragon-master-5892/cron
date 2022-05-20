@@ -26,12 +26,12 @@ echo "====== contents under /etc =============="
 ls -laR /etc/cron*
 
 echo "====== older contents ==================="
-ls -laR $AUTOPKGTEST_TMP/old-cron/etc
+ls -laR $AUTOPKGTEST_TMP/old-cron/etc/cron*
 
 echo "====== significant differences =========="
 
-mkdir $AUTOPKGTEST_TMP/new-cron/
-rsync -av /etc/cron* $AUTOPKGTEST_TMP/new-cron/
+mkdir -p $AUTOPKGTEST_TMP/new-cron/etc
+rsync -av /etc/cron* $AUTOPKGTEST_TMP/new-cron/etc
 diff -ruN $AUTOPKGTEST_TMP/old-cron/etc $AUTOPKGTEST_TMP/new-cron/etc
 
 
