@@ -1,27 +1,26 @@
 #! /bin/sh
 
+unfoldPackage (){
+    $package="$1"
+    $destdir="$2"
+    cd $AUTOPKGTEST_TMP
+    mkdir "$destdir"
+    apt-get download "$package"
+    ar -x *.deb
+    tar xJf data.tar.xz -C "$destdir"
+    rm *.deb *.tar.xz
+}
+
 # "==== including bullseye, updating apt dictionaries ===="
 echo "deb http://deb.debian.org/debian/ bullseye main" > /etc/apt/sources.list.d/bullseye.list
 apt update
 
-# go to a directory where we have write access
-cd $AUTOPKGTEST_TMP
 # "= download, uncompress the old package cron=3.0pl1-137 ="
-apt-get download cron=3.0pl1-137
-# this creates the file data.tar.xz
-ar -x cron_3.0pl1-137*.deb
+unfoldPackage "cron=3.0pl1-137" "old-cron"
 
-
-# "======== we unpack files from the old cron package ====="
-mkdir $AUTOPKGTEST_TMP/old-cron
-tar xJf data.tar.xz -C $AUTOPKGTEST_TMP/old-cron
-
-# we compare contents of installed cron-daemon-common and cron
-# with contents of $AUTOPKGTEST_TMP/old-cron/
-
-# we isolate files under  /etc/cron* yo be able to run diff
-mkdir -p $AUTOPKGTEST_TMP/new-cron/etc
-cp -a /etc/cron* $AUTOPKGTEST_TMP/new-cron/etc
+# same for packages cron-daemon-common and cron
+unfoldPackage "cron" "new-cron"
+unfoldPackage "cron-daemon-common" "new-cron"
 
 echo "===== contents under new-cron/etc ======"
 ls -laR $AUTOPKGTEST_TMP/new-cron/etc/cron*
@@ -42,5 +41,4 @@ echo "===== do not yet raise an error ========"
 diff -u $AUTOPKGTEST_TMP/old-cron/etc/crontab \
      $AUTOPKGTEST_TMP/new-cron/etc/crontab \
      || true
-
 
