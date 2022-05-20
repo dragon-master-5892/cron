@@ -41,11 +41,9 @@ echo "===== differences in etc/crontab ======="
 # so we should ignore that change
 cat $AUTOPKGTEST_TMP/new-cron/etc/crontab | \
     tr "{" "(" | \
-    tr "}" ")" > \
+    sed 's/; \}/ )/' > \
        $AUTOPKGTEST_TMP/new-cron/etc/crontab-without-brackets
 # ignore also changes in spaces
 diff -u --ignore-space-change \
      $AUTOPKGTEST_TMP/old-cron/etc/crontab \
      $AUTOPKGTEST_TMP/new-cron/etc/crontab-without-brackets
-
-
