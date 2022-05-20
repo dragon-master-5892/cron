@@ -21,7 +21,7 @@ tar xJf data.tar.xz -C $AUTOPKGTEST_TMP/old-cron
 
 # we isolate files under  /etc/cron* yo be able to run diff
 mkdir -p $AUTOPKGTEST_TMP/new-cron/etc
-rsync -av /etc/cron* $AUTOPKGTEST_TMP/new-cron/etc
+cp -a /etc/cron* $AUTOPKGTEST_TMP/new-cron/etc
 
 echo "===== contents under new-cron/etc ======"
 ls -laR $AUTOPKGTEST_TMP/new-cron/etc/cron*
