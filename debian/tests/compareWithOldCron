@@ -1,14 +1,16 @@
 #! /bin/sh
 
 unfoldPackage (){
-    $package="$1"
-    $destdir="$2"
+    package="$1"
+    destdir="$2"
+    echo destdir = $destdir
+    echo package = $package
     cd $AUTOPKGTEST_TMP
     mkdir "$destdir"
     apt-get download "$package"
     ar -x *.deb
     tar xJf data.tar.xz -C "$destdir"
-    rm *.deb *.tar.xz
+    rm -f *.deb *.tar.xz debian-binary
 }
 
 # "==== including bullseye, updating apt dictionaries ===="
