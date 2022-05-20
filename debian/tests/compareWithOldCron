@@ -6,7 +6,7 @@ apt update
 # go to a directory where we have write access
 cd $AUTOPKGTEST_TMP
 echo "download and uncompress the old package cron=3.0pl1-137"
-apt-get download cron=3.0pl1-137
+apt-get download cron=3.0pl1-139
 # this creates the file data.tar.xz
 ar -x cron_3.0pl1-137*.deb
 
