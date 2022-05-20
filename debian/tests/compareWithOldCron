@@ -37,9 +37,15 @@ diff -ruN \
      $AUTOPKGTEST_TMP/new-cron/etc
 
 echo "===== differences in etc/crontab ======="
-echo "===== do not yet raise an error ========"
+# we already know that some parentheses were changed to brackets
+# so we should ignore that change
+cat $AUTOPKGTEST_TMP/new-cron/etc/crontab | \
+    tr "{" "(" | \
+    tr "}" ")" > \
+       $AUTOPKGTEST_TMP/new-cron/etc/crontab-without-brackets
+# ignore also changes in spaces
+diff -u --ignore-space-change \
+     $AUTOPKGTEST_TMP/old-cron/etc/crontab \
+     $AUTOPKGTEST_TMP/new-cron/etc/crontab-without-brackets
 
-diff -u $AUTOPKGTEST_TMP/old-cron/etc/crontab \
-     $AUTOPKGTEST_TMP/new-cron/etc/crontab \
-     || true
 
