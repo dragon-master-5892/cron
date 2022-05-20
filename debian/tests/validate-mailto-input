@@ -7,7 +7,8 @@
 adduser --disabled-password --gecos "" test
 
 # ensure rsyslog is running
-systemctl restart rsyslog
+systemctl enable rsyslog.service
+systemctl restart rsyslog.service
 
 echo "=== display kernel messages, if useful =========="
 dmesg
