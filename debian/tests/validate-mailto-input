@@ -7,13 +7,19 @@
 adduser --disabled-password --gecos "" test
 
 # ensure rsyslog is running
-systemctl start rsyslog
+systemctl restart rsyslog
+
+echo "=== display kernel messages, if useful =========="
+dmesg
 
 # add a crontab for user "test", with an insvalide MAILTO
 crontab -u test - <<EOF
 MAILTO=-test@localhost
 * * * * * /bin/ls
 EOF
+
+echo "===== show the crontab of user test ============="
+crontab -u test -l
 
 # wait one minute and ten seconds
 sleep 70
