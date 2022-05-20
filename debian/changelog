@@ -1,9 +1,13 @@
-cron (3.0pl1-140) unstable; urgency=medium
+cron (3.0pl1-140) experimental; urgency=medium
 
   * Created an additional binary package: cron-daemon-common; the new
     package is there to separate the installation of /etc/crontab and
     /etc/cron.* stuff, thus making easier to choose between cron and
     cronie packages, both providing (hopefully) the same features.
+  * Added a few tests for autopktest. So far, tested features are:
+    - installing the new packages "cron-daemon-common" and "cron"
+      provide identical contents under /etc/cron*, than installing
+      the "cron" package from debian/bulleye.
 
  -- Georges Khaznadar <georgesk@debian.org>  Sun, 15 May 2022 21:41:22 +0200
 
