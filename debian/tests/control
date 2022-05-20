@@ -1,0 +1,3 @@
+Tests: compare-with-old-cron-files
+Depends: apt, binutils, @
+Restrictions: needs-root, needs-internet
