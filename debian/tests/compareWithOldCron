@@ -3,8 +3,7 @@
 unfoldPackage (){
     package="$1"
     destdir="$2"
-    echo destdir = $destdir
-    echo package = $package
+    echo "==== unfolding $package into $destidir ===="
     cd $AUTOPKGTEST_TMP
     mkdir "$destdir"
     apt-get download "$package"
