@@ -6,6 +6,9 @@
 
 adduser --disabled-password --gecos "" test
 
+# ensure rsyslog is running
+systemctl start rsyslog
+
 # add a crontab for user "test", with an insvalide MAILTO
 crontab -u test - <<EOF
 MAILTO=-test@localhost
