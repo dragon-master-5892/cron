@@ -4,7 +4,7 @@ cron (3.0pl1-140) experimental; urgency=medium
     package is there to separate the installation of /etc/crontab and
     /etc/cron.* stuff, thus making easier to choose between cron and
     cronie packages, both providing (hopefully) the same features.
-  * Added a few tests for autopktest. So far, tested features are:
+  * Added a few tests for autopkgtest. So far, tested features are:
     - installing the new packages "cron-daemon-common" and "cron"
       provide identical contents under /etc/cron.*, than installing
       the "cron" package from debian/bulleye.
