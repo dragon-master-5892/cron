@@ -79,30 +79,7 @@ Index: cron/do_command.c
  	int		children = 0;
  	pid_t		job_pid;
  #if defined(USE_PAM)
-@@ -152,21 +153,7 @@ child_process(e, u)
- 	 */
- 	usernm = env_get("LOGNAME", e->envp);
- 	mailto = env_get("MAILTO", e->envp);
--
--	/* Check for arguments */
--	if (mailto) {
--		const char	*end;
--
--		/* These chars have to match those cron_popen()
--		 * uses to split the command string */
--		mailto += strspn(mailto, " \t\n");
--		end = mailto + strcspn(mailto, " \t\n");
--		if (*mailto == '-' || *end != '\0') {
--			printf("Bad Mailto karma.\n");
--			log_it("CRON",getpid(),"error","bad mailto");
--			mailto = NULL;
--		}
--	}
-+	mailfrom = env_get("MAILFROM", e->envp);
- 
- #ifdef USE_SIGCHLD
- 	/* our parent is watching for our death by catching SIGCHLD.  we
-@@ -512,8 +499,13 @@ child_process(e, u)
+@@ -497,8 +498,13 @@ child_process(e, u)
  	// get name of recipient.
  	if (mailto == NULL)
  		mailto = usernm;
@@ -118,7 +95,7 @@ Index: cron/do_command.c
  
  	/* Don't send mail if MAILCMD is not available */
  	if (stat(MAILCMD, &mcsb) != 0) {
-@@ -543,7 +535,7 @@ child_process(e, u)
+@@ -528,7 +534,7 @@ child_process(e, u)
  		perror(MAILCMD);
  		(void) _exit(ERROR_EXIT);
  	}
@@ -127,7 +104,7 @@ Index: cron/do_command.c
  	fprintf(mail, "To: %s\n", mailto);
  	fprintf(mail, "Subject: Cron <%s@%s> %s%s\n",
  			usernm,
-@@ -694,3 +686,18 @@ do_univ(u)
+@@ -679,3 +685,18 @@ do_univ(u)
  	(void) universe(U_ATT);
  #endif
  }

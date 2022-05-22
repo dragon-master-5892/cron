@@ -5,7 +5,6 @@ fixes/Memory-allocation-issues.patch
 fixes/Use-safe-string-functions.patch
 fixes/Entry-symbolic-name-fixes.patch
 fixes/Limit-number-of-command-arguments.patch
-fixes/Validate-MAILTO-input.patch
 fixes/Manpage-corrections-and-improvements.patch
 fixes/cron-report-missing-newline-before-EOF.patch
 fixes/crontab-entry-parsing-fixes.patch
