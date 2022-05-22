@@ -1,3 +1,3 @@
-Tests: compare-with-old-cron-files, validate-mailto-input
+Tests: compare-with-old-cron-files, validate-mailto-input, dummy-test
 Depends: apt, binutils, rsyslog, @
 Restrictions: needs-root, needs-internet
