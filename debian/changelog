@@ -1,3 +1,18 @@
+cron (3.0pl1-141) experimental; urgency=medium
+
+  * removed the patch fixes/Validate-MAILTO-input.patch, and
+    refreshed other patches to fit the change. All the additions made
+    by the file fixes/Validate-MAILTO-input.patch were undone by the
+    other patch features/Add-MAILFROM-environment-variable.patch, making
+    it completely useless.
+  * tests added:
+    - correctness of the header added to new crontabs (checks the patch
+      features/Add-helpful-header-to-new-crontab.patch) in file
+      d/tests/check_significant_header
+    
+
+ -- Georges Khaznadar <georgesk@debian.org>  Sun, 22 May 2022 19:16:55 +0200
+
 cron (3.0pl1-140) experimental; urgency=medium
 
   * Created an additional binary package: cron-daemon-common; the new
@@ -6,7 +21,7 @@ cron (3.0pl1-140) experimental; urgency=medium
     cronie packages, both providing (hopefully) the same features.
   * Added a few tests for autopkgtest. So far, tested features are:
     - installing the new packages "cron-daemon-common" and "cron"
-      provide identical contents under /etc/cron.*, than installing
+      provide identical contents under /etc/cron.*, then installing
       the "cron" package from debian/bulleye.
     - when "cron-daemon-common" and "cron" are installed the only
       differences in files /etc/crontab are brackets instead of
