@@ -1,5 +1,7 @@
 #! /bin/sh
 
+set -e
+
 # testing the action of the patch
 # features/Add-helpful-header-to-new-crontab.patch
 
