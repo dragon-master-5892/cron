@@ -4,7 +4,9 @@ cron (3.0pl1-141) experimental; urgency=medium
     refreshed other patches to fit the change. All the additions made
     by the file fixes/Validate-MAILTO-input.patch were undone by the
     other patch features/Add-MAILFROM-environment-variable.patch, making
-    it completely useless.
+    it completely useless. Taken in account the environment variable
+    MAILFROM again, in the patch
+    features/Add-MAILFROM-environment-variable.patch
   * tests added:
     - correctness of the header added to new crontabs (checks the patch
       features/Add-helpful-header-to-new-crontab.patch) in file
