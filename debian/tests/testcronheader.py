@@ -1,6 +1,7 @@
 #! /usr/bin/python3
 # checks that the data coming from stdin are prefixed with the
 # standard header for crontabs found in Debian
+# this file is a dependency of the test check_significant_header
 
 import sys
 
