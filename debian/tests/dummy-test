@@ -1,7 +1,0 @@
-#! /bin/sh
-
-echo "Hello, this is a dummy test to check 'sleep'"
-# 15 seconds
-date
-sleep 15
-date
