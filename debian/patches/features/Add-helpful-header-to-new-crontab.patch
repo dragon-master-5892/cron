@@ -7,6 +7,10 @@ crontab(5) syntax.
 
 Contributed by Javier Fernández-Sanguino Peña <jfs@debian.org>.
 
+Contributed by Georges Khaznadar <georgesk@debian.org> : this patch's
+feature is tested by debian/tests/check_significant_header
+
+
 Forwarded: no
 Last-Update: 2016-01-15
 Index: conv3/crontab.c
