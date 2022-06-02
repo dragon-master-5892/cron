@@ -1,6 +1,7 @@
 #! /usr/bin/python3
 # this program can be used as a special editor. Example:
 # EDITOR=$(pwd)/confiller.py crontab -u dummy -e
+# this file is a dependency of the test check_significant_header
 
 import sys
 import time
