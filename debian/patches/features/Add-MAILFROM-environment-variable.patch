@@ -6,6 +6,9 @@ This patch lets cron use the MAILFROM variable to set the sender as which it
 will send emails. MAILFROM has the same semantics as the same environment
 variable in cronie.
 
+Contributed by Georges Khaznadar <georgesk@debian.org> : a test in
+debian/tests/check_mailfrom_mailto
+
 Origin: https://github.com/cronie-crond/cronie/blob/master/src/do_command.c
 Bug-Debian: https://bugs.debian.org/898177
 Bug-Ubuntu: https://bugs.launchpad.net/ubuntu/+source/cron/+bug/1750051
