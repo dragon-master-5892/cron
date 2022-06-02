@@ -9,10 +9,13 @@ set -e
 echo "================= adding user 'dummy' ====================="
 getent passwd dummy || adduser --disabled-password --gecos "" dummy
 
+echo "===== define mylocalhost as an alias for localhost ========"
+echo "127.0.1.1 mylocalhost" >> /etc/hosts
+
 echo "======== create a crontab for user dummy =================="
 crontab -u dummy - <<EOF
-MAILTO=dummy@localhost
-MAILFROM=dummy@localhost
+MAILTO=dummy@mylocalhost
+MAILFROM=dummy@mylocalhost
 * * * * * ls -l / && false
 EOF
 
@@ -24,5 +27,5 @@ echo "type *" | (su - dummy -c mail) > e-mails
 echo "========== e-mails content: ==============================="
 cat e-mails
 echo "==========================================================="
-grep 'From: dummy@localhost' e-mails
-grep 'To: dummy@localhost' e-mails
+grep 'From: dummy@mylocalhost' e-mails
+grep 'To: dummy@mylocalhost' e-mails
