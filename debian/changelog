@@ -11,9 +11,11 @@ cron (3.0pl1-141) experimental; urgency=medium
     - correctness of the header added to new crontabs (checks the patch
       features/Add-helpful-header-to-new-crontab.patch) in file
       d/tests/check_significant_header
+    - debian/tests/check_mailfrom_mailto to check the patch
+      features/Add-MAILFROM-environment-variable.patch
     
 
- -- Georges Khaznadar <georgesk@debian.org>  Sun, 22 May 2022 19:16:55 +0200
+ -- Georges Khaznadar <georgesk@debian.org>  Thu, 02 Jun 2022 19:08:39 +0200
 
 cron (3.0pl1-140) experimental; urgency=medium
 
