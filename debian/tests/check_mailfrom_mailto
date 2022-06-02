@@ -11,15 +11,18 @@ getent passwd dummy || adduser --disabled-password --gecos "" dummy
 
 echo "======== create a crontab for user dummy =================="
 crontab -u dummy - <<EOF
-MAILTO='to the root <root@localhost>'
-MAILFROM='from the root <root@localhost>'
-* * * * * ls -l /
+MAILTO=dummy@localhost
+MAILFROM=dummy@localhost
+* * * * * ls -l / && false
 EOF
 
 echo "=========== wait longer than one minute ==================="
 sleep 90
 
-echo "========== check e-mails got by user root ================="
-echo "type *" | mail > e-mails
-grep 'From: from the root <root@localhost>' e-mails
-grep 'To: to the root <root@localhost>' e-mails
+echo "========== check e-mails got by user dummy ================"
+echo "type *" | (su - dummy -c mail) > e-mails
+echo "========== e-mails content: ==============================="
+cat e-mails
+echo "==========================================================="
+grep 'From: dummy@localhost' e-mails
+grep 'To: dummy@localhost' e-mails
