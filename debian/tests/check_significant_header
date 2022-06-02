@@ -6,7 +6,7 @@ set -e
 # features/Add-helpful-header-to-new-crontab.patch
 
 echo "================= adding user 'dummy' ====================="
-adduser --disabled-password --gecos "" dummy
+getent passwd dummy || adduser --disabled-password --gecos "" dummy
 
 echo "========= make user 'dummy' fill his crontab =============="
 # stderr must be deactivated since crontab will report there
