@@ -1,5 +1,5 @@
 Tests: compare-with-old-cron-files,
  check_significant_header,
  check_mailfrom_mailto
-Depends: apt, binutils, exim4, rsyslog, @
+Depends: apt, binutils, exim4, mailutils, rsyslog, @
 Restrictions: needs-root, needs-internet, breaks-testbed
