@@ -2,14 +2,18 @@
 
 set -e
 
+echo "================= purge cron and cron-daemon-common ================="
 apt-get --yes purge cron cron-daemon-common
+echo "========== create the file /etc/crontab with fancy contents ========="
+
 cat > /etc/crontab <<EOF
 # Hello, here is a fancy header for an "older" crontab
 # Let us see whether an install of packages cron-daemon-common and cron
 #   will preserve the original file ...
 EOF
 
-apt-get --yes install cron
+echo '=== install cron, reply "N" when prompted to replace /etc/crontab ==='
+echo "N" | apt-get --yes install cron
 
 grep -q "Hello, here is a fancy header for an \"older\" crontab" /etc/crontab
-echo "=== cron-daemon-common did preserve older configuration files ==="
+echo "===== cron-daemon-common did preserve older configuration files ====="
