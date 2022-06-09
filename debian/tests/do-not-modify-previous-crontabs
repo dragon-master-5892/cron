@@ -13,7 +13,7 @@ cat > /etc/crontab <<EOF
 EOF
 
 echo '=== install cron, reply "N" when prompted to replace /etc/crontab ==='
-echo "N" | apt-get --yes install cron
+echo "N" | apt-get --yes install cron 2>/dev/null
 
 grep -q "Hello, here is a fancy header for an \"older\" crontab" /etc/crontab
 echo "===== cron-daemon-common did preserve older configuration files ====="
