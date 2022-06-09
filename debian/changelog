@@ -1,3 +1,11 @@
+cron (3.0pl1-143) unstable; urgency=medium
+
+  * modified the test "do_not_modify_previous_crontabs" in order to
+    prevent its output of the sentence "debconf: delaying package
+    configuration, since apt-utils is not installed" to stderr.
+
+ -- Georges Khaznadar <georgesk@debian.org>  Thu, 09 Jun 2022 14:51:19 +0200
+
 cron (3.0pl1-142) unstable; urgency=medium
 
   * added a test to check that older configuration files are preserved
