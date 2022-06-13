@@ -1,3 +1,10 @@
+cron (3.0pl1-144) unstable; urgency=medium
+
+  * added versioned Conflicts/Replaces clauses for bcron and systemd-cron
+    Closes: #1012596
+
+ -- Georges Khaznadar <georgesk@debian.org>  Mon, 13 Jun 2022 18:33:28 +0200
+
 cron (3.0pl1-143) unstable; urgency=medium
 
   * modified the test "do_not_modify_previous_crontabs" in order to
