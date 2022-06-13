@@ -2,6 +2,8 @@ cron (3.0pl1-144) unstable; urgency=medium
 
   * added versioned Conflicts/Replaces clauses for bcron and systemd-cron
     Closes: #1012596
+  * added Conflicts/Replaces clauses between cron and other packages providing
+    cron-daemon.
 
  -- Georges Khaznadar <georgesk@debian.org>  Mon, 13 Jun 2022 18:33:28 +0200
 

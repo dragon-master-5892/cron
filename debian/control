@@ -33,6 +33,14 @@ Suggests:
     anacron,
     logrotate,
     checksecurity
+Conflicts:
+    systemd-cron,
+    bcron,
+    cronie
+Replaces:
+    systemd-cron,
+    bcron,
+    cronie
 Provides: cron-daemon
 Description: process scheduling daemon
  The cron daemon is a background process that runs particular programs at
