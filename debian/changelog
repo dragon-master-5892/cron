@@ -1,3 +1,9 @@
+cron (3.0pl1-145) UNRELEASED; urgency=medium
+
+  * included Jorge Rocha Gualtieri's patch; (closes: #983817)
+
+ -- Georges Khaznadar <georgesk@debian.org>  Mon, 04 Jul 2022 09:37:15 +0200
+
 cron (3.0pl1-144) unstable; urgency=medium
 
   * added versioned Conflicts/Replaces clauses for bcron and systemd-cron
