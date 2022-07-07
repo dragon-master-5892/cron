@@ -1,7 +1,11 @@
-cron (3.0pl1-145) UNRELEASED; urgency=medium
+cron (3.0pl1-145) unstable; urgency=medium
 
   * included Jorge Rocha Gualtieri's patch, and shifted the change
     by many lines (closes: #983817)
+  * moved part of debian/cron.postrm to debian/cron-daemon-common.postrm,
+    added a condition in debian/cron-daemon-common.postrm: systemd-cron
+    must not be installed, to let it remove /etc/cron.allow and
+    /etc/cron.deny (closes: #773095)
 
  -- Georges Khaznadar <georgesk@debian.org>  Mon, 04 Jul 2022 09:37:15 +0200
 
