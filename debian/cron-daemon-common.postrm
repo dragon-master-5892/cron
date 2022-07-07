@@ -7,7 +7,6 @@ set -e
 if [ "$1" = "purge" ] && \
        [ ! -e /lib/systemd/system-generators/systemd-crontab-generator ]; then 
     rm -f /etc/cron.allow /etc/cron.deny
-    dpkg-statoverride --remove /usr/bin/crontab
 fi
 
 #DEBHELPER#
