@@ -3,6 +3,10 @@ Author: Jorge Rocha Gualtieri <jorge@jrg.com.br>
 Last-Update: 2021-03-01
 Bug-Debian: https://bugs.debian.org/983817
 Bug-Ubuntu: https://bugs.launchpad.net/bugs/1917350
+
+The feature provided by this patch is tested with the script
+debian/tests/check-pam-group
+
 Index: cron/do_command.c
 ===================================================================
 --- cron.orig/do_command.c
