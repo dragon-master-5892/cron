@@ -1,7 +1,6 @@
 Tests: compare-with-old-cron-files,
  check-significant-header,
- check-mailfrom-mailto,
  do-not-modify-previous-crontabs,
- check-pam-group
+ check-messages-sent-by-cron
 Depends: apt, binutils, exim4, mailutils, rsyslog, libpam-modules, @
 Restrictions: needs-root, needs-internet, breaks-testbed

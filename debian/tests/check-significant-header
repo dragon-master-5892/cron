@@ -2,8 +2,11 @@
 
 set -e
 
-# testing the action of the patch
-# features/Add-helpful-header-to-new-crontab.patch
+dir=$(pwd)/debian/tests
+. $dir/textutils.sh
+
+frame "Here we are testing the patch" \
+      "features/Add-helpful-header-to-new-crontab.patch"
 
 echo "================= adding user 'dummy' ====================="
 getent passwd dummy || adduser --disabled-password --gecos "" dummy
@@ -15,4 +18,3 @@ su dummy -c "EDITOR=$(pwd)/debian/tests/cronfiller.py crontab -e" 2>/dev/null
 
 echo "========== testing the crontab of user 'dummy' ============="
 crontab -u dummy -l | $(pwd)/debian/tests/testcronheader.py
-

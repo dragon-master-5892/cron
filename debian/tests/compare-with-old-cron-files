@@ -1,16 +1,16 @@
 #! /bin/sh
-
-####################################################################
-# this test has been designed to check that when one uses the new  #
-# package set, cron + cron-daemon-common, the installed            #
-# configuration files are the same than those who used to be       #
-# installed by the package cron which comes with bullseye.         #
-#                                                                  #
-# one modification is allowed: parentheses () can be replaced      #
-# by curly braces {} in /etc/crontab                               #
-####################################################################
-
 set -e
+
+dir=$(pwd)/debian/tests
+. $dir/textutils.sh
+
+frame "this test has been designed to check that when one uses the new" \
+      "package set, cron + cron-daemon-common, the installed" \
+      "configuration files are the same than those who used to be" \
+      "installed by the package cron which comes with bullseye." \
+      "------------------------------------------------------------------" \
+      "one modification is allowed: parentheses () can be replaced" \
+      "by curly braces {} in /etc/crontab"
 
 unfoldPackage (){
     package="$1"

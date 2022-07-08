@@ -2,6 +2,12 @@
 
 set -e
 
+dir=$(pwd)/debian/tests
+. $dir/textutils.sh
+
+frame "This test is to check that installing cron (and cron-daemon-common)" \
+      "keep enventually a previous version of crontab without changes."
+
 echo "================= purge cron and cron-daemon-common ================="
 apt-get --yes purge cron cron-daemon-common
 echo "========== create the file /etc/crontab with fancy contents ========="
