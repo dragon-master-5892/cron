@@ -34,8 +34,8 @@ frame "the goal of the first test is to check whether environment variables" \
       "MAILFROM and MAILTO are correctly taken in account"
 
 echo "==========================================================="
-grep 'From: dummy@mylocalhost' e-mails
-grep 'To: dummy@mylocalhost' e-mails
+grep 'From: dummy@mylocalhost' e-mails || frame "test failed" 1>&2
+grep 'To: dummy@mylocalhost' e-mails || frame "test failed" 1>&2
 
 frame "OK, this is great: MAILFROM and MAILTO variables are honored"
 
@@ -51,7 +51,7 @@ cat /etc/security/group.conf
 echo "========= does /etc/pam.d/login call pam_group? ==========="
 grep -B2 pam_group /etc/pam.d/login
 
-grep -q "plugdev" e-mails
+grep -q "plugdev" e-mails || frame "test failed" 1>&2
 
 frame "OK, this is great: dummy user is member of plugdev group"
 
