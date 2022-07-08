@@ -1,3 +1,13 @@
+cron (3.0pl1-146) UNRELEASED; urgency=medium
+
+  * added a test for d/fixes/Pam-group-after-fork.patch
+  * added a text utility to display text surronded by a frame
+  * grouped the two tests which are waiting for a crontab job in the
+    same file, so there is one single delay
+  * modified dependencies for the tests
+
+ -- Georges Khaznadar <georgesk@debian.org>  Fri, 08 Jul 2022 13:34:34 +0200
+
 cron (3.0pl1-145) unstable; urgency=medium
 
   * included Jorge Rocha Gualtieri's patch, and shifted the change

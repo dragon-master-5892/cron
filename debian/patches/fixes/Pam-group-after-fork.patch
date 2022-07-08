@@ -5,7 +5,7 @@ Bug-Debian: https://bugs.debian.org/983817
 Bug-Ubuntu: https://bugs.launchpad.net/bugs/1917350
 
 The feature provided by this patch is tested with the script
-debian/tests/check-pam-group
+debian/tests/check-messages-sent-by-cron (second part of the script)
 
 Index: cron/do_command.c
 ===================================================================

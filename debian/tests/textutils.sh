@@ -24,3 +24,15 @@ frame(){
     printf "${content}" | column -t -s ":"
     echo $l
 }
+
+# function abort
+# stops the script and exits with non-zero status
+#
+# if a parameter is provided, call the function frame with it
+#  and redirect the result to stderr
+abort(){
+    if [ -n "$1" ] then;
+       frame "$1" 1>&2
+    fi
+    exit 1
+}
