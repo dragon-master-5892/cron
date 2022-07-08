@@ -13,7 +13,12 @@ echo "================= adding user 'dummy' ====================="
 getent passwd dummy || adduser --disabled-password --gecos "" dummy
 
 echo "====== adding the group 'plugdev' with group.conf ========="
-echo "*;*;dummy;Al0000-2400;plugdev" >> /etc/security/group.conf
+echo "*;*;dummy;Al0000-2400;plugdev" > /etc/security/group.conf
+echo "======= cat /etc/security/group.conf yields: =============="
+cat /etc/security/group.conf
+
+echo "========= does /etc/pam.d/login call pam_group? ==========="
+grep -B2 pam_group /etc/pam.d/login
 
 echo "======== create a crontab for user dummy =================="
 crontab -u dummy - <<EOF
@@ -31,9 +36,10 @@ cat e-mails
 echo "==========================================================="
 if grep -q plugdev e-mails; then
     echo "OK, dummy user has been subscribed to group plugdev"
+    exit 0
 else
     echo "dummy user is not subscribed to the group plugdev"
-    false
+    exit 1
 fi
 
 
