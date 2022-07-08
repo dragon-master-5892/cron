@@ -31,8 +31,8 @@ frame(){
 # if a parameter is provided, call the function frame with it
 #  and redirect the result to stderr
 abort(){
-    if [ -n "$1" ] then;
-       frame "$1" 1>&2
+    if [ -n "$1" ]; then
+	frame "$1" 1>&2
     fi
     exit 1
 }
