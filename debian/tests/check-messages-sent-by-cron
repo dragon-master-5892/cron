@@ -9,6 +9,9 @@ frame "Here are all the tests to check messages eventually sent by cron." \
       "when commands from the crontab happen to fail, a message is sent" \
       "and emails got by the dummy user are tested."
 
+echo "============ enable pam_group for cron ====================="
+echo "auth       optional   pam_group.so" >> /etc/pam.d/cron
+
 echo "================= adding user 'dummy' ====================="
 getent passwd dummy || adduser --disabled-password --gecos "" dummy
 
