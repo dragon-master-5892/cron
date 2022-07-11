@@ -85,7 +85,7 @@ Index: cron/do_command.c
  	/* fork again, this time so we can exec the user's command.
  	 */
  	switch (fork()) {
-@@ -489,6 +517,11 @@ child_process(e, u)
+@@ -495,6 +523,11 @@ child_process(e, u)
  			Debug(DPROC, (", dumped core"))
  		Debug(DPROC, ("\n"))
  	}

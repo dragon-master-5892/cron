@@ -79,7 +79,7 @@ Index: cron/do_command.c
  
  		/* set our login universe.  Do this in the grandchild
  		 * so that the child can invoke /usr/lib/sendmail
-@@ -348,11 +360,10 @@ child_process(e, u)
+@@ -354,11 +366,10 @@ child_process(e, u)
  
  	Debug(DPROC, ("[%d] child continues, closing pipes\n", getpid()))
  
@@ -92,7 +92,7 @@ Index: cron/do_command.c
  
  	/*
  	 * write, to the pipe connected to child's stdin, any input specified
-@@ -373,11 +384,6 @@ child_process(e, u)
+@@ -379,11 +390,6 @@ child_process(e, u)
  
  		Debug(DPROC, ("[%d] child2 sending data to grandchild\n", getpid()))
  
@@ -104,7 +104,7 @@ Index: cron/do_command.c
  		/* translation:
  		 *	\% -> %
  		 *	%  -> \n
-@@ -425,183 +431,171 @@ child_process(e, u)
+@@ -431,183 +437,171 @@ child_process(e, u)
  	 * when the grandchild exits, we'll get EOF.
  	 */
  

@@ -98,7 +98,7 @@ Index: cron/do_command.c
  		 */
  		log_close();
  
-@@ -351,6 +350,16 @@ child_process(e, u)
+@@ -357,6 +356,16 @@ child_process(e, u)
  		break;
  	default:
  		/* parent process */
@@ -115,7 +115,7 @@ Index: cron/do_command.c
  		break;
  	}
  
-@@ -452,17 +461,19 @@ child_process(e, u)
+@@ -458,17 +467,19 @@ child_process(e, u)
  		Debug(DPROC, ("[%d] grandchild #%d finished, status=%04x\n",
  			getpid(), pid, WEXITSTATUS(waiter)))
  
@@ -146,7 +146,7 @@ Index: cron/do_command.c
  		}
  	}
  
-@@ -610,6 +621,19 @@ child_process(e, u)
+@@ -616,6 +627,19 @@ child_process(e, u)
  mail_finished:
  	fclose(tmpout);
  

@@ -13,10 +13,10 @@ feature is tested by debian/tests/check_significant_header
 
 Forwarded: no
 Last-Update: 2016-01-15
-Index: conv3/crontab.c
+Index: cron/crontab.c
 ===================================================================
---- conv3.orig/crontab.c
-+++ conv3/crontab.c
+--- cron.orig/crontab.c
++++ cron/crontab.c
 @@ -549,6 +549,7 @@ edit_cmd() {
  	WAIT_T		waiter;
  	PID_T		pid, xpid;

@@ -12,7 +12,7 @@ Index: cron/do_command.c
 ===================================================================
 --- cron.orig/do_command.c
 +++ cron/do_command.c
-@@ -531,7 +531,8 @@ child_process(e, u)
+@@ -537,7 +537,8 @@ child_process(e, u)
  	fprintf(mail, "From: root (Cron Daemon)\n");
  	fprintf(mail, "To: %s\n", mailto);
  	fprintf(mail, "Subject: Cron <%s@%s> %s%s\n",

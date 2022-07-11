@@ -94,7 +94,7 @@ Index: cron/do_command.c
  
  #ifdef USE_SIGCHLD
  	/* our parent is watching for our death by catching SIGCHLD.  we
-@@ -497,8 +499,13 @@ child_process(e, u)
+@@ -503,8 +505,13 @@ child_process(e, u)
  	// get name of recipient.
  	if (mailto == NULL)
  		mailto = usernm;
@@ -110,7 +110,7 @@ Index: cron/do_command.c
  
  	/* Don't send mail if MAILCMD is not available */
  	if (stat(MAILCMD, &mcsb) != 0) {
-@@ -528,7 +535,7 @@ child_process(e, u)
+@@ -534,7 +541,7 @@ child_process(e, u)
  		perror(MAILCMD);
  		(void) _exit(ERROR_EXIT);
  	}
@@ -119,7 +119,7 @@ Index: cron/do_command.c
  	fprintf(mail, "To: %s\n", mailto);
  	fprintf(mail, "Subject: Cron <%s@%s> %s%s\n",
  			usernm,
-@@ -679,3 +686,18 @@ do_univ(u)
+@@ -685,3 +692,18 @@ do_univ(u)
  	(void) universe(U_ATT);
  #endif
  }

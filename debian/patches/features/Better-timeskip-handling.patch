@@ -129,7 +129,7 @@ Index: cron/do_command.c
 ===================================================================
 --- cron.orig/do_command.c
 +++ cron/do_command.c
-@@ -481,7 +481,7 @@ child_process(e, u)
+@@ -487,7 +487,7 @@ child_process(e, u)
  					e->cmd);
  # if defined(MAIL_DATE)
  				fprintf(mail, "Date: %s\n",

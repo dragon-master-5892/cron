@@ -52,7 +52,7 @@ Index: cron/do_command.c
  
  void
  do_command(e, u)
-@@ -271,8 +296,8 @@ child_process(e, u)
+@@ -277,8 +302,8 @@ child_process(e, u)
  		/* exec the command.
  		 */
  		{
@@ -63,7 +63,7 @@ Index: cron/do_command.c
  # if DEBUGGING
  			if (DebugFlags & DTEST) {
  				fprintf(stderr,
-@@ -282,7 +307,7 @@ child_process(e, u)
+@@ -288,7 +313,7 @@ child_process(e, u)
  				_exit(OK_EXIT);
  			}
  # endif /*DEBUGGING*/

@@ -114,7 +114,7 @@ Index: cron/do_command.c
  
  static void		child_process __P((entry *, user *)),
  			do_univ __P((user *));
-@@ -307,6 +312,24 @@ child_process(e, u)
+@@ -313,6 +318,24 @@ child_process(e, u)
  				_exit(OK_EXIT);
  			}
  # endif /*DEBUGGING*/

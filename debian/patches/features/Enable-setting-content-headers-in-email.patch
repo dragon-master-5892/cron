@@ -94,7 +94,7 @@ Index: cron/do_command.c
 ===================================================================
 --- cron.orig/do_command.c
 +++ cron/do_command.c
-@@ -464,8 +464,12 @@ child_process(e, u)
+@@ -470,8 +470,12 @@ child_process(e, u)
  
  			if (mailto) {
  				register char	**env;
@@ -107,7 +107,7 @@ Index: cron/do_command.c
  
  				(void) gethostname(hostname, MAXHOSTNAMELEN);
  				(void) snprintf(mailcmd, sizeof(mailcmd),
-@@ -484,7 +488,40 @@ child_process(e, u)
+@@ -490,7 +494,40 @@ child_process(e, u)
  					arpadate(&StartTime));
  # endif /* MAIL_DATE */
  				fprintf(mail, "MIME-Version: 1.0\n");
