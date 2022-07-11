@@ -69,3 +69,4 @@ features/Check-orphaned-crontabs-for-adoption.patch
 features/Add-option-to-include-FQDN-in-email.patch
 features/Add-MAILFROM-environment-variable.patch
 fixes/Missing_bistring_h.patch
+features/Support-syslog-less.patch
