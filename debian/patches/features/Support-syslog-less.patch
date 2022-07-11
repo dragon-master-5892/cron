@@ -784,3 +784,25 @@ Index: cron/user.c
  					"error, this crontab file will be "
  					"ignored");
  				free_user(u);
+@@ -314,7 +325,7 @@ load_user(crontab_fd, pw, uname, fname,
+ 	} while (status >= OK && LineNumber < MAX_TAB_LINES + NHEADER_LINES + 2);
+ 
+ 	if (LineNumber >= MAX_TAB_LINES + NHEADER_LINES + 2) {
+-		log_it(fname, getpid(), "ERROR", "crontab must not be longer "
++	  log_it(LOG_ERR, fname, getpid(), "ERROR", "crontab must not be longer "
+ 				"than " Stringify(MAX_TAB_LINES) " lines, "
+ 				"this crontab file will be ignored");
+ 		free_user(u);
+Index: cron/entry.c
+===================================================================
+--- cron.orig/entry.c
++++ cron/entry.c
+@@ -109,7 +109,7 @@ load_entry(file, error_func, pw, envp)
+ 
+ 	e = (entry *) calloc(sizeof(entry), sizeof(char));
+ 	if (e == NULL) {
+-		log_it("CRON", getpid(), "OOM", "Out of memory parsing crontab");
++	  log_it(LOG_ERR, "CRON", getpid(), "OOM", "Out of memory parsing crontab");
+ 		return NULL;
+ 	}
+ 
