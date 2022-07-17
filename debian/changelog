@@ -1,16 +1,3 @@
-cron (3.0pl1-148~experimental1) experimental; urgency=medium
-
-  * applied changes proposed by Greek <greek64.mail@gmail.com>
-    Closes: #887014
-
- -- Georges Khaznadar <georgesk@debian.org>  Mon, 11 Jul 2022 20:05:56 +0200
-
-cron (3.0pl1-148~experimental0) UNRELEASED; urgency=medium
-
-  * refreshed debian patches
-
- -- Georges Khaznadar <georgesk@debian.org>  Mon, 11 Jul 2022 19:25:33 +0200
-
 cron (3.0pl1-147) unstable; urgency=medium
 
   * added a test for d/fixes/Pam-group-after-fork.patch
