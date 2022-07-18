@@ -1,3 +1,10 @@
+cron (3.0pl1-148) unstable; urgency=medium
+
+  * moved the dependency on adduser from packahe cron to package
+    cron-daemon-common. Closes: #1013916; thanks, Mark Hindley!
+
+ -- Georges Khaznadar <georgesk@debian.org>  Mon, 18 Jul 2022 12:52:27 +0200
+
 cron (3.0pl1-147) unstable; urgency=medium
 
   * added a test for d/fixes/Pam-group-after-fork.patch

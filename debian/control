@@ -24,7 +24,6 @@ Depends:
     ${shlibs:Depends},
     ${misc:Depends},
     sensible-utils,
-    adduser,
     lsb-base,
     libpam-runtime
 Recommends:
@@ -58,7 +57,8 @@ Description: process scheduling daemon
 
 Package: cron-daemon-common
 Architecture: all
-Depends: ${misc:Depends}
+Depends: ${misc:Depends},
+    adduser
 Conflicts:
 	cron (<< 3.0pl1-140),
 	cronie (<< 1.6.1-4),
