@@ -1,5 +1,8 @@
 manage characters \r and \b in a special way, since one could use
 them to obfuscate a crontab. This patch should close #585552
+
+A test has been designed for autopkgtest: 
+file debian/tests/check-listings-protection
 Index: cron/crontab.c
 ===================================================================
 --- cron.orig/crontab.c
