@@ -1,3 +1,10 @@
+cron (3.0pl1-149) unstable; urgency=medium
+
+  * manage characters \r and \b in a special way, since one could use
+    them to obfuscate a crontab. This patch closes: #585552
+
+ -- Georges Khaznadar <georgesk@debian.org>  Mon, 25 Jul 2022 15:43:43 +0200
+
 cron (3.0pl1-148) unstable; urgency=medium
 
   * moved the dependency on adduser from packahe cron to package
