@@ -18,6 +18,6 @@ echo "========== testing the crontab of user 'dummy' ============="
 result="$(crontab -u dummy -l)"
 echo "========= here is a hexa dump of \$(crontab -u dummy -l) ===="
 echo "$result" | hd
-test "$result" = "* * * * * >/tmp/x;\\rno crontab for dummy\\b\\bbo\n"
+test "$result" = "* * * * * >/tmp/x;\\rno crontab for dummy\\b\\bbo"
 
 frame "Good! characters \\r and \\b were protected"
