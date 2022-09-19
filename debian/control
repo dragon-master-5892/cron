@@ -24,7 +24,6 @@ Depends:
     ${shlibs:Depends},
     ${misc:Depends},
     sensible-utils,
-    lsb-base,
     libpam-runtime
 Recommends:
     default-mta | mail-transport-agent
