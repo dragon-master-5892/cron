@@ -1,3 +1,9 @@
+cron (3.0pl1-150) UNRELEASED; urgency=medium
+
+  * Trim trailing whitespace.
+
+ -- Debian Janitor <janitor@jelmer.uk>  Sun, 02 Oct 2022 18:24:31 -0000
+
 cron (3.0pl1-149) unstable; urgency=medium
 
   * manage characters \r and \b in a special way, since one could use
@@ -80,7 +86,7 @@ cron (3.0pl1-141) experimental; urgency=medium
       d/tests/check_significant_header
     - debian/tests/check_mailfrom_mailto to check the patch
       features/Add-MAILFROM-environment-variable.patch
-    
+
 
  -- Georges Khaznadar <georgesk@debian.org>  Thu, 02 Jun 2022 19:08:39 +0200
 
