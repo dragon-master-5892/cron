@@ -1,6 +1,7 @@
 cron (3.0pl1-150) UNRELEASED; urgency=medium
 
   * Trim trailing whitespace.
+  * Update standards version to 4.6.1, no changes needed.
 
  -- Debian Janitor <janitor@jelmer.uk>  Sun, 02 Oct 2022 18:24:31 -0000
 
