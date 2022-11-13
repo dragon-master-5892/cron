@@ -1,3 +1,23 @@
+cron (3.0pl1-151) unstable; urgency=medium
+
+  * bumped a breaks+replace clause, now agains cronie (<< 1.6.1-5)
+    Closes: #1023325
+
+ -- Georges Khaznadar <georgesk@debian.org>  Sun, 13 Nov 2022 17:26:56 +0100
+
+cron (3.0pl1-150) unstable; urgency=medium
+
+  [ Georges Khaznadar ]
+  * documented a little more debian/patches/features/protect-list.patch
+  * included changes made by Janitor:
+  +   Trim trailing whitespace.
+  +   Update standards version to 4.6.1
+
+  [ Johannes Schauer Marin Rodrigues ]
+  * Remove dependency on lsb-base (Closes: #1020603)
+
+ -- Georges Khaznadar <georgesk@debian.org>  Sun, 02 Oct 2022 18:54:39 +0200
+
 cron (3.0pl1-149) unstable; urgency=medium
 
   * manage characters \r and \b in a special way, since one could use
@@ -80,7 +100,6 @@ cron (3.0pl1-141) experimental; urgency=medium
       d/tests/check_significant_header
     - debian/tests/check_mailfrom_mailto to check the patch
       features/Add-MAILFROM-environment-variable.patch
-    
 
  -- Georges Khaznadar <georgesk@debian.org>  Thu, 02 Jun 2022 19:08:39 +0200
 

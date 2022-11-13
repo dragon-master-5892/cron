@@ -3,7 +3,7 @@ Section: admin
 Priority: important
 Maintainer: Javier Fernández-Sanguino Peña <jfs@debian.org>
 Uploaders: Georges Khaznadar <georgesk@debian.org>
-Standards-Version: 4.6.0
+Standards-Version: 4.6.1
 Build-Depends:
     debhelper-compat (= 13),
     libpam0g-dev,
@@ -60,12 +60,12 @@ Depends: ${misc:Depends},
     adduser
 Conflicts:
 	cron (<< 3.0pl1-140),
-	cronie (<< 1.6.1-4),
+	cronie (<< 1.6.1-5),
 	systemd-cron(<< 1.15.18-1.1),
 	bcron (<< 0.11-9.1)
 Replaces:
 	cron (<< 3.0pl1-140),
-	cronie (<< 1.6.1-4),
+	cronie (<< 1.6.1-5),
 	systemd-cron(<< 1.15.18-1.1),
 	bcron (<< 0.11-9.1)
 Description: process scheduling daemon's configuration files
