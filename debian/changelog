@@ -1,6 +1,6 @@
 cron (3.0pl1-151) unstable; urgency=medium
 
-  * bumped a breaks+replace clause, now agains cronie (<< 1.6.1-5)
+  * bumped a breaks+replace clause, now against cronie (<< 1.6.1-5)
     Closes: #1023325
 
  -- Georges Khaznadar <georgesk@debian.org>  Sun, 13 Nov 2022 17:26:56 +0100
