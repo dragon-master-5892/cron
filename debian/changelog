@@ -20,7 +20,7 @@ cron (3.0pl1-150) unstable; urgency=medium
   * Trim trailing whitespace.
   * Update standards version to 4.6.1, no changes needed.
 
--- Georges Khaznadar <georgesk@debian.org>  Sun, 02 Oct 2022 18:54:39 +0200
+ -- Georges Khaznadar <georgesk@debian.org>  Sun, 02 Oct 2022 18:54:39 +0200
 
 cron (3.0pl1-149) unstable; urgency=medium
 
