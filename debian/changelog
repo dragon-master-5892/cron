@@ -1,3 +1,10 @@
+cron (3.0pl1-152) unstable; urgency=medium
+
+  * new patch debian/patches/fixes/Check_for_timezone_changes.patch:
+    check the timezone inconditionnaly. Closes: #1019716
+
+ -- Georges Khaznadar <georgesk@debian.org>  Sun, 27 Nov 2022 20:41:35 +0100
+
 cron (3.0pl1-151) unstable; urgency=medium
 
   * bumped a breaks+replace clause, now against cronie (<< 1.6.1-5)

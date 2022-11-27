@@ -70,3 +70,4 @@ features/Add-option-to-include-FQDN-in-email.patch
 features/Add-MAILFROM-environment-variable.patch
 fixes/Missing_bistring_h.patch
 features/protect-list.patch
+fixes/Check_for_timezone_changes.patch
