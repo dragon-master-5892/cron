@@ -1,3 +1,11 @@
+cron (3.0pl1-153) unstable; urgency=medium
+
+  * patched crontab.5, in order to provide an example of a workaround
+    for people who would like to address the multiple timezone issue.
+    Closes: #166533
+
+ -- Georges Khaznadar <georgesk@debian.org>  Mon, 28 Nov 2022 16:31:51 +0100
+
 cron (3.0pl1-152) unstable; urgency=medium
 
   * new patch debian/patches/fixes/Check_for_timezone_changes.patch:
