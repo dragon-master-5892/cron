@@ -72,3 +72,4 @@ fixes/Missing_bistring_h.patch
 features/protect-list.patch
 fixes/Check_for_timezone_changes.patch
 features/No-multiple-timezones.patch
+fixes/crontab_5_manpage.patch

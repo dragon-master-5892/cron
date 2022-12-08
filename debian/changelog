@@ -6,10 +6,9 @@ cron (3.0pl1-154) unstable; urgency=medium
   * merged file debian/NEWS into debian/cron.NEWS.
   * signaled some lintian overrides for package cron-daemon-common: hidden
     files .placeholder should not raise warnings about
-    missing-systemd-timer-for-cron-script, and silenced the lintian warning
-    about the first line of d/NEWS, which is touching cron-daemon-common:
-    this package did not exist when version 3.0pl1-134 was issued.
+    missing-systemd-timer-for-cron-script
   * fixed spelling in debian/changelog, with US/English dictionary.
+  * used Reuben Thomas' patch to fix crontab(5); Thanks! Closes: #980374
 
  -- Georges Khaznadar <georgesk@debian.org>  Thu, 08 Dec 2022 17:30:31 +0100
 

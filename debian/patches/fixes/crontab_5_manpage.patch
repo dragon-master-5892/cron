@@ -1,0 +1,16 @@
+Fixed the phrasing of the manual page, tanks to Reuben Thomas
+Index: cron/crontab.5
+===================================================================
+--- cron.orig/crontab.5
++++ cron/crontab.5
+@@ -247,8 +247,8 @@ string	meaning
+ Please note that startup, as far as @reboot is concerned, is the time when
+ the
+ .IR cron (8)
+-daemon startup.  In particular, it may be before some system daemons,
+-or other facilities, were startup.  This is due to the boot order
++daemon starts up.  In particular, it may be before some system daemons,
++or other facilities, are started.  This is due to the boot order
+ sequence of the machine.
+ 
+ .SH EXAMPLE CRON FILE
