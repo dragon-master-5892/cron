@@ -1,3 +1,9 @@
+cron (3.0pl1-155) unstable; urgency=medium
+
+  * added a dependency on dpkg. Closes: #1027476
+
+ -- Georges Khaznadar <georgesk@debian.org>  Mon, 09 Jan 2023 21:32:55 +0100
+
 cron (3.0pl1-154) unstable; urgency=medium
 
   * fixed a date discrepancy occurring in d/cron.NEWS, about
