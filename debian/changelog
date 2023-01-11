@@ -1,3 +1,11 @@
+cron (3.0pl1-156) unstable; urgency=medium
+
+  * reverted the previous change (dependency on dpkg)
+  * in debian/crontab.postrm, lanch dpkg-statoverride --remove only when
+    dpkg-statoverride --list return some override; Closes: #1027476
+
+ -- Georges Khaznadar <georgesk@debian.org>  Wed, 11 Jan 2023 16:12:26 +0100
+
 cron (3.0pl1-155) unstable; urgency=medium
 
   * added a dependency on dpkg. Closes: #1027476
