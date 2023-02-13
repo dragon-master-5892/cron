@@ -1,10 +1,12 @@
-cron (3.0pl1-160) UNRELEASED; urgency=medium
+cron (3.0pl1-160) unstable; urgency=medium
 
   * disregard /etc/cron.yearly in debian/tests/compare-with-old-cron-files
   * defined a "-n" switch for crontab, which means "dry run". This allows
     one to call `crontab -n foo` which will check the file foo for its
     syntax and report something, without writing any crontab.
-    Closes: #979578
+    Closes: #979578, thanks to  積丹尼 Dan Jacobson
+  * defined a "-h" switch for crontab, which makes it display the help
+    information and quit. Closes: #946383, thanks to  積丹尼 Dan Jacobson
 
  -- Georges Khaznadar <georgesk@debian.org>  Mon, 13 Feb 2023 13:46:47 +0100
 
