@@ -1,3 +1,10 @@
+cron (3.0pl1-159) unstable; urgency=medium
+
+  * included 積丹尼 Dan Jacobson's nice example into crontab.5
+    Closes: #955452
+
+ -- Georges Khaznadar <georgesk@debian.org>  Mon, 13 Feb 2023 12:36:56 +0100
+
 cron (3.0pl1-158) unstable; urgency=medium
 
   * applied Ville Skyttä's patch. Closes: #998399
