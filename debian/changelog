@@ -1,3 +1,9 @@
+cron (3.0pl1-158) unstable; urgency=medium
+
+  * applied Ville Skyttä's patch. Closes: #998399
+
+ -- Georges Khaznadar <georgesk@debian.org>  Mon, 13 Feb 2023 12:29:28 +0100
+
 cron (3.0pl1-157) unstable; urgency=medium
 
   * create .placeholder in /etc/cron.yearly; Closes: #1015175
