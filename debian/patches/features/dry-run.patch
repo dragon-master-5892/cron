@@ -1,0 +1,74 @@
+Index: cron/crontab.c
+===================================================================
+--- cron.orig/crontab.c
++++ cron/crontab.c
+@@ -60,6 +60,7 @@ static	char		Directory[MAX_FNAME];
+ static	FILE		*NewCrontab = NULL;
+ static	int		CheckErrorCount;
+ static	int		PromptOnDelete;
++static  int             dry_run;
+ static	enum opt_t	Option;
+ static	struct passwd	*pw;
+ static	void		list_cmd __P((void)),
+@@ -80,7 +81,7 @@ usage(msg)
+ 	char *msg;
+ {
+ 	fprintf(stderr, "%s: usage error: %s\n", ProgramName, msg);
+-	fprintf(stderr, "usage:\t%s [-u user] file\n", ProgramName);
++	fprintf(stderr, "usage:\t%s [-u user] [-n] file\n", ProgramName);
+ 	fprintf(stderr, "\t%s [ -u user ] [ -i ] { -e | -l | -r }\n", ProgramName);
+ 	fprintf(stderr, "\t\t(default operation is replace, per 1003.2)\n");
+ 	fprintf(stderr, "\t-e\t(edit user's crontab)\n");
+@@ -188,6 +189,9 @@ parse_args(argc, argv)
+ 				usage("bad debug option");
+ 			break;
+ #endif
++		case 'n':
++		  dry_run = 1;
++		  break;
+ 		case 'u':
+ 			if (!(pw = getpwnam(optarg)))
+ 			{
+@@ -916,7 +920,14 @@ replace_cmd() {
+ 		return (-1);
+ 	}
+ 
+-
++	if (dry_run) {
++	    /* the option switch -n was used. Do not write the crontab file */
++	    /* instead display a pleasant message.                          */
++	    fprintf(stderr, "The syntax of the crontab file was successfully checked.\n");
++	    fclose(tmp); unlink(tn);
++	    return (0);
++	  }
++	
+ #ifdef HAS_FCHMOD
+ 	if (fchmod(fileno(tmp), 0600) < OK)
+ #else
+Index: cron/crontab.1
+===================================================================
+--- cron.orig/crontab.1
++++ cron/crontab.1
+@@ -22,7 +22,7 @@
+ .SH NAME
+ crontab \- maintain crontab files for individual users (Vixie Cron)
+ .SH SYNOPSIS
+-crontab [ \-u user ] file
++crontab [ \-u user ] [-n] file
+ .br
+ crontab [ \-u user ] [ \-i ] { \-e | \-l | \-r }
+ .SH DESCRIPTION
+@@ -80,6 +80,13 @@ option for safety's sake.
+ The first form of this command is used to install a new crontab from some
+ named file or standard input if the pseudo-filename ``-'' is given.
+ .PP
++If the
++.I \-n
++option is given, it means "dry run":
++.I crontab
++examines "your" crontab for its syntax, and outputs a success message if
++this syntax is correct, but nothing is written to any crontab.
++.PP
+ The
+ .I \-l
+ option causes the current crontab to be displayed on standard output.  See
