@@ -74,3 +74,4 @@ override_dh_install-indep:
 	install -m 644 debian/placeholder $(COMMON_ETC)/cron.daily/.placeholder
 	install -m 644 debian/placeholder $(COMMON_ETC)/cron.weekly/.placeholder
 	install -m 644 debian/placeholder $(COMMON_ETC)/cron.monthly/.placeholder
+	install -m 644 debian/placeholder $(COMMON_ETC)/cron.yearly/.placeholder

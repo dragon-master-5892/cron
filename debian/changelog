@@ -1,3 +1,9 @@
+cron (3.0pl1-157) unstable; urgency=medium
+
+  * create .placeholder in /etc/cron.yearly; Closes: #1015175
+
+ -- Georges Khaznadar <georgesk@debian.org>  Mon, 13 Feb 2023 11:52:13 +0100
+
 cron (3.0pl1-156) unstable; urgency=medium
 
   * reverted the previous change (dependency on dpkg)
