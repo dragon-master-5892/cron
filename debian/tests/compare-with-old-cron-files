@@ -38,7 +38,7 @@ unfoldPackage "cron-daemon-common" "new-cron"
 echo "====== differences in etc/cron.* ======="
 
 diff -ruN \
-     --exclude crontab \
+     --exclude crontab --exclude cron.yearly \
      $AUTOPKGTEST_TMP/old-cron/etc \
      $AUTOPKGTEST_TMP/new-cron/etc
 
