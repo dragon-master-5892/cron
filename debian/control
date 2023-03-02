@@ -35,8 +35,6 @@ Conflicts:
     systemd-cron,
     bcron,
     cronie
-Breaks:
-    systemd-cron(<<1.15.19-5~)
 Replaces:
     systemd-cron,
     bcron,
@@ -65,6 +63,8 @@ Conflicts:
 	cronie (<< 1.6.1-5),
 	systemd-cron(<< 1.15.18-1.1),
 	bcron (<< 0.11-9.1)
+Breaks:
+    systemd-cron(<<1.15.19-5~)
 Replaces:
 	cron (<< 3.0pl1-140),
 	cronie (<< 1.6.1-5),
