@@ -1,3 +1,16 @@
+cron (3.0pl1-163) unstable; urgency=medium
+
+  * Checked that the patch debian/patches/fixes/crontab_5_manpage.patch
+    confirms that all features about @reboot were removed. Closes: #779845;
+    checked that crontab(5) manual page is no longer outdated as
+    Tobias Köck used to notice it. Closes: #1037442
+  * adopted Daniel Lewart's patch (thanks!), which improves debian patch
+    No-multiple-timezones.patch. Closes: #1025536
+  * modified debian/cron.postinst in a way which allows script lines added
+    by debhelper to be considered. Closes: #1038938
+
+ -- Georges Khaznadar <georgesk@debian.org>  Wed, 26 Jul 2023 15:01:18 +0200
+
 cron (3.0pl1-162) unstable; urgency=medium
 
   * moved "Breaks: systemd-cron(<<1.15.19-5~)" to the package
