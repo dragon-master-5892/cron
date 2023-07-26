@@ -18,6 +18,8 @@ Index: cron/crontab.5
 +for example:
 +
 +.nf
++    # m h  dom mon dow   command
++
 +    SHELL=/bin/sh
 +    TZ=UTC
 +    0 * * * * [ "$(date +\e%R)" = 00:00 ] && run_some_script
