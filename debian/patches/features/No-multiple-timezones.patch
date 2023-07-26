@@ -18,11 +18,9 @@ Index: cron/crontab.5
 +for example:
 +
 +.nf
-+    # m h  dom mon dow   command
-+
-+    SHELL=/bin/bash
-+    TZ=Australia/Sydney
-+    0 * * * * [ "$(date +\\%H\\%M)" == "0000" ] && run_some_script
++    SHELL=/bin/sh
++    TZ=UTC
++    0 * * * * [ "$(date +\e%R)" = 00:00 ] && run_some_script
 +.fi
  
  POSIX specifies that the day of month and the day of week fields both need to
