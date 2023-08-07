@@ -1,3 +1,11 @@
+cron (3.0pl1-164) unstable; urgency=medium
+
+  * added a new command named cron_now; it is not distributed in the
+    binary package, but can be used for the test suite, as it is supposed
+    to launch cron jobs immediately
+
+ -- Georges Khaznadar <georgesk@debian.org>  Mon, 07 Aug 2023 22:30:01 +0200
+
 cron (3.0pl1-163) unstable; urgency=medium
 
   * Checked that the patch debian/patches/fixes/crontab_5_manpage.patch
