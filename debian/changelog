@@ -3,6 +3,8 @@ cron (3.0pl1-164) unstable; urgency=medium
   * added a new command named cron_now; it is not distributed in the
     binary package, but can be used for the test suite, as it is supposed
     to launch cron jobs immediately
+  * modified one test for autopkgtest, to make use of cron_now
+  * added a build-dependency on python3 (needed to build cron_now.c)
 
  -- Georges Khaznadar <georgesk@debian.org>  Mon, 07 Aug 2023 22:30:01 +0200
 
