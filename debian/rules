@@ -64,7 +64,7 @@ override_dh_auto_clean:
 
 override_dh_auto_build:
 	dh_auto_build
-	debian/make_cron_now.py
+	python3 contrib/make_cron_now.py
 	cc -g -O2 \
 	  -ffile-prefix-map=/home/georgesk/developpement/cron/collab/cron=. \
 	  -fstack-protector-strong -Wformat -Werror=format-security -Wall \
