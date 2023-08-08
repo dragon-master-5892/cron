@@ -27,7 +27,7 @@ MAILFROM=dummy@mylocalhost
 EOF
 
 echo "====== launch cron_now in order to check it now ==========="
-./cron_now
+$(pwd)/debian/tests/cron_now
 echo "========== check e-mails got by user dummy ================"
 echo "type *" | (su - dummy -c mail) > e-mails
 echo "========== e-mails content: ==============================="
