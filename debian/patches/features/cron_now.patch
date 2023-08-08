@@ -79,7 +79,7 @@ Index: cron/contrib/make_cron_now.py
 +	load_database(&database);
 +        find_jobs(clockTime, &database, TRUE, TRUE);
 +        /* jobs to be run (if any) are loaded. clear the queue */
-+	job_runqueue();
++	job_runqueue_now();
 +}
 +"""
 +
@@ -110,3 +110,72 @@ Index: cron/contrib/make_cron_now.py
 +    with open("cron.c") as cron, open("cron_now.c", "w") as cron_now:
 +        make_it(cron, cron_now)
 +    print("Written cron_now.c")
+Index: cron/job.c
+===================================================================
+--- cron.orig/job.c
++++ cron/job.c
+@@ -73,3 +73,23 @@ job_runqueue()
+ 	jhead = jtail = NULL;
+ 	return run;
+ }
++
++int
++job_runqueue_now()
++{
++        /**
++	 * does the same as job_runqueue() but without checking pid lock
++	 **/
++
++	register job	*j, *jn;
++	register int	run = 0;
++
++	for (j=jhead; j; j=jn) {
++		do_command_now(j->e, j->u);
++		jn = j->next;
++		free(j);
++		run++;
++	}
++	jhead = jtail = NULL;
++	return run;
++}
+Index: cron/cron.h
+===================================================================
+--- cron.orig/cron.h
++++ cron/cron.h
+@@ -230,6 +230,7 @@ void		set_cron_uid __P((void)),
+ 		sigpipe_func __P((void)),
+ 		job_add __P((entry *, user *)),
+ 		do_command __P((entry *, user *)),
++		do_command_now __P((entry *, user *)),
+ 		link_user __P((cron_db *, user *)),
+ 		unlink_user __P((cron_db *, user *)),
+ 		free_user __P((user *)),
+@@ -243,6 +244,7 @@ void		set_cron_uid __P((void)),
+ 		check_orphans __P((cron_db *));
+ 
+ int		job_runqueue __P((void)),
++                job_runqueue_now __P((void)),
+ 		set_debug_flags __P((char *)),
+ 		get_char __P((FILE *)),
+ 		get_string __P((char *, int, FILE *, char *)),
+Index: cron/do_command.c
+===================================================================
+--- cron.orig/do_command.c
++++ cron/do_command.c
+@@ -114,6 +114,16 @@ do_command(e, u)
+ }
+ 
+ 
++void
++do_command_now(e, u)
++	entry	*e;
++	user	*u;
++{
++  child_process(e, u);
++  _exit(OK_EXIT);
++}
++
++
+ /*
+  * CROND
+  *  - cron (runs child_process);
