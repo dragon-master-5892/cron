@@ -30,7 +30,10 @@ EOF
 echo "====== launch cron_now in order to check it now ==========="
 cron_now
 echo "========== check e-mails got by user dummy ================"
-echo "type *" | (su - dummy -c mail) > e-mails
+echo "type *" | (su - dummy -c mail) > e-mails 2> e-mails.err
+
+echo "========== e-mails.err content: ==========================="
+cat e-mails.err
 echo "========== e-mails content: ==============================="
 cat e-mails
 
