@@ -1,10 +1,13 @@
 cron (3.0pl1-164) unstable; urgency=medium
 
-  * added a new command named cron_now; it is not distributed in the
-    binary package, but can be used for the test suite, as it is supposed
-    to launch cron jobs immediately
+  * added a new command named cron_now; it is meant to launch cron
+    jobs immediately, quite exactly as when one minute has elapsed
+    with cron. A debian patch provides the file contrib/make_cron_now.py
+    which derives a file cron_now.c from the source cron.c
+  * wrote a man page for the command cron_now
   * modified one test for autopkgtest, to make use of cron_now
-  * added a build-dependency on python3 (needed to build cron_now.c)
+  * added a build-dependency on python3 (needed to build cron_now.c),
+    and modified debian/rules to compile cron_now.
 
  -- Georges Khaznadar <georgesk@debian.org>  Mon, 07 Aug 2023 22:30:01 +0200
 

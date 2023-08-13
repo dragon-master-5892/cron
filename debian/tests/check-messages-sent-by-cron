@@ -14,9 +14,10 @@ echo "auth       optional   pam_group.so" >> /etc/pam.d/cron
 
 echo "================= adding user 'dummy' ====================="
 getent passwd dummy || adduser --disabled-password --gecos "" dummy
+touch /var/mail/dummy && chown dummy /var/mail/dummy
 
-echo "====== adding the group 'plugdev' with group.conf ========="
-echo "*;*;dummy;Al0000-2400;plugdev" > /etc/security/group.conf
+echo "===== group 'plugdev' for user dummy, with group.conf ====="
+grep -q dummy /etc/security/group.conf || echo "*;*;dummy;Al0000-2400;plugdev" >> /etc/security/group.conf
 
 echo "======== create a crontab for user dummy =================="
 crontab -u dummy - <<EOF
