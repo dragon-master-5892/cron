@@ -63,7 +63,6 @@ override_dh_auto_clean:
 	# remove the special version of cron wich does not wait before
 	# executing crontabs
 	rm -f cron_now*
-	rm -f debian/tests/cron_now
 
 override_dh_auto_build:
 	dh_auto_build
@@ -79,7 +78,6 @@ override_dh_auto_build:
 	cc -Wl,-z,relro -Wl,-z,now -o cron_now cron_now.o \
 	  database.o user.o entry.o job.o do_command.o misc.o env.o \
 	  popen.o compat.o -lpam -lselinux
-	cp cron_now debian/tests
 
 override_dh_auto_install:
 	# Empty target to bypass the auto-detected install target in Makefile
