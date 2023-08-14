@@ -1,3 +1,11 @@
+cron (3.0pl1-165) unstable; urgency=medium
+
+  * increased the sleep time up to 2 seconds in an autopkgtest, to let
+    the MTA finalize cron_now's actions on every architecture, more
+    securely.
+
+ -- Georges Khaznadar <georgesk@debian.org>  Mon, 14 Aug 2023 11:05:57 +0200
+
 cron (3.0pl1-164) unstable; urgency=medium
 
   * added a new command named cron_now; it is meant to launch cron

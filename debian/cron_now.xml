@@ -119,6 +119,13 @@ man(1), man(7), http://www.tldp.org/HOWTO/Man-Page/
       also used for automated tests which are run during the build of
       cron's package.
     </para>
+    <para>
+      Allthough <command>&dhpackage;</command> returns instantly,
+      running tests with this command may require adding some delay before
+      checking its effects, since cron's action may entail the exchange of
+      an e-mail. Typically, waiting one or two seconds let the MTA proceed
+      and finish its job.
+    </para>
   </refsect1>
   <refsect1 id="see_also">
     <title>SEE ALSO</title>
