@@ -1,3 +1,11 @@
+cron (3.0pl1-166) UNRELEASED; urgency=medium
+
+  * upgraded Standards-Version: 4.6.2
+  * modified the patch for crontab.5, according to Christian Buhtz' work,
+    thanks! see: https://salsa.debian.org/buhtz/cron
+
+ -- Georges Khaznadar <georgesk@debian.org>  Mon, 14 Aug 2023 11:43:02 +0200
+
 cron (3.0pl1-165) unstable; urgency=medium
 
   * increased the sleep time up to 2 seconds in an autopkgtest, to let

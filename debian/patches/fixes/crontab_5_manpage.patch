@@ -10,20 +10,24 @@ Index: cron/crontab.5
  .\" $Id: crontab.5,v 2.4 1994/01/15 20:43:43 vixie Exp $
 -.\"
 -.TH CRONTAB 5 "19 April 2010"
-+.\" 
++.\"
 +.TH CRONTAB 5 "24 January 1994"
  .UC 4
  .SH NAME
  crontab \- tables for driving cron
-@@ -34,19 +34,15 @@ their own crontabs, eliminating the need
+@@ -33,20 +33,15 @@ their own crontabs, eliminating the need
+ .IR su (1)
  as part of a cron command.
  .PP
- Blank lines and leading spaces and tabs are ignored.  Lines whose first
+-Blank lines and leading spaces and tabs are ignored.  Lines whose first
 -non-space character is a hash-sign (#) are comments, and are ignored.
-+non-space character is a pound-sign (#) are comments, and are ignored.
- Note that comments are not allowed on the same line as cron commands, since
- they will be taken to be part of the command.  Similarly, comments are not
- allowed on the same line as environment variable settings.
+-Note that comments are not allowed on the same line as cron commands, since
+-they will be taken to be part of the command.  Similarly, comments are not
+-allowed on the same line as environment variable settings.
++Note that comments on the same line as cron commands are not interpreted as
++comments in the cron sense, but are considered part of the command and passed
++to the shell. This is similarly true for comments on the same line as
++environment variable settings.
  .PP
  An active line in a crontab will be either an environment setting or a cron
 -command.  The crontab file is parsed from top to bottom, so any environment
@@ -39,7 +43,7 @@ Index: cron/crontab.5
  .PP
  where the spaces around the equal-sign (=) are optional, and any subsequent
  non-leading spaces in
-@@ -56,99 +52,33 @@ will be part of the value assigned to
+@@ -56,99 +51,33 @@ will be part of the value assigned to
  The
  .I value
  string may be placed in quotes (single or double, but matching) to preserve
@@ -84,7 +88,7 @@ Index: cron/crontab.5
 -line of the crontab's owner.  PATH is set to "/usr/bin:/bin".
 -HOME, SHELL, and PATH may be overridden by settings in the crontab;
 -LOGNAME is the user that the job is running from, and may not be changed.
-+SHELL is set to /bin/sh, and LOGNAME and HOME are set from the /etc/passwd 
++SHELL is set to /bin/sh, and LOGNAME and HOME are set from the /etc/passwd
 +line of the crontab's owner.
 +HOME and SHELL may be overridden by settings in the crontab; LOGNAME may not.
  .PP
@@ -154,7 +158,7 @@ Index: cron/crontab.5
  .IR cron (8)
  when the minute, hour, and month of year fields match the current time,
  .I and
-@@ -163,30 +93,30 @@ field	allowed values
+@@ -163,30 +92,30 @@ field	allowed values
  .br
  -----	--------------
  .br
@@ -193,7 +197,7 @@ Index: cron/crontab.5
  field to specify command execution every other hour (the alternative
  in the V7 standard is ``0,2,4,6,8,10,12,14,16,18,20,22'').  Steps are
  also permitted after an asterisk, so if you want to say ``every two
-@@ -201,145 +131,52 @@ The ``sixth'' field (the rest of the lin
+@@ -201,145 +130,52 @@ The ``sixth'' field (the rest of the lin
  run.
  The entire command portion of the line, up to a newline or %
  character, will be executed by /bin/sh or by the shell
@@ -356,7 +360,7 @@ Index: cron/crontab.5
  .PP
  Environment variables can be set in the crontab.  In BSD or AT&T, the
  environment handed to child processes is basically the one from /etc/rc.
-@@ -348,73 +185,6 @@ Command output is mailed to the crontab
+@@ -348,73 +184,6 @@ Command output is mailed to the crontab
  mailed to a person other than the crontab owner (SysV can't do this), or the
  feature can be turned off and no mail will be sent at all (SysV can't do this
  either).

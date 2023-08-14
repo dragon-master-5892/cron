@@ -3,7 +3,7 @@ Section: admin
 Priority: important
 Maintainer: Javier Fernández-Sanguino Peña <jfs@debian.org>
 Uploaders: Georges Khaznadar <georgesk@debian.org>
-Standards-Version: 4.6.1
+Standards-Version: 4.6.2
 Build-Depends:
     debhelper-compat (= 13),
     libpam0g-dev,
