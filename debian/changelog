@@ -1,8 +1,12 @@
 cron (3.0pl1-167) UNRELEASED; urgency=medium
 
   * adopted Daniel Lewart's suggestion for cron.8; Closes: #035914
+  * fixed crontab.5 for the example showing how to analyze the date
+    for a fine timing. Closes: #1032823
+  * modified debian/watch, so uscan does no longer report version 4.1 from
+    Vixie as the latest to consider.
 
- -- Georges Khaznadar <georgesk@debian.org>  Wed, 16 Aug 2023 12:43:23 +0200
+ -- Georges Khaznadar <georgesk@debian.org>  Wed, 16 Aug 2023 12:53:31 +0200
 
 cron (3.0pl1-166) unstable; urgency=medium
 
