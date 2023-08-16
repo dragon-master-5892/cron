@@ -13,6 +13,10 @@ cron (3.0pl1-166) unstable; urgency=medium
     Closes: #1038836
   * created the new patch debian/Usr-bin-sbin.patch, and mofified
     debian/crontab.main, to modernize PATHs. Closes: #1042894
+  * removed the test compare-with-old-cron-files which makes less sense
+    now, as novelties which it was supposed to test were accepted by a
+    big number of users since the original changes, and because modernized
+    paths are different from the paths defined in older crontabs.
 
  -- Georges Khaznadar <georgesk@debian.org>  Mon, 14 Aug 2023 11:43:02 +0200
 

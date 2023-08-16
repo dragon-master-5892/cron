@@ -1,5 +1,4 @@
-Tests: compare-with-old-cron-files,
- check-significant-header,
+Tests: check-significant-header,
  do-not-modify-previous-crontabs,
  check-messages-sent-by-cron,
  check-listings-protection
