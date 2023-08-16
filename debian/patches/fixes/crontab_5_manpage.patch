@@ -268,7 +268,7 @@ Index: cron/crontab.5
 +23 0-23/2 * * * echo "run 23 minutes after midn, 2am, 4am ..., everyday"
 +5 4 * * sun     echo "run at 5 after 4 every sunday"
 +# Run once every 9th day, even across week, month, and year boundaries:
-+33 22 * * *     expr $(date +\%s) / 60 / 60 / 24 \% 9 > /dev/null || echo Wax the floor.
++33 22 * * *     expr $(date +\%%s) / 60 / 60 / 24 \%% 9 > /dev/null || echo Wax the floor.
  .fi
  
  Note that all the system-wide tasks will run, by default, from 6 am to 7 am.  In
