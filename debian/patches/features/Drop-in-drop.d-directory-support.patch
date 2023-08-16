@@ -477,7 +477,7 @@ Index: cron/cron.8
  .SH NOTES
  .PP
  .I cron
-@@ -47,8 +54,39 @@ to run programs under /etc/cron.hourly,
+@@ -47,8 +54,40 @@ to run programs under /etc/cron.hourly,
  Debian, see the note under
  .B DEBIAN SPECIFIC
  below.
@@ -500,8 +500,9 @@ Index: cron/cron.8
 +
 +Like /etc/crontab, the files in the /etc/cron.d directory are
 +monitored for changes.
-+In general, the system administrator should not use /etc/cron.d/,
-+but use the standard system crontab /etc/crontab.
++The system administrator may create cron jobs in /etc/cron.d/
++with file names like "local" or "local-foo".
++
 +
 +/etc/crontab and the files in /etc/cron.d must be owned by root, and must not
 +be group- or other-writable.  In contrast to the spool area, the files
@@ -519,7 +520,7 @@ Index: cron/cron.8
  .I cron
  then wakes up every minute, examining all stored crontabs, checking
  each command to see if it should be run in the current minute.  When
-@@ -116,6 +154,8 @@ changes introduced are:
+@@ -116,6 +155,8 @@ changes introduced are:
  .IP \(em
  Support for /etc/cron.{hourly,daily,weekly,monthly} via /etc/crontab,
  .IP \(em
@@ -528,7 +529,7 @@ Index: cron/cron.8
  PAM support,
  .IP \(em
  SELinux support,
-@@ -141,6 +181,63 @@ These tasks are disabled if
+@@ -141,6 +182,63 @@ These tasks are disabled if
  .B anacron
  is installed (except for the hourly task) to prevent conflicts between
  both daemons.
@@ -592,7 +593,7 @@ Index: cron/cron.8
  is controlled by
  .I /etc/default/cron
  which is read by the init.d script that launches the
-@@ -150,9 +247,11 @@ daemon.  This file determines whether
+@@ -150,9 +248,11 @@ daemon.  This file determines whether
  will read the system's environment variables and makes it possible to add
  additional options to the
  .I cron
