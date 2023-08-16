@@ -57,6 +57,7 @@ Description: process scheduling daemon
 
 Package: cron-daemon-common
 Architecture: all
+Multi-Arch: foreign
 Depends: ${misc:Depends},
     adduser
 Conflicts:

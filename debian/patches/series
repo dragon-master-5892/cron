@@ -75,3 +75,4 @@ features/No-multiple-timezones.patch
 fixes/crontab_5_manpage.patch
 features/dry-run.patch
 features/cron_now.patch
+fixes/Usr-bin-sbin.patch

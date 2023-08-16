@@ -1,0 +1,75 @@
+Index: cron/crontab.5
+===================================================================
+--- cron.orig/crontab.5
++++ cron/crontab.5
+@@ -65,7 +65,7 @@ tilde(~) expansion, thus lines like
+ .in +4n
+ .nf
+ PATH = $HOME/bin:$PATH
+-PATH = ~/bin:/usr/bin:/bin
++PATH = ~/bin:/usr/bin
+ .fi
+ .in
+ .PP
+@@ -85,7 +85,7 @@ last value.
+ Several environment variables are set up automatically by the
+ .IR cron (8)
+ daemon.
+-SHELL is set to /bin/sh, and LOGNAME and HOME are set from the /etc/passwd
++SHELL is set to /usr/bin/sh, and LOGNAME and HOME are set from the /etc/passwd
+ line of the crontab's owner.
+ HOME and SHELL may be overridden by settings in the crontab; LOGNAME may not.
+ .PP
+@@ -98,8 +98,8 @@ will look at MAILTO if it has any reason
+ commands in ``this'' crontab.  If MAILTO is defined (and non-empty), mail is
+ sent to the user so named.  If MAILTO is defined but empty (MAILTO=""), no
+ mail will be sent.  Otherwise mail is sent to the owner of the crontab.  This
+-option is useful if you decide on /bin/mail instead of /usr/lib/sendmail as
+-your mailer when you install cron -- /bin/mail doesn't do aliasing, and UUCP
++option is useful if you decide on /usr/bin/mail instead of /usr/lib/sendmail as
++your mailer when you install cron -- /usr/bin/mail doesn't do aliasing, and UUCP
+ usually doesn't read its mail.
+ .PP
+ The format of a cron command is very much the V7 standard, with a number of
+@@ -163,7 +163,7 @@ lists of names are not allowed.
+ The ``sixth'' field (the rest of the line) specifies the command to be
+ run.
+ The entire command portion of the line, up to a newline or %
+-character, will be executed by /bin/sh or by the shell
++character, will be executed by /usr/bin/sh or by the shell
+ specified in the SHELL variable of the cronfile.
+ Percent-signs (%) in the command, unless escaped with backslash
+ (\\), will be changed into newline characters, and all data
+@@ -182,8 +182,8 @@ month, plus every Friday.
+ .SH EXAMPLE CRON FILE
+ .nf
+ 
+-# use /bin/sh to run commands, no matter what /etc/passwd says
+-SHELL=/bin/sh
++# use /usr/bin/sh to run commands, no matter what /etc/passwd says
++SHELL=/usr/bin/sh
+ # mail any output to `paul', no matter whose crontab this is
+ MAILTO=paul
+ #
+@@ -244,7 +244,7 @@ for example:
+ .nf
+     # m h  dom mon dow   command
+ 
+-    SHELL=/bin/sh
++    SHELL=/usr/bin/sh
+     TZ=UTC
+     0 * * * * [ "$(date +\e%R)" = 00:00 ] && run_some_script
+ .fi
+Index: cron/pathnames.h
+===================================================================
+--- cron.orig/pathnames.h
++++ cron/pathnames.h
+@@ -75,7 +75,7 @@
+ #endif
+ 
+ #ifndef _PATH_DEFPATH
+-# define _PATH_DEFPATH "/usr/bin:/bin"
++# define _PATH_DEFPATH "/usr/sbin:/usr/bin"
+ #endif
+ 
+ #ifndef REBOOT_FILE

@@ -79,7 +79,7 @@ Index: cron/cron.8
 +.IR crontab (5).
 +.PP
 +The daemon will use, if present, the definition from
-+.I /etc/timezone
++.I /etc/localtime
 +for the timezone.
 +.PP
 +The environment can be redefined in user's crontab definitions but

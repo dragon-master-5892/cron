@@ -6,6 +6,13 @@ cron (3.0pl1-166) UNRELEASED; urgency=medium
   * reverted some of the changes brought by crontab_5_manpage.patch,
     particularly those which broke the changes made by the patch
     No-multiple-timezones.patch. Closes: #1025536
+  * marked cron-daemon-common package as Multi-Arch: foreign.
+    Closes: #1035314
+  * modified debian/cron.init in order to consider /etc/localtime, and the
+    patch features/Debian-manpage-and-doc-updates.patch
+    Closes: #1038836
+  * created the new patch debian/Usr-bin-sbin.patch, and mofified
+    debian/crontab.main, to modernize PATHs. Closes: #1042894
 
  -- Georges Khaznadar <georgesk@debian.org>  Mon, 14 Aug 2023 11:43:02 +0200
 
