@@ -9,7 +9,7 @@ Build-Depends:
     libpam0g-dev,
     libselinux1-dev [linux-any],
     libaudit-dev [linux-any],
-    python3
+    python3:any
 Rules-Requires-Root: no
 Homepage: https://ftp.isc.org/isc/cron/
 Vcs-Git: https://salsa.debian.org/debian/cron.git
