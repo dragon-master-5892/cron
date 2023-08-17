@@ -1,4 +1,4 @@
-cron (3.0pl1-167) UNRELEASED; urgency=medium
+cron (3.0pl1-167) unstable; urgency=medium
 
   * adopted Daniel Lewart's suggestion for cron.8; Closes: #035914
   * fixed crontab.5 for the example showing how to analyze the date
