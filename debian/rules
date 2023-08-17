@@ -69,19 +69,21 @@ override_dh_auto_build:
 	# prepare a special version of cron wich does not wait before
 	# executing crontabs, and copy it to debian/tests
 	python3 contrib/make_cron_now.py
-	cc -g -O2 \
+	$(CC) -g -O2 \
 	  -ffile-prefix-map=/home/georgesk/developpement/cron/collab/cron=. \
 	  -fstack-protector-strong -Wformat -Werror=format-security -Wall \
 	  -Wno-unused -Wno-comment -I. -DPOSIX -DDEBUGGING=0 -DUSE_PAM \
 	  -DWITH_SELINUX  -Wdate-time -D_FORTIFY_SOURCE=2  -c \
 	  -o cron_now.o cron_now.c
-	cc -Wl,-z,relro -Wl,-z,now -o cron_now cron_now.o \
+	$(CC) -Wl,-z,relro -Wl,-z,now -o cron_now cron_now.o \
 	  database.o user.o entry.o job.o do_command.o misc.o env.o \
 	  popen.o compat.o -lpam -lselinux
 
 override_dh_auto_install:
 	# Empty target to bypass the auto-detected install target in Makefile
-
+	#
+	# this step is automatic with DebHelper >= 14
+	dh_installsysusers
 
 COMMON_ETC = debian/cron-daemon-common/etc
 # beginning with release 3.0pl1-139, the configuration files
