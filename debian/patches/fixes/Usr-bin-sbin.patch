@@ -69,7 +69,7 @@ Index: cron/pathnames.h
  
  #ifndef _PATH_DEFPATH
 -# define _PATH_DEFPATH "/usr/bin:/bin"
-+# define _PATH_DEFPATH "/usr/sbin:/usr/bin"
++# define _PATH_DEFPATH "/usr/sbin:/usr/bin:/bin"
  #endif
  
  #ifndef REBOOT_FILE

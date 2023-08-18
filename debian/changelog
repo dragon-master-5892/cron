@@ -1,3 +1,11 @@
+cron (3.0pl1-168) unstable; urgency=medium
+
+  * modified the patch fixes/Usr-bin-sbin.patch in order to add the
+    older path /bin, still necessary for the command /bin/run-parts.
+    Closes: 1049969
+
+ -- Georges Khaznadar <georgesk@debian.org>  Fri, 18 Aug 2023 08:22:02 +0200
+
 cron (3.0pl1-167) unstable; urgency=medium
 
   * adopted Daniel Lewart's suggestion for cron.8; Closes: #035914
