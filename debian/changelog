@@ -1,3 +1,10 @@
+cron (3.0pl1-170) UNRELEASED; urgency=medium
+
+  * removed the reference to the missing file debian/make_cron_now.py
+    in debian/copyright, since this file is created by a debian patch now.
+
+ -- Georges Khaznadar <georgesk@debian.org>  Sat, 19 Aug 2023 17:15:58 +0200
+
 cron (3.0pl1-169) unstable; urgency=medium
 
   * modified the patch fixes/Usr-bin-sbin.patch in order to add the
@@ -379,7 +386,7 @@ cron (3.0pl1-134) unstable; urgency=medium
     (Closes: #925276)
   * Add NEWS entry for crontab line limit increase.
 
- -- Christian Kastner <ckk@debian.org>  Sun, 23 Jun 2019 19:49:01 +0200
+ -- Christian Kastner <ckk@debian.org>  Sun, 23 Jun 2019 19:50:01 +0200
 
 cron (3.0pl1-133) unstable; urgency=medium
 

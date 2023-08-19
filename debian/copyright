@@ -35,10 +35,6 @@ Files: debian/examples/crontab2english.pl
 Copyright: 2001, Sean M. Burke
 License: Artistic
 
-Files: debian/make_cron_now.py
-Copyright: 2023, Georges Khaznadar <georgesk@debian.org>
-License: GPL-2+
-
 License: Paul-Vixie's-license
  Distribute freely, except: don't remove my name from the source or
  documentation (don't take credit for my work), mark your changes (don't
