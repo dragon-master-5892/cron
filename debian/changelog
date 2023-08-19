@@ -1,3 +1,14 @@
+cron (3.0pl1-169) unstable; urgency=medium
+
+  * modified the patch fixes/Usr-bin-sbin.patch in order to add the
+    older path /sbin, necessary for some commands.
+    Closes: #1049964
+  * checked that the sentence « The system administrator may create cron
+    jobs in /etc/cron.d/ with file names like "local" or "local-foo" » is
+    part of the file cron.8 when it is patched. Closes: #1035914
+
+ -- Georges Khaznadar <georgesk@debian.org>  Sat, 19 Aug 2023 10:12:05 +0200
+
 cron (3.0pl1-168) unstable; urgency=medium
 
   * modified the patch fixes/Usr-bin-sbin.patch in order to add the
