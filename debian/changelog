@@ -1,7 +1,8 @@
-cron (3.0pl1-170) UNRELEASED; urgency=medium
+cron (3.0pl1-170) unstable; urgency=medium
 
   * removed the reference to the missing file debian/make_cron_now.py
     in debian/copyright, since this file is created by a debian patch now.
+  * added an entry to NEWS.Debian
 
  -- Georges Khaznadar <georgesk@debian.org>  Sat, 19 Aug 2023 17:15:58 +0200
 
