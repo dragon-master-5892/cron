@@ -3,6 +3,9 @@ cron (3.0pl1-170) unstable; urgency=medium
   * removed the reference to the missing file debian/make_cron_now.py
     in debian/copyright, since this file is created by a debian patch now.
   * added an entry to NEWS.Debian
+  * taken in account Vincent Lefevre's last reply about bug #1049964:
+    simplified _PATH_DEFPATH in pathnames.h and restored debian/crontab.main
+    to a reasonable content. Closes: #1049964
 
  -- Georges Khaznadar <georgesk@debian.org>  Sat, 19 Aug 2023 17:15:58 +0200
 

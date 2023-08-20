@@ -1,3 +1,4 @@
+Modernize paths, to coply with Debian Merged Usr
 Index: cron/crontab.5
 ===================================================================
 --- cron.orig/crontab.5
@@ -60,16 +61,3 @@ Index: cron/crontab.5
      TZ=UTC
      0 * * * * [ "$(date +\e%R)" = 00:00 ] && run_some_script
  .fi
-Index: cron/pathnames.h
-===================================================================
---- cron.orig/pathnames.h
-+++ cron/pathnames.h
-@@ -75,7 +75,7 @@
- #endif
- 
- #ifndef _PATH_DEFPATH
--# define _PATH_DEFPATH "/usr/bin:/bin"
-+# define _PATH_DEFPATH "/usr/sbin:/usr/bin:/bin/sbin"
- #endif
- 
- #ifndef REBOOT_FILE
