@@ -6,6 +6,8 @@ cron (3.0pl1-170) unstable; urgency=medium
   * taken in account Vincent Lefevre's last reply about bug #1049964:
     simplified _PATH_DEFPATH in pathnames.h and restored debian/crontab.main
     to a reasonable content. Closes: #1049964
+  * renamed one debian test, and added there a some lines to prevent a
+    regression about #1049964.
 
  -- Georges Khaznadar <georgesk@debian.org>  Sat, 19 Aug 2023 17:15:58 +0200
 

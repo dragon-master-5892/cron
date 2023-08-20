@@ -1,5 +1,5 @@
 Tests: check-significant-header,
- do-not-modify-previous-crontabs,
+ sanity-checks,
  check-messages-sent-by-cron,
  check-listings-protection
 Depends: apt, binutils, exim4, mailutils, rsyslog, bsdextrautils, @

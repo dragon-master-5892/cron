@@ -6,7 +6,9 @@ dir=$(pwd)/debian/tests
 . $dir/textutils.sh
 
 frame "This test is to check that installing cron (and cron-daemon-common)" \
-      "keep enventually a previous version of crontab without changes."
+      "keep enventually a previous version of crontab without changes," \
+      "that the path to run-parts is OK (to prevent a regression as" \
+      "documented in bug #1049964)"
 
 echo "================= purge cron and cron-daemon-common ================="
 apt-get --yes purge cron cron-daemon-common
@@ -22,4 +24,7 @@ echo '=== install cron, reply "N" when prompted to replace /etc/crontab ==='
 echo "N" | apt-get --yes install cron 2>/dev/null
 
 grep -q "Hello, here is a fancy header for an \"older\" crontab" /etc/crontab
-echo "===== cron-daemon-common did preserve older configuration files ====="
+echo "=== OK: cron-daemon-common did preserve older configuration files ==="
+
+which run-parts
+echo "=================== OK: the PATH includes run-parts =================="
