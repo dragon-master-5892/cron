@@ -37,9 +37,11 @@ cron (3.0pl1-167) unstable; urgency=medium
     for a fine timing. Closes: #1032823
   * modified debian/watch, so uscan does no longer report version 4.1 from
     Vixie as the latest to consider.
-  * merged Alexandre Detiste's pull request
-    https://salsa.debian.org/debian/cron/-/merge_requests/11
-    Closes: #1049353
+
+  [cron-daemon-common]
+  * ship a sysusers.d snippet to create the "crontab" user
+  * ship a tmpfiles.d snippet to create the /var/spool/cron/crontabs
+    an set the right ownership (Closes: #1049353)
 
  -- Georges Khaznadar <georgesk@debian.org>  Wed, 16 Aug 2023 12:53:31 +0200
 
