@@ -380,7 +380,7 @@ Index: cron/crontab.5
  field to specify command execution every other hour (the alternative
  in the V7 standard is ``0,2,4,6,8,10,12,14,16,18,20,22'').  Steps are
  also permitted after an asterisk, so if you want to say ``every two
-@@ -131,58 +167,160 @@ The ``sixth'' field (the rest of the lin
+@@ -131,58 +167,165 @@ The ``sixth'' field (the rest of the lin
  run.
  The entire command portion of the line, up to a newline or %
  character, will be executed by /bin/sh or by the shell
@@ -466,6 +466,11 @@ Index: cron/crontab.5
 +5 4 * * sun     echo "run at 5 after 4 every Sunday"
 +# Run on every second Saturday of the month
 +0 4 8\-14 * *    test $(date +\e%u) \-eq 6 && echo "2nd Saturday"
++# Same thing, efficient too:
++0 4 * * * Sat   d=$(date +\%e) && test $d -ge 8 -a $d -le 14 && echo "2nd Saturday"
++#Execute early the next morning following the first
++#Thursday of each month
++57 2 * * 5 case $(date +\%d) in 0[2-8]) echo "After 1st Thursday"; esac
 +.fi
 +.SH EXAMPLE SYSTEM CRON FILE
 +

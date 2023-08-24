@@ -8,7 +8,7 @@ Index: cron/crontab.5
 ===================================================================
 --- cron.orig/crontab.5
 +++ cron/crontab.5
-@@ -361,7 +361,17 @@ configured timezone.  Even if a user spe
+@@ -366,7 +366,17 @@ configured timezone.  Even if a user spe
  environment variable in his
  .I crontab
  this will affect only the commands executed in the crontab, not the execution

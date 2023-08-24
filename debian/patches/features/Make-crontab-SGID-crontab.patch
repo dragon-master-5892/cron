@@ -204,7 +204,7 @@ Index: cron/cron.8
 ===================================================================
 --- cron.orig/cron.8
 +++ cron/cron.8
-@@ -180,6 +180,8 @@ auditlog support,
+@@ -181,6 +181,8 @@ auditlog support,
  .IP \(em
  DST and other time-related changes/fixes,
  .IP \(em

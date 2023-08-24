@@ -80,7 +80,7 @@ Index: cron/crontab.5
 ===================================================================
 --- cron.orig/crontab.5
 +++ cron/crontab.5
-@@ -321,6 +321,12 @@ the following wrapper code:
+@@ -326,6 +326,12 @@ the following wrapper code:
  .fi
  
  

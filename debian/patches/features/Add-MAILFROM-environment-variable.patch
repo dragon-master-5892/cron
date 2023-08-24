@@ -23,7 +23,7 @@ Index: cron/cron.8
 ===================================================================
 --- cron.orig/cron.8
 +++ cron/cron.8
-@@ -123,7 +123,9 @@ then wakes up every minute, examining al
+@@ -124,7 +124,9 @@ then wakes up every minute, examining al
  each command to see if it should be run in the current minute.  When
  executing commands, any output is mailed to the owner of the crontab
  (or to the user named in the MAILTO environment variable in the

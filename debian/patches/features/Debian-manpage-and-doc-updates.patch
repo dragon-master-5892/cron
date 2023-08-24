@@ -225,7 +225,7 @@ Index: cron/crontab.5
  .fi
  .in
  .PP
-@@ -237,9 +238,28 @@ MAILTO=paul
+@@ -237,6 +238,8 @@ MAILTO=paul
  0 22 * * 1\-5    mail \-s "It's 10pm" joe%Joe,%%Where are your kids?%
  23 0\-23/2 * * * echo "run 23 minutes after midn, 2am, 4am ..., everyday"
  5 4 * * sun     echo "run at 5 after 4 every Sunday"
@@ -233,6 +233,10 @@ Index: cron/crontab.5
 +0 0 */2 * sun   echo "run at midn on every Sunday that's an uneven date"
  # Run on every second Saturday of the month
  0 4 8\-14 * *    test $(date +\e%u) \-eq 6 && echo "2nd Saturday"
+ # Same thing, efficient too:
+@@ -245,6 +248,23 @@ MAILTO=paul
+ #Thursday of each month
+ 57 2 * * 5 case $(date +\%d) in 0[2-8]) echo "After 1st Thursday"; esac
  .fi
 +
 +.PP
@@ -254,7 +258,7 @@ Index: cron/crontab.5
  .SH EXAMPLE SYSTEM CRON FILE
  
  The following lists the content of a regular system-wide crontab file.  Unlike a
-@@ -255,6 +275,13 @@ user's crontab, this file has the userna
+@@ -260,6 +280,13 @@ user's crontab, this file has the userna
  SHELL=/bin/sh
  PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
  
@@ -268,7 +272,7 @@ Index: cron/crontab.5
  # m h dom mon dow user	command
  17 * * * *  root  cd / && run-parts \-\-report /etc/cron.hourly
  25 6 * * *  root  test \-x /usr/sbin/anacron || ( cd / && run-parts \-\-report /etc/cron.daily )
-@@ -262,6 +289,12 @@ PATH=/usr/local/sbin:/usr/local/bin:/sbi
+@@ -267,6 +294,12 @@ PATH=/usr/local/sbin:/usr/local/bin:/sbi
  52 6 1 * *  root  test \-x /usr/sbin/anacron || ( cd / && run-parts \-\-report /etc/cron.monthly )
  #
  .fi
@@ -281,7 +285,7 @@ Index: cron/crontab.5
  .SH SEE ALSO
  cron(8), crontab(1)
  .SH EXTENSIONS
-@@ -298,6 +331,15 @@ environment variable in his
+@@ -303,6 +336,15 @@ environment variable in his
  this will affect only the commands executed in the crontab, not the execution
  of the crontab tasks themselves.
  
@@ -297,7 +301,7 @@ Index: cron/crontab.5
  The
  .I crontab
  syntax does not make it possible to define all possible periods one can
-@@ -329,5 +371,8 @@ cron will consider the crontab (at least
+@@ -334,5 +376,8 @@ cron will consider the crontab (at least
  A warning will be written to syslog.
  
  .SH AUTHOR

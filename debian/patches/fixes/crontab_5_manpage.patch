@@ -133,7 +133,7 @@ Index: cron/crontab.5
  field to specify command execution every other hour (the alternative
  in the V7 standard is ``0,2,4,6,8,10,12,14,16,18,20,22'').  Steps are
  also permitted after an asterisk, so if you want to say ``every two
-@@ -201,125 +164,39 @@ The ``sixth'' field (the rest of the lin
+@@ -201,16 +164,15 @@ The ``sixth'' field (the rest of the lin
  run.
  The entire command portion of the line, up to a newline or %
  character, will be executed by /bin/sh or by the shell
@@ -154,44 +154,9 @@ Index: cron/crontab.5
  .I either
  field matches the current time.  For example,
  .br
- ``30 4 1,15 * 5''
- would cause a command to be run at 4:30 am on the 1st and 15th of each
--month, plus every Friday.  One can, however, achieve the desired result
--by adding a test to the command (see the last example in EXAMPLE CRON FILE
--below).
--.PP
--Instead of the first five fields, one of eight special strings may appear:
--.IP
--.ta 1.5i
--string	meaning
--.br
--------	-------
--.br
--@reboot	Run once, at startup.
--.br
--@yearly	Run once a year, "0 0 1 1 *".
--.br
--@annually	(same as @yearly)
--.br
--@monthly	Run once a month, "0 0 1 * *".
--.br
--@weekly	Run once a week, "0 0 * * 0".
--.br
--@daily	Run once a day, "0 0 * * *".
--.br
--@midnight	(same as @daily)
--.br
--@hourly	Run once an hour, "0 * * * *".
--.br
--.PP
--Please note that startup, as far as @reboot is concerned, is the time when
--the
--.IR cron (8)
--daemon startup.  In particular, it may be before some system daemons,
--or other facilities, were startup.  This is due to the boot order
--sequence of the machine.
--
-+month, plus every Friday.
+@@ -252,19 +214,16 @@ or other facilities, were startup.  This
+ sequence of the machine.
+ 
  .SH EXAMPLE CRON FILE
 -
 -The following lists an example of a user crontab file.
@@ -211,68 +176,8 @@ Index: cron/crontab.5
 +# run at 2:15pm on the first of every month -- output mailed to paul
  15 14 1 * *     $HOME/bin/monthly
  # run at 10 pm on weekdays, annoy Joe
--0 22 * * 1\-5    mail \-s "It's 10pm" joe%Joe,%%Where are your kids?%
--23 0\-23/2 * * * echo "run 23 minutes after midn, 2am, 4am ..., everyday"
--5 4 * * sun     echo "run at 5 after 4 every Sunday"
--0 */4 1 * mon   echo "run every 4th hour on the 1st and on every Monday"
--0 0 */2 * sun   echo "run at midn on every Sunday that's an uneven date"
--# Run on every second Saturday of the month
--0 4 8\-14 * *    test $(date +\e%u) \-eq 6 && echo "2nd Saturday"
--.fi
--
--.PP
--All the above examples run non-interactive programs.  If you wish to run a
--program that interacts with the user's desktop you have to make sure the proper
--environment variable
--.I DISPLAY
--is set.
--
--.\" Note: Based on some web searches, below example might not fully
--.\" work in all systems, as notify-send might require also
--.\" to have knowledge of the dbus session in use (through the environment)
--.\" However, adding that code here is an overkill
--.nf
--# Execute a program and run a notification every day at 10:00 am
--0 10 * * *  $HOME/bin/program | DISPLAY=:0 notify-send "Program run" "$(cat)"
--.fi
--
--.SH EXAMPLE SYSTEM CRON FILE
--
--The following lists the content of a regular system-wide crontab file.  Unlike a
--user's crontab, this file has the username field, as used by /etc/crontab.
--
--.nf
--# /etc/crontab: system-wide crontab
--# Unlike any other crontab you don't have to run the `crontab'
--# command to install the new version when you edit this file
--# and files in /etc/cron.d.  These files also have username fields,
--# that none of the other crontabs do.
--
--SHELL=/bin/sh
--PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
--
--# Example of job definition:
--# .---------------- minute (0 - 59)
--# |  .------------- hour (0 - 23)
--# |  |  .---------- day of month (1 - 31)
--# |  |  |  .------- month (1 - 12) OR jan,feb,mar,apr ...
--# |  |  |  |  .---- day of week (0 - 6) (Sunday=0 or 7) OR sun,mon,tue,wed,thu,fri,sat
--# |  |  |  |  |
--# m h dom mon dow user	command
--17 * * * *  root  cd / && run-parts \-\-report /etc/cron.hourly
--25 6 * * *  root  test \-x /usr/sbin/anacron || ( cd / && run-parts \-\-report /etc/cron.daily )
--47 6 * * 7  root  test \-x /usr/sbin/anacron || ( cd / && run-parts \-\-report /etc/cron.weekly )
--52 6 1 * *  root  test \-x /usr/sbin/anacron || ( cd / && run-parts \-\-report /etc/cron.monthly )
--#
-+0 22 * * 1-5    mail -s "It's 10pm" joe%Joe,%%Where are your kids?%
-+23 0-23/2 * * * echo "run 23 minutes after midn, 2am, 4am ..., everyday"
-+5 4 * * sun     echo "run at 5 after 4 every sunday"
-+# Run once every 9th day, even across week, month, and year boundaries:
-+33 22 * * *     expr $(date +\%%s) / 60 / 60 / 24 \%% 9 > /dev/null || echo Wax the floor.
- .fi
- 
- Note that all the system-wide tasks will run, by default, from 6 am to 7 am.  In
-@@ -333,13 +210,12 @@ cron(8), crontab(1)
+ 0 22 * * 1\-5    mail \-s "It's 10pm" joe%Joe,%%Where are your kids?%
+@@ -338,13 +297,12 @@ cron(8), crontab(1)
  When specifying day of week, both day 0 and day 7 will be considered Sunday.
  BSD and AT&T seem to disagree about this.
  .PP
@@ -290,7 +195,7 @@ Index: cron/crontab.5
  .PP
  Environment variables can be set in the crontab.  In BSD or AT&T, the
  environment handed to child processes is basically the one from /etc/rc.
-@@ -416,5 +292,5 @@ A warning will be written to syslog.
+@@ -421,5 +379,5 @@ A warning will be written to syslog.
  Paul Vixie <paul@vix.com> is the author of
  .I cron
  and original creator of this manual page.  This page has also been modified for

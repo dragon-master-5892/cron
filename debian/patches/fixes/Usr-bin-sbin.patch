@@ -41,7 +41,7 @@ Index: cron/crontab.5
  specified in the SHELL variable of the cronfile.
  Percent-signs (%) in the command, unless escaped with backslash
  (\\), will be changed into newline characters, and all data
-@@ -182,8 +182,8 @@ month, plus every Friday.
+@@ -216,8 +216,8 @@ sequence of the machine.
  .SH EXAMPLE CRON FILE
  .nf
  
@@ -52,7 +52,7 @@ Index: cron/crontab.5
  # mail any output to `paul', no matter whose crontab this is
  MAILTO=paul
  #
-@@ -244,7 +244,7 @@ for example:
+@@ -331,7 +331,7 @@ for example:
  .nf
      # m h  dom mon dow   command
  

@@ -503,7 +503,7 @@ Index: cron/cron.8
 ===================================================================
 --- cron.orig/cron.8
 +++ cron/cron.8
-@@ -111,6 +111,22 @@ need not be restarted whenever a crontab
+@@ -112,6 +112,22 @@ need not be restarted whenever a crontab
  .IR crontab (1)
  command updates the modtime of the spool directory whenever it changes a
  crontab.
@@ -526,7 +526,7 @@ Index: cron/cron.8
  .I cron
  logs its action to the syslog facility 'cron', and logging may be
  controlled using the standard
-@@ -162,6 +178,8 @@ SELinux support,
+@@ -163,6 +179,8 @@ SELinux support,
  .IP \(em
  auditlog support,
  .IP \(em

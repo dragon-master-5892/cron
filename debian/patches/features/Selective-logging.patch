@@ -241,7 +241,7 @@ Index: cron/cron.8
  .SH NOTES
  .PP
  .I cron
-@@ -271,7 +294,7 @@ daemon.  This file determines whether
+@@ -272,7 +295,7 @@ daemon.  This file determines whether
  will read the system's environment variables and makes it possible to add
  additional options to the
  .I cron
