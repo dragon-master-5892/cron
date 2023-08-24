@@ -26,5 +26,5 @@ frame "test whether crontab -l can be colorized thanks to the" \
       "patch features/Coloring_the_ouput_of_crontab_l.patch"
 unbuffer crontab -l > essai.out || \
     echo "could not unbuffer crontab -l into file essai.out"
-grep "[\033]" essai.out || (echo "no character \\033 in essai.out"; false")
+grep "[\033]" essai.out || (echo "no character \\033 in essai.out"; false)
 echo "====== crontab -l is able to colorize its output ==========="
