@@ -1,3 +1,10 @@
+cron (3.0pl1-173) unstable; urgency=medium
+
+  * fixed the code which colorizes the output of `crontab -l`
+  * added an autopkgtest for this feature
+
+ -- Georges Khaznadar <georgesk@debian.org>  Thu, 24 Aug 2023 18:31:00 +0200
+
 cron (3.0pl1-172) unstable; urgency=medium
 
   * added a dependency on libselinux1, which makes cron package unfit
