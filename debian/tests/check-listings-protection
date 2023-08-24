@@ -21,3 +21,7 @@ echo "$result" | hd
 test "$result" = "* * * * * >/tmp/x;\\rno crontab for dummy\\b\\bbo"
 
 frame "Good! characters \\r and \\b were protected"
+echo
+frame "test whether crontab -l can be colorized"
+gcc -shared -o libisatty.so  libisatty.c
+LD_PRELOAD=./libisatty.so crontab -l > essai.out
