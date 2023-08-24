@@ -1,3 +1,5 @@
+Applied with a few adjustments Stéphane Blondon's patch, which closes #813614
+
 Index: cron/crontab.c
 ===================================================================
 --- cron.orig/crontab.c
