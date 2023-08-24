@@ -1,3 +1,10 @@
+cron (3.0pl1-171) unstable; urgency=medium
+
+  * applied one change proposed by Helge Kreutzmann (thanks!).
+    Closes: #964386
+
+ -- Georges Khaznadar <georgesk@debian.org>  Thu, 24 Aug 2023 13:13:11 +0200
+
 cron (3.0pl1-170) unstable; urgency=medium
 
   * removed the reference to the missing file debian/make_cron_now.py

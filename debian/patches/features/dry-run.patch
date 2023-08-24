@@ -140,3 +140,12 @@ Index: cron/crontab.1
  The
  .I \-l
  option causes the current crontab to be displayed on standard output.  See
+@@ -137,7 +152,7 @@ The files
+ .I /etc/cron.allow
+ and
+ .I /etc/cron.deny
+-if, they exist, must be either world-readable, or readable by group
++if they exist, must be either world-readable, or readable by group
+ ``crontab''. If they are not, then cron will deny access to all users until the
+ permissions are fixed.
+ .PP
