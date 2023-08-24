@@ -17,7 +17,7 @@ Index: cron/crontab.c
  #endif
  
 +#define COMMENT_COLOR  "\x1B[34m"
-+#define RESET_COLOR "\033[0m"
++#define RESET_COLOR "\x1B[0m"
  
  enum opt_t	{ opt_unknown, opt_list, opt_delete, opt_edit, opt_replace, opt_help };
  
@@ -33,8 +33,8 @@ Index: cron/crontab.c
  	  case '\r':
  	    putchar('\\'); putchar('r'); break;
  	  default:
-+	    if(new_line){
-+	      if(ch == '#' && isatty(STDOUT)){
++	    if(new_line && isatty(STDOUT)){
++	      if(ch == '#'){
 +                printf(COMMENT_COLOR);
 +	      } else {
 +                printf(RESET_COLOR);
