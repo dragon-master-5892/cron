@@ -5,7 +5,7 @@ cron (3.0pl1-174) unstable; urgency=medium
     makes it run the cron jobs once, like when a tick happens, an exit.
     Documented the new features in cron.8, removed the command cron_now and
     its manpage. Added an entry in debian/cron.NEWS. Simplified debian/rules.
-    Closes: #1050482
+    Removed the dependency on libselinux1. Closes: #1050482
   * modified the test suite to use `cron -N` instead of cron_now
 
  -- Georges Khaznadar <georgesk@debian.org>  Sun, 27 Aug 2023 19:30:24 +0200
