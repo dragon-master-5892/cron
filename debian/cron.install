@@ -1,3 +1,2 @@
 cron        usr/sbin
-cron_now    usr/sbin
 crontab     usr/bin
