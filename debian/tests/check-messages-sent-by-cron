@@ -27,8 +27,8 @@ MAILFROM=dummy@mylocalhost
 * * * * * id && false
 EOF
 
-echo "====== launch cron_now in order to check it now ==========="
-cron_now
+echo "====== launch 'cron -N' in order to check it now =========="
+cron -N
 echo "================== sleep 2 seconds ========================"
 sleep 2
 echo "========== check e-mails got by user dummy ================"
