@@ -1,3 +1,14 @@
+cron (3.0pl1-174) unstable; urgency=medium
+
+  * modified the debian patch features/cron_now.patch. Removed the script
+    make_cron_now.py. Added a new switch (-N) to the cron command, which
+    makes it run the cron jobs once, like when a tick happens, an exit.
+    Documented the new features in cron.8, removed the command cron_now and
+    its manpage. Added an entry in debian/cron.NEWS. Simplified debian/rules.
+    Closes: #1050482
+
+ -- Georges Khaznadar <georgesk@debian.org>  Sun, 27 Aug 2023 19:30:24 +0200
+
 cron (3.0pl1-173) unstable; urgency=medium
 
   * fixed the code which colorizes the output of `crontab -l`
