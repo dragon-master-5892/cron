@@ -406,6 +406,15 @@ Index: cron/cron.c
  	}
  }
  
+@@ -451,7 +461,7 @@ sighup_handler(int x) {
+ #if DEBUGGING
+ const char *getoptarg = "flL:nx:";
+ #else
+-const char *getoptarg = "flL:n";
++const char *getoptarg = "flL:nN";
+ #endif
+ 
+ static void
 @@ -482,6 +492,9 @@ parse_args(argc, argv)
  		case 'n':
  			fqdn_in_subject = 1;
