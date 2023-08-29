@@ -8,7 +8,7 @@ Index: cron/crontab.5
 ===================================================================
 --- cron.orig/crontab.5
 +++ cron/crontab.5
-@@ -366,7 +366,17 @@ configured timezone.  Even if a user spe
+@@ -366,7 +366,16 @@ configured timezone.  Even if a user spe
  environment variable in his
  .I crontab
  this will affect only the commands executed in the crontab, not the execution
@@ -20,7 +20,6 @@ Index: cron/crontab.5
 +.nf
 +    # m h  dom mon dow   command
 +
-+    SHELL=/bin/sh
 +    TZ=UTC
 +    0 * * * * [ "$(date +\e%R)" = 00:00 ] && run_some_script
 +.fi
