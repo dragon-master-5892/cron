@@ -2,8 +2,12 @@ cron (3.0pl1-175) unstable; urgency=medium
 
   * removed the line SHELL=/usr/bin/sh from an example in crontab.5; this,
     Closes: #166533
+  * according to Message-ID: <87il8y5n5c.8.fsf@jidanni.org> sent to
+    915289-done@bugs.debian.org, this bug should be closed now ??
+    Closes: #915289 anyway.
+  * uncommented EXTRA_OPTS="" in debian/cron.default; Closes: #1050702
 
- --
+ -- Georges Khaznadar <georgesk@debian.org>  Sun, 03 Sep 2023 12:30:35 +0200
 
 cron (3.0pl1-174) unstable; urgency=medium
 
