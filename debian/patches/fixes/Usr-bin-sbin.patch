@@ -52,12 +52,3 @@ Index: cron/crontab.5
  # mail any output to `paul', no matter whose crontab this is
  MAILTO=paul
  #
-@@ -331,7 +331,7 @@ for example:
- .nf
-     # m h  dom mon dow   command
- 
--    SHELL=/bin/sh
-+    SHELL=/usr/bin/sh
-     TZ=UTC
-     0 * * * * [ "$(date +\e%R)" = 00:00 ] && run_some_script
- .fi
