@@ -292,6 +292,8 @@ list_cmd() {
 	char	n[MAX_FNAME];
 	FILE	*f;
 	int	ch;
+	int	x;
+	char	*ctnh;
 
 	log_it(RealUser, Pid, "LIST", User);
 	(void) snprintf(n, MAX_FNAME, CRON_TAB(User));
@@ -307,6 +309,33 @@ list_cmd() {
 	/* file is open. copy to stdout, close.
 	 */
 	Set_LineNum(1)
+
+	/* Don't list header lines unless CRONTAB_NOHEADER is 'N'.
+	 *
+	 * ignore the top few comments since we probably put them there.
+	 */
+	if (!(ctnh = getenv("CRONTAB_NOHEADER")) || toupper(*ctnh) != 'N') {
+		for (x = 0;  x < NHEADER_LINES;  x++) {
+			ch = get_char(f);
+			if (EOF == ch) {
+				break;
+			}
+
+			if ('#' != ch) {
+				putchar(ch);
+				break;
+			}
+			while (EOF != (ch = get_char(f))) {
+				if (ch == '\n') {
+					break;
+				}
+			}
+			if (EOF == ch) {
+				break;
+			}
+		}
+	}
+
 	while (EOF != (ch = get_char(f)))
 		putchar(ch);
 	fclose(f);
