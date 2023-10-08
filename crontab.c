@@ -106,6 +106,9 @@ main(argc, argv)
 #if defined(BSD)
 	setlinebuf(stderr);
 #endif
+	if (argv[1] == NULL) {
+		argv[1] = "-";
+	}
 	parse_args(argc, argv);		/* sets many globals, opens a file */
 	set_cron_uid();
 	set_cron_cwd();
