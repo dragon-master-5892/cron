@@ -35,14 +35,14 @@ these are files in /var/spool/cron/crontabs,
 they are not intended to be edited directly.
 .PP
 If the
-.I /var/cron/allow
+.I /etc/cron.allow
 file exists, then you must be listed (one user per line) therein in order to be
 allowed to use this command.  If the
-.I /var/cron/allow
+.I /etc/cron.allow
 file does not exist but the
-.I /var/cron.deny
+.I /etc/cron.deny
 file does exist, then you must \fBnot\fR be listed in the
-.I /var/cron/cron.deny
+.I /etc/cron.deny
 file in order to use this command.
 .PP
 If neither of these files exists, then depending on site-dependent
@@ -50,11 +50,11 @@ configuration parameters, only the super user will be allowed to use this
 command, or all users will be able to use this command.
 .PP
 If both files exist then
-.I /var/cron/allow
+.I /etc/cron.allow
 takes precedence.  Which means that
-.I /var/cron/deny
+.I /etc/cron.deny
 is not considered and your user must be listed in
-.I /var/cron/allow
+.I /etc/cron.allow
 in order to be able to use the crontab.
 .PP
 Regardless of the existence of any of these files, the root administrative
@@ -101,9 +101,9 @@ default editor /usr/bin/editor is used.
 crontab(5), cron(8)
 .SH FILES
 .nf
-/var/cron/allow
-/var/cron/deny
-/var/cron/crontabs
+/etc/cron.allow
+/etc/cron.deny
+/var/spool/cron/crontabs
 .fi
 .PP
 The files
@@ -114,7 +114,7 @@ if, they exist, must be either world-readable, or readable by group
 ``crontab''. If they are not, then cron will deny access to all users until the
 permissions are fixed.
 .PP
-There is one file for each user's crontab under the /var/cron/crontabs
+There is one file for each user's crontab under the /var/spool/cron/crontabs
 directory.  Users are not allowed to edit the files under that directory
 directly to ensure that only users allowed by the system to run periodic tasks
 can add them, and only syntactically correct crontabs will be written there.
