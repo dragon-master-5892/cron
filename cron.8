@@ -27,6 +27,9 @@ cron
 .RB [ \-l ]
 .RB [ \-L
 .IR loglevel ]
+
+cron
+.RB [ \-N ]
 .SH DESCRIPTION
 .I cron
 is started automatically from /etc/init.d on entering multi-user
@@ -44,6 +47,10 @@ not affect the parsing of files under /etc/cron.hourly, /etc/cron.daily,
 .B \-n
 Include the FQDN in the subject when sending mails.  By default, cron will
 abbreviate the hostname.
+.TP
+.B \-N
+Run cron jobs Now, immediately, and exit. This option is useful to perform
+tests.
 .TP
 .B \-L loglevel
 Tell cron what to log about \fBjobs\fR (errors are logged regardless of this

@@ -114,6 +114,16 @@ do_command(e, u)
 }
 
 
+void
+do_command_now(e, u)
+	entry	*e;
+	user	*u;
+{
+  child_process(e, u);
+  _exit(OK_EXIT);
+}
+
+
 /*
  * CROND
  *  - cron (runs child_process);

@@ -230,6 +230,7 @@ void		set_cron_uid __P((void)),
 		sigpipe_func __P((void)),
 		job_add __P((entry *, user *)),
 		do_command __P((entry *, user *)),
+		do_command_now __P((entry *, user *)),
 		link_user __P((cron_db *, user *)),
 		unlink_user __P((cron_db *, user *)),
 		free_user __P((user *)),
@@ -243,6 +244,7 @@ void		set_cron_uid __P((void)),
 		check_orphans __P((cron_db *));
 
 int		job_runqueue __P((void)),
+                job_runqueue_now __P((void)),
 		set_debug_flags __P((char *)),
 		get_char __P((FILE *)),
 		get_string __P((char *, int, FILE *, char *)),
@@ -309,6 +311,7 @@ int	stay_foreground;
 int	lsbsysinit_mode;
 int	log_level;
 int	fqdn_in_subject;
+int     do_now;
 
 char	cron_default_mail_charset[MAX_ENVSTR] = "";
 
@@ -327,6 +330,7 @@ extern	char	*copyright[],
 extern	int	lsbsysinit_mode;
 extern	int	log_level;
 extern	int	fqdn_in_subject;
+extern  int     do_now;
 extern	int	LineNumber;
 extern	time_t	StartTime;
 extern  time_min timeRunning;

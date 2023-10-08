@@ -22,7 +22,9 @@
 .SH NAME
 crontab \- maintain crontab files for individual users (Vixie Cron)
 .SH SYNOPSIS
-crontab [ \-u user ] file
+crontab [ \-h]
+.br
+crontab [ \-u user ] [\-n] file
 .br
 crontab [ \-u user ] [ \-i ] { \-e | \-l | \-r }
 .SH DESCRIPTION
@@ -62,6 +64,12 @@ user is always allowed to setup a crontab.  For standard Debian systems, all
 users may use this command.
 .PP
 If the
+.I \-h
+option is given,
+.I crontab
+shows a help message and quits immediately.
+.PP
+If the
 .I \-u
 option is given, it specifies the name of the user whose crontab is to be
 used (when listing) or modified (when editing).  If this option is not given,
@@ -79,6 +87,13 @@ option for safety's sake.
 .PP
 The first form of this command is used to install a new crontab from some
 named file or standard input if the pseudo-filename ``-'' is given.
+.PP
+If the
+.I \-n
+option is given, it means "dry run":
+.I crontab
+examines "your" crontab for its syntax, and outputs a success message if
+this syntax is correct, but nothing is written to any crontab.
 .PP
 The
 .I \-l
@@ -137,7 +152,7 @@ The files
 .I /etc/cron.allow
 and
 .I /etc/cron.deny
-if, they exist, must be either world-readable, or readable by group
+if they exist, must be either world-readable, or readable by group
 ``crontab''. If they are not, then cron will deny access to all users until the
 permissions are fixed.
 .PP

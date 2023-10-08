@@ -46,7 +46,7 @@ static char rcsid[] = "$Id: crontab.c,v 2.13 1994/01/17 03:20:37 vixie Exp $";
 #endif
 
 
-enum opt_t	{ opt_unknown, opt_list, opt_delete, opt_edit, opt_replace };
+enum opt_t	{ opt_unknown, opt_list, opt_delete, opt_edit, opt_replace, opt_help };
 
 #if DEBUGGING
 static char	*Options[] = { "???", "list", "delete", "edit", "replace" };
@@ -60,6 +60,7 @@ static	char		Directory[MAX_FNAME];
 static	FILE		*NewCrontab = NULL;
 static	int		CheckErrorCount;
 static	int		PromptOnDelete;
+static  int             dry_run;
 static	enum opt_t	Option;
 static	struct passwd	*pw;
 static	void		list_cmd __P((void)),
@@ -79,13 +80,17 @@ static void
 usage(msg)
 	char *msg;
 {
-	fprintf(stderr, "%s: usage error: %s\n", ProgramName, msg);
-	fprintf(stderr, "usage:\t%s [-u user] file\n", ProgramName);
-	fprintf(stderr, "\t%s [ -u user ] [ -i ] { -e | -l | -r }\n", ProgramName);
-	fprintf(stderr, "\t\t(default operation is replace, per 1003.2)\n");
+	if (strlen(msg) > 0)
+	    fprintf(stderr, "%s: usage error: %s\n", ProgramName, msg);
+	fprintf(stderr, "usage:\t%s [-u user] [-n] file\n", ProgramName);
+	fprintf(stderr, "\t%s [ -u user ] [ -i ] { -e | -l | -r }\n\n", ProgramName);
+	fprintf(stderr, "\t-h\t(displays this help message)\n\n");
+	fprintf(stderr, "\tfile\t(default operation is replace, per 1003.2)\n");
+	fprintf(stderr, "\t-n\t(dry run: checks the syntax, then bails out)\n");
+	fprintf(stderr, "\t-u user\t(choose the user whose crontab is touched)\n\n");
 	fprintf(stderr, "\t-e\t(edit user's crontab)\n");
 	fprintf(stderr, "\t-l\t(list user's crontab)\n");
-	fprintf(stderr, "\t-r\t(delete user's crontab)\n");
+	fprintf(stderr, "\t-r\t(delete user's crontab)\n\n");
 	fprintf(stderr, "\t-i\t(prompt before deleting user's crontab)\n");
 	exit(ERROR_EXIT);
 }
@@ -133,6 +138,8 @@ main(argc, argv)
 	switch (Option) {
 	case opt_list:		list_cmd();
 				break;
+	case opt_help:          usage("");
+				break;
 	case opt_delete:	delete_cmd();
 				break;
 	case opt_edit:		edit_cmd();
@@ -152,9 +159,9 @@ main(argc, argv)
 }
 
 #if DEBUGGING
-const char *getoptarg = "u:lerix:";
+const char *getoptarg = "u:hnlerix:";
 #else
-const char *getoptarg = "u:leri";
+const char *getoptarg = "u:hnleri";
 #endif
 
 static void
@@ -188,6 +195,14 @@ parse_args(argc, argv)
 				usage("bad debug option");
 			break;
 #endif
+		case 'h':
+		  if (Option != opt_unknown)
+		    usage("only one operation permitted");
+		  Option = opt_help;
+		  break;
+		case 'n':
+		  dry_run = 1;
+		  break;
 		case 'u':
 			if (!(pw = getpwnam(optarg)))
 			{
@@ -916,7 +931,14 @@ replace_cmd() {
 		return (-1);
 	}
 
-
+	if (dry_run) {
+	    /* the option switch -n was used. Do not write the crontab file */
+	    /* instead display a pleasant message.                          */
+	    fprintf(stderr, "The syntax of the crontab file was successfully checked.\n");
+	    fclose(tmp); unlink(tn);
+	    return (0);
+	  }
+	
 #ifdef HAS_FCHMOD
 	if (fchmod(fileno(tmp), 0600) < OK)
 #else

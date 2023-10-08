@@ -89,7 +89,7 @@ main(argc, argv)
 		(void) open("dev/null", 0);
 	}
 
-	acquire_daemonlock(0);
+	if (! do_now) acquire_daemonlock(0);
 	set_cron_uid();
 	set_cron_cwd();
 
@@ -111,35 +111,37 @@ main(argc, argv)
 	else
 		strcpy( cron_default_mail_charset, "US-ASCII");
 
-	/* if there are no debug flags turned on, fork as a daemon should.
-	 */
+	if (! do_now){
+	  /* if there are no debug flags turned on, fork as a daemon should.
+	   */
 # if DEBUGGING
-	if (DebugFlags) {
+	  if (DebugFlags) {
 # else
-	if (0) {
+	  if (0) {
 # endif
-		(void) fprintf(stderr, "[%d] cron started\n", getpid());
-	} else if (!stay_foreground) {
-		switch (fork()) {
-		case -1:
-			log_it("CRON",getpid(),"DEATH","can't fork");
-			exit(0);
-			break;
-		case 0:
-			/* child process */
-			log_it("CRON",getpid(),"STARTUP","fork ok");
-			(void) setsid();
-			freopen("/dev/null", "r", stdin);
-			freopen("/dev/null", "w", stdout);
-			freopen("/dev/null", "w", stderr);
-			break;
-		default:
-			/* parent process should just die */
-			_exit(0);
-		}
-	}
+	    (void) fprintf(stderr, "[%d] cron started\n", getpid());
+	  } else if (!stay_foreground) {
+	    switch (fork()) {
+	    case -1:
+	      log_it("CRON",getpid(),"DEATH","can't fork");
+	      exit(0);
+	      break;
+	    case 0:
+	      /* child process */
+	      log_it("CRON",getpid(),"STARTUP","fork ok");
+	      (void) setsid();
+	      freopen("/dev/null", "r", stdin);
+	      freopen("/dev/null", "w", stdout);
+	      freopen("/dev/null", "w", stderr);
+	      break;
+	    default:
+	      /* parent process should just die */
+	      _exit(0);
+	    }
+	  }
 
-	acquire_daemonlock(0);
+	  acquire_daemonlock(0);
+	}
 	database.head = NULL;
 	database.tail = NULL;
 	database.sys_mtime = (time_t) 0;
@@ -148,124 +150,132 @@ main(argc, argv)
 	load_database(&database);
 	set_time(TRUE);
 	run_reboot_jobs(&database);
-	timeRunning = virtualTime = clockTime;
+	if (do_now) {
+	  /* run cron jobs once and exit */
+	  load_database(&database);
+	  find_jobs(clockTime, &database, TRUE, TRUE);
+	  /* jobs to be run (if any) are loaded. clear the queue */
+	  job_runqueue_now();
+	} else {
+	  timeRunning = virtualTime = clockTime;
 
-	/*
-	 * too many clocks, not enough time (Al. Einstein)
-	 * These clocks are in minutes since the epoch (time()/60).
-	 * virtualTime: is the time it *would* be if we woke up
-	 * promptly and nobody ever changed the clock. It is
-	 * monotonically increasing... unless a timejump happens.
-	 * At the top of the loop, all jobs for 'virtualTime' have run.
-	 * timeRunning: is the time we last awakened.
-	 * clockTime: is the time when set_time was last called.
-	 */
-	while (TRUE) {
-		time_min timeDiff;
-		int wakeupKind;
+	  /*
+	   * too many clocks, not enough time (Al. Einstein)
+	   * These clocks are in minutes since the epoch (time()/60).
+	   * virtualTime: is the time it *would* be if we woke up
+	   * promptly and nobody ever changed the clock. It is
+	   * monotonically increasing... unless a timejump happens.
+	   * At the top of the loop, all jobs for 'virtualTime' have run.
+	   * timeRunning: is the time we last awakened.
+	   * clockTime: is the time when set_time was last called.
+	   */
+	  while (TRUE) {
+	    time_min timeDiff;
+	    int wakeupKind;
 
-		/* ... wait for the time (in minutes) to change ... */
-		do {
-			cron_sleep(timeRunning + 1);
-			set_time(FALSE);
-		} while (clockTime == timeRunning);
-		timeRunning = clockTime;
+	    /* ... wait for the time (in minutes) to change ... */
+	    do {
+	      cron_sleep(timeRunning + 1);
+	      set_time(FALSE);
+	    } while (clockTime == timeRunning);
+	    timeRunning = clockTime;
 
-		check_orphans(&database);
-		load_database(&database);
+	    check_orphans(&database);
+	    load_database(&database);
 
+	    /*
+	     * ... calculate how the current time differs from
+	     * our virtual clock. Classify the change into one
+	     * of 4 cases
+	     */
+	    timeDiff = timeRunning - virtualTime;
+
+	    Debug(DSCH, ("[%d] pulse: %d = %d - %d\n",
+			 getpid(), timeDiff, timeRunning, virtualTime));
+
+	    /* shortcut for the most common case */
+	    if (timeDiff == 1) {
+	      virtualTime = timeRunning;
+	      find_jobs(virtualTime, &database, TRUE, TRUE);
+	    } else {
+	      wakeupKind = -1;
+	      if (timeDiff > -(3*MINUTE_COUNT))
+		wakeupKind = 0;
+	      if (timeDiff > 0)
+		wakeupKind = 1;
+	      if (timeDiff > 5)
+		wakeupKind = 2;
+	      if (timeDiff > (3*MINUTE_COUNT))
+		wakeupKind = 3;
+
+	      switch (wakeupKind) {
+	      case 1:
 		/*
-		 * ... calculate how the current time differs from
-		 * our virtual clock. Classify the change into one
-		 * of 4 cases
+		 * case 1: timeDiff is a small positive number
+		 * (wokeup late) run jobs for each virtual minute
+		 * until caught up.
 		 */
-		timeDiff = timeRunning - virtualTime;
+		Debug(DSCH, ("[%d], normal case %d minutes to go\n",
+			     getpid(), timeRunning - virtualTime))
+		  do {
+		    if (job_runqueue())
+		      sleep(10);
+		    virtualTime++;
+		    find_jobs(virtualTime, &database, TRUE, TRUE);
+		  } while (virtualTime< timeRunning);
+		break;
 
-		Debug(DSCH, ("[%d] pulse: %d = %d - %d\n",
-			getpid(), timeDiff, timeRunning, virtualTime));
+	      case 2:
+		/*
+		 * case 2: timeDiff is a medium-sized positive number,
+		 * for example because we went to DST run wildcard
+		 * jobs once, then run any fixed-time jobs that would
+		 * otherwise be skipped if we use up our minute
+		 * (possible, if there are a lot of jobs to run) go
+		 * around the loop again so that wildcard jobs have
+		 * a chance to run, and we do our housekeeping
+		 */
+		Debug(DSCH, ("[%d], DST begins %d minutes to go\n",
+			     getpid(), timeRunning - virtualTime))
+		  /* run wildcard jobs for current minute */
+		  find_jobs(timeRunning, &database, TRUE, FALSE);
 
-		/* shortcut for the most common case */
-		if (timeDiff == 1) {
-			virtualTime = timeRunning;
-			find_jobs(virtualTime, &database, TRUE, TRUE);
-		} else {
-			wakeupKind = -1;
-			if (timeDiff > -(3*MINUTE_COUNT))
-				wakeupKind = 0;
-			if (timeDiff > 0)
-				wakeupKind = 1;
-			if (timeDiff > 5)
-				wakeupKind = 2;
-			if (timeDiff > (3*MINUTE_COUNT))
-				wakeupKind = 3;
+		/* run fixed-time jobs for each minute missed */
+		do {
+		  if (job_runqueue())
+		    sleep(10);
+		  virtualTime++;
+		  find_jobs(virtualTime, &database, FALSE, TRUE);
+		  set_time(FALSE);
+		} while (virtualTime< timeRunning &&
+			 clockTime == timeRunning);
+		break;
 
-			switch (wakeupKind) {
-			case 1:
-				/*
-				 * case 1: timeDiff is a small positive number
-				 * (wokeup late) run jobs for each virtual minute
-				 * until caught up.
-				 */
-				Debug(DSCH, ("[%d], normal case %d minutes to go\n",
-					getpid(), timeRunning - virtualTime))
-				do {
-					if (job_runqueue())
-						sleep(10);
-					virtualTime++;
-					find_jobs(virtualTime, &database, TRUE, TRUE);
-				} while (virtualTime< timeRunning);
-				break;
-
-			case 2:
-				/*
-				 * case 2: timeDiff is a medium-sized positive number,
-				 * for example because we went to DST run wildcard
-				 * jobs once, then run any fixed-time jobs that would
-				 * otherwise be skipped if we use up our minute
-				 * (possible, if there are a lot of jobs to run) go
-				 * around the loop again so that wildcard jobs have
-				 * a chance to run, and we do our housekeeping
-				 */
-				Debug(DSCH, ("[%d], DST begins %d minutes to go\n",
-					getpid(), timeRunning - virtualTime))
-				/* run wildcard jobs for current minute */
-				find_jobs(timeRunning, &database, TRUE, FALSE);
-
-				/* run fixed-time jobs for each minute missed */
-				do {
-					if (job_runqueue())
-						sleep(10);
-					virtualTime++;
-					find_jobs(virtualTime, &database, FALSE, TRUE);
-					set_time(FALSE);
-				} while (virtualTime< timeRunning &&
-					clockTime == timeRunning);
-				break;
-
-			case 0:
-				/*
-				 * case 3: timeDiff is a small or medium-sized
-				 * negative num, eg. because of DST ending just run
-				 * the wildcard jobs. The fixed-time jobs probably
-				 * have already run, and should not be repeated
-				 * virtual time does not change until we are caught up
-				 */
-				Debug(DSCH, ("[%d], DST ends %d minutes to go\n",
-					getpid(), virtualTime - timeRunning))
-				find_jobs(timeRunning, &database, TRUE, FALSE);
-				break;
-			default:
-				/*
-				 * other: time has changed a *lot*,
-				 * jump virtual time, and run everything
-				 */
-				Debug(DSCH, ("[%d], clock jumped\n", getpid()))
-				virtualTime = timeRunning;
-				find_jobs(timeRunning, &database, TRUE, TRUE);
-			}
-		}
-		/* jobs to be run (if any) are loaded. clear the queue */
-		job_runqueue();
+	      case 0:
+		/*
+		 * case 3: timeDiff is a small or medium-sized
+		 * negative num, eg. because of DST ending just run
+		 * the wildcard jobs. The fixed-time jobs probably
+		 * have already run, and should not be repeated
+		 * virtual time does not change until we are caught up
+		 */
+		Debug(DSCH, ("[%d], DST ends %d minutes to go\n",
+			     getpid(), virtualTime - timeRunning))
+		  find_jobs(timeRunning, &database, TRUE, FALSE);
+		break;
+	      default:
+		/*
+		 * other: time has changed a *lot*,
+		 * jump virtual time, and run everything
+		 */
+		Debug(DSCH, ("[%d], clock jumped\n", getpid()))
+		  virtualTime = timeRunning;
+		find_jobs(timeRunning, &database, TRUE, TRUE);
+	      }
+	    }
+	    /* jobs to be run (if any) are loaded. clear the queue */
+	    job_runqueue();
+	  }
 	}
 }
 
@@ -451,7 +461,7 @@ sighup_handler(int x) {
 #if DEBUGGING
 const char *getoptarg = "flL:nx:";
 #else
-const char *getoptarg = "flL:n";
+const char *getoptarg = "flL:nN";
 #endif
 
 static void
@@ -481,6 +491,9 @@ parse_args(argc, argv)
 			break;
 		case 'n':
 			fqdn_in_subject = 1;
+			break;
+		case 'N': /* do the cron jobs now, then quit */
+			do_now = 1;
 			break;
 #if DEBUGGING
 		case 'x':
