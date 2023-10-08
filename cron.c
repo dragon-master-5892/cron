@@ -371,10 +371,11 @@ set_time(int initialize)
     StartTime = time(NULL);
 
     /* We adjust the time to GMT so we can catch DST changes. */
+    /* fix for #1019716: calling get_gmtoff(&StartTime, &tm) in any case */
     tm = *localtime(&StartTime);
+    GMToff = get_gmtoff(&StartTime, &tm);
     if (initialize || tm.tm_isdst != isdst) {
        isdst = tm.tm_isdst;
-       GMToff = get_gmtoff(&StartTime, &tm);
        Debug(DSCH, ("[%d] GMToff=%ld\n",
            getpid(), (long)GMToff))
     }
