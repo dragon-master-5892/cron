@@ -41,6 +41,8 @@ command should be used to access and update them.
 .I cron
 also reads /etc/crontab, which is in a slightly different format (see
 .IR crontab (5)).
+/etc/crontab must be owned by root, and must not
+be group-or other-writable.
 .I cron
 then wakes up every minute, examining all stored crontabs, checking
 each command to see if it should be run in the current minute.  When
