@@ -47,7 +47,8 @@ going to be lazy */
 static	void		process_crontab __P((char *, char *, char *,
 					     struct stat *,
 					     cron_db *, cron_db *));
-
+static int valid_name (char *filename);
+static user *get_next_system_crontab __P((user *));
 
 void
 load_database(old_db)
@@ -59,6 +60,10 @@ load_database(old_db)
 	DIR_T   	*dp;
 	cron_db		new_db;
 	user		*u, *nu;
+	struct stat     syscrond_stat;
+	struct stat     syscrond_file_stat;
+	char		syscrond_fname[PATH_MAX+1];
+	int		syscrond_change = 0;
 
 	Debug(DLOAD, ("[%d] load_database()\n", getpid()))
 
@@ -73,8 +78,55 @@ load_database(old_db)
 
 	/* track system crontab file
 	 */
-	if (stat(SYSCRONTAB, &syscron_stat) < OK)
+	if (stat(SYSCRONTAB, &syscron_stat) < OK) {
+		log_it("CRON", getpid(), "STAT FAILED", SYSCRONTAB);
 		syscron_stat.st_mtime = 0;
+	}
+
+	/* Check mod time of SYSCRONDIR. This won't tell us if a file
+	 * in it changed, but will capture deletions, which the individual
+	 * file check won't
+	 */
+	if (stat(SYSCRONDIR, &syscrond_stat) < OK) {
+		log_it("CRON", getpid(), "STAT FAILED", SYSCRONDIR);
+		syscrond_stat.st_mtime = 0;
+	}
+
+	/* If SYSCRONDIR was modified, we know that something is changed and
+	 * there is no need for any further checks. If it wasn't, we should
+	 * pass through the old list of files in SYSCRONDIR and check their
+	 * mod time. Therefore a stopped hard drive won't be spun up, since
+	 * we avoid reading of SYSCRONDIR and don't change its access time.
+	 * This is especially important on laptops with APM.
+	 */
+	if (old_db->sysd_mtime != syscrond_stat.st_mtime) {
+		syscrond_change = 1;
+	} else {
+	        /* Look through the individual files */
+		user *systab;
+
+		Debug(DLOAD, ("[%d] system dir mtime unch, check files now.\n",
+				getpid()))
+
+		for (systab = old_db->head;
+			(systab = get_next_system_crontab (systab)) != NULL;
+			systab = systab->next) {
+
+			sprintf(syscrond_fname, "%s/%s", SYSCRONDIR,
+				systab->name + 8);
+
+			Debug(DLOAD, ("\t%s:", syscrond_fname))
+
+			if (stat(syscrond_fname, &syscrond_file_stat) < OK)
+				syscrond_file_stat.st_mtime = 0;
+
+			if (syscrond_file_stat.st_mtime != systab->mtime) {
+				syscrond_change = 1;
+                        }
+
+			Debug(DLOAD, (" [checked]\n"))
+		}
+	}
 
 	/* if spooldir's mtime has not changed, we don't need to fiddle with
 	 * the database.
@@ -83,7 +135,9 @@ load_database(old_db)
 	 * so is guaranteed to be different than the stat() mtime the first
 	 * time this function is called.
 	 */
-	if (old_db->mtime == TMAX(statbuf.st_mtime, syscron_stat.st_mtime)) {
+	if ((old_db->user_mtime == statbuf.st_mtime) &&
+		(old_db->sys_mtime == syscron_stat.st_mtime) &&
+		(!syscrond_change)) {
 		Debug(DLOAD, ("[%d] spool dir mtime unch, no load needed.\n",
 			      getpid()))
 		return;
@@ -94,7 +148,9 @@ load_database(old_db)
 	 * actually changed.  Whatever is left in the old database when
 	 * we're done is chaff -- crontabs that disappeared.
 	 */
-	new_db.mtime = TMAX(statbuf.st_mtime, syscron_stat.st_mtime);
+	new_db.user_mtime = statbuf.st_mtime;
+	new_db.sys_mtime = syscron_stat.st_mtime;
+	new_db.sysd_mtime = syscrond_stat.st_mtime;
 	new_db.head = new_db.tail = NULL;
 
 	if (syscron_stat.st_mtime) {
@@ -102,6 +158,44 @@ load_database(old_db)
 				SYSCRONTAB, &syscron_stat,
 				&new_db, old_db);
 	}
+
+	/* Read all the package crontabs. */
+	if (!(dir = opendir(SYSCRONDIR))) {
+		log_it("CRON", getpid(), "OPENDIR FAILED", SYSCRONDIR);
+	}
+
+	while (dir != NULL && NULL != (dp = readdir(dir))) {
+		char	fname[MAXNAMLEN+1],
+			tabname[PATH_MAX+1];
+
+
+		/* avoid file names beginning with ".".  this is good
+		 * because we would otherwise waste two guaranteed calls
+		 * to stat() for . and .., and also because package names
+		 * starting with a period are just too nasty to consider.
+		 */
+		if (dp->d_name[0] == '.')
+			continue;
+
+		/* skipfile names with letters outside the set
+		 * [A-Za-z0-9_-], like run-parts.
+		 */
+		if (!valid_name(dp->d_name))
+		  continue;
+
+		/* Generate the "fname" */
+		(void) strcpy(fname,"*system*");
+		(void) strcat(fname, dp->d_name);
+		sprintf(tabname,"%s/%s", SYSCRONDIR, dp->d_name);
+
+		/* statbuf is used as working storage by process_crontab() --
+		   current contents are irrelevant */
+		process_crontab(SYSUSERNAME, fname, tabname,
+				&statbuf, &new_db, old_db);
+
+	}
+	if (dir)
+		closedir(dir);
 
 	/* we used to keep this dir open all the time, for the sake of
 	 * efficiency.  however, we need to close it in every fork, and
@@ -215,51 +309,118 @@ process_crontab(uname, fname, tabname, statbuf, new_db, old_db)
 	int		crontab_fd = OK - 1;
 	user		*u;
 
-	if (strcmp(fname, "*system*") && !(pw = getpwnam(uname))) {
+	/* If the name begins with *system*, don't worry about password -
+	 it's part of the system crontab */
+	if (strncmp(fname, "*system*", 8) && !(pw = getpwnam(uname))) {
 		/* file doesn't have a user in passwd file.
 		 */
-		log_it(fname, getpid(), "ORPHAN", "no passwd entry");
+		if (strncmp(fname, "tmp.", 4)) {
+			/* don't log these temporary files */
+			log_it(fname, getpid(), "ORPHAN", "no passwd entry");
+		}
 		goto next_crontab;
 	}
 
-	if ((crontab_fd = open(tabname, O_RDONLY|O_NOFOLLOW, 0)) < OK) {
-		/* crontab not accessible?
+	if (pw) {
+		/* Path for user crontabs (including root's!) */
+		if ((crontab_fd = open(tabname, O_RDONLY|O_NOFOLLOW, 0)) < OK) {
+			/* crontab not accessible?
+			 */
+			log_it(fname, getpid(), "CAN'T OPEN", tabname);
+			goto next_crontab;
+		}
+
+		if (fstat(crontab_fd, statbuf) < OK) {
+			log_it(fname, getpid(), "FSTAT FAILED", tabname);
+			goto next_crontab;
+		}
+		/* Check to make sure that the crontab is owned by the correct user
+		   (or root) */
+
+		if (statbuf->st_uid != pw->pw_uid && statbuf->st_uid != ROOT_UID) {
+			log_it(fname, getpid(), "WRONG FILE OWNER", tabname);
+			goto next_crontab;
+		}
+
+		/* Check to make sure that the crontab is a regular file */
+		if (!S_ISREG(statbuf->st_mode)) {
+			log_it(fname, getpid(), "NOT A REGULAR FILE", tabname);
+			goto next_crontab;
+		}
+
+		/* Check to make sure that the crontab's permissions are secure */
+		if ((statbuf->st_mode & 07777) != 0600) {
+			log_it(fname, getpid(), "INSECURE MODE (mode 0600 expected)", tabname);
+			goto next_crontab;
+		}
+
+		/* Check to make sure that there are no hardlinks to the crontab */
+		if (statbuf->st_nlink != 1) {
+			log_it(fname, getpid(), "NUMBER OF HARD LINKS > 1", tabname);
+			goto next_crontab;
+		}
+	} else {
+		/* System crontab path. These can be symlinks, but the
+		   symlink and the target must be owned by root. */
+		if (lstat(tabname, statbuf) < OK) {
+			log_it(fname, getpid(), "LSTAT FAILED", tabname);
+			goto next_crontab;
+		}
+		if (S_ISLNK(statbuf->st_mode) && statbuf->st_uid != ROOT_UID) {
+			log_it(fname, getpid(), "WRONG SYMLINK OWNER", tabname);
+			goto next_crontab;
+		}
+		if ((crontab_fd = open(tabname, O_RDONLY, 0)) < OK) {
+			/* crontab not accessible?
+			 */
+			log_it(fname, getpid(), "CAN'T OPEN", tabname);
+			goto next_crontab;
+		}
+
+		if (fstat(crontab_fd, statbuf) < OK) {
+			log_it(fname, getpid(), "FSTAT FAILED", tabname);
+			goto next_crontab;
+		}
+
+		/* Check to make sure that the crontab is owned by root */
+		if (statbuf->st_uid != ROOT_UID) {
+			log_it(fname, getpid(), "WRONG FILE OWNER", tabname);
+			goto next_crontab;
+		}
+
+		/* Check to make sure that the crontab is a regular file */
+		if (!S_ISREG(statbuf->st_mode)) {
+			log_it(fname, getpid(), "NOT A REGULAR FILE", tabname);
+			goto next_crontab;
+		}
+
+		/* Check to make sure that the crontab is writable only by root
+		 * This should really be in sync with the check for users above
+		 * (mode 0600). An upgrade path could be implemented for 4.1
 		 */
-		log_it(fname, getpid(), "CAN'T OPEN", tabname);
-		goto next_crontab;
+		if ((statbuf->st_mode & S_IWGRP) || (statbuf->st_mode & S_IWOTH)) {
+			log_it(fname, getpid(), "INSECURE MODE (group/other writable)", tabname);
+			goto next_crontab;
+		}
+		/* Technically, we should also check whether the parent dir is
+		 * writable, and so on. This would only make proper sense for
+		 * regular files; we can't realistically check all possible
+		 * security issues resulting from symlinks. We'll just assume that
+		 * root will handle responsible when creating them.
+		 */
+
+		/* Check to make sure that there are no hardlinks to the crontab */
+		if (statbuf->st_nlink != 1) {
+			log_it(fname, getpid(), "NUMBER OF HARD LINKS > 1", tabname);
+			goto next_crontab;
+		}
 	}
 
-	if (fstat(crontab_fd, statbuf) < OK) {
-		log_it(fname, getpid(), "FSTAT FAILED", tabname);
-		goto next_crontab;
-	}
-	/* Check to make sure that the crontab is owned by the correct user
-	   (or root) */
-
-	if (statbuf->st_uid != pw->pw_uid &&
-		statbuf->st_uid != ROOT_UID) {
-		log_it(fname, getpid(), "WRONG FILE OWNER", tabname);
-		goto next_crontab;
-	}
-
-	/* Check to make sure that the crontab is a regular file */
-	if (!S_ISREG(statbuf->st_mode)) {
-		log_it(fname, getpid(), "NOT A REGULAR FILE", tabname);
-		goto next_crontab;
-	}
-
-	/* Check to make sure that the crontab's permissions are secure */
-	if ((statbuf->st_mode & 07777) != 0600) {
-		log_it(fname, getpid(), "INSECURE MODE (mode 0600 expected)", tabname);
-		goto next_crontab;
-	}
-
-	/* Check to make sure that there are no hardlinks to the crontab */
-	if (statbuf->st_nlink != 1) {
-		log_it(fname, getpid(), "NUMBER OF HARD LINKS > 1", tabname);
-		goto next_crontab;
-	}
-
+        /*
+         * The link count check is not sufficient (the owner may
+         * delete their original link, reducing the link count back to
+         * 1), but this is all we've got.
+         */
 	Debug(DLOAD, ("\t%s:", fname))
 	u = find_user(old_db, fname);
 	if (u != NULL) {
@@ -297,4 +458,54 @@ next_crontab:
 		Debug(DLOAD, (" [done]\n"))
 		close(crontab_fd);
 	}
+}
+
+
+#include <regex.h>
+
+/* True or false? Is this a valid filename? */
+
+/* Taken from Clint Adams 'run-parts' version to support lsb style
+   names, originally GPL, but relicensed to cron license per e-mail of
+   27 September 2003. I've changed it to do regcomp() only once. */
+
+static int
+valid_name(char *filename)
+{
+  static regex_t hierre, tradre, excsre, classicalre;
+  static int donere = 0;
+
+  if (!donere) {
+      donere = 1;
+      if (regcomp(&hierre, "^_?([a-z0-9_.]+-)+[a-z0-9]+$",
+                  REG_EXTENDED | REG_NOSUB)
+          || regcomp(&excsre, "^[a-z0-9-].*dpkg-(old|dist)$",
+                     REG_EXTENDED | REG_NOSUB)
+          || regcomp(&tradre, "^[a-z0-9][a-z0-9-]*$", REG_NOSUB)
+          || regcomp(&classicalre, "^[a-zA-Z0-9_-]+$",
+                     REG_EXTENDED | REG_NOSUB)) {
+          log_it("CRON", getpid(), "REGEX FAILED", "valid_name");
+          (void) exit(ERROR_EXIT);
+      }
+  }
+  if (lsbsysinit_mode) {
+      if (!regexec(&hierre, filename, 0, NULL, 0)) {
+          return regexec(&excsre, filename, 0, NULL, 0);
+      } else {
+          return !regexec(&tradre, filename, 0, NULL, 0);
+      }
+  }
+  /* Old standard style */
+  return !regexec(&classicalre, filename, 0, NULL, 0);
+}
+
+
+static user *
+get_next_system_crontab (curtab)
+	user	*curtab;
+{
+	for ( ; curtab != NULL; curtab = curtab->next)
+		if (!strncmp(curtab->name, "*system*", 8) && curtab->name [8])
+			break;
+	return curtab;
 }

@@ -192,7 +192,9 @@ typedef	struct _user {
 
 typedef	struct _cron_db {
 	user		*head, *tail;	/* links */
-	time_t		mtime;		/* last modtime on spooldir */
+	time_t		user_mtime;     /* last modtime on spooldir */
+	time_t		sys_mtime;      /* last modtime on system crontab */
+	time_t		sysd_mtime;     /* last modtime on system crondir */
 } cron_db;
 
 
@@ -271,6 +273,8 @@ char	*ProgramName;
 int	LineNumber;
 time_t	TargetTime;
 
+int	lsbsysinit_mode;
+
 # if DEBUGGING
 int	DebugFlags;
 char	*DebugFlagNames[] = {	/* sync with #defines */
@@ -283,6 +287,7 @@ extern	char	*copyright[],
 		*MonthNames[],
 		*DowNames[],
 		*ProgramName;
+extern	int	lsbsysinit_mode;
 extern	int	LineNumber;
 extern	time_t	TargetTime;
 # if DEBUGGING
