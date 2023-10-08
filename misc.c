@@ -48,10 +48,6 @@ static char rcsid[] = "$Id: misc.c,v 2.9 1994/01/15 20:43:43 vixie Exp $";
 #define LOG_CRON LOG_DAEMON
 #endif
 
-#if defined(SYSLOG)
-	static int		syslog_open = 0;
-#endif
-
 
 static int		LogFD = ERR;
 
@@ -584,14 +580,11 @@ log_it(username, xpid, event, detail)
 #endif /*LOG_FILE*/
 
 #if defined(SYSLOG)
-	if (!syslog_open) {
 # ifdef LOG_CRON
-		openlog(ProgramName, LOG_PID, LOG_CRON);
+	openlog(ProgramName, LOG_PID, LOG_CRON);
 # else
-		openlog(ProgramName, LOG_PID);
+	openlog(ProgramName, LOG_PID);
 # endif
-		syslog_open = TRUE;		/* assume openlog success */
-	}
 
 	syslog(LOG_INFO, "(%s) %s (%s)", username, event, detail);
 
@@ -616,7 +609,6 @@ log_close() {
 #endif
 #if defined(SYSLOG)
 	closelog();
-	syslog_open = FALSE;
 #endif
 }
 
