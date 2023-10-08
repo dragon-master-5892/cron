@@ -23,7 +23,7 @@ export DEB_CFLAGS_MAINT_APPEND += -Wall -Wno-unused -Wno-comment
 export DEB_BUILD_MAINT_OPTIONS = hardening=+all
 
 # debug is enabled by default
-export DEBUG_DEFS = 1
+export DEBUG_DEFS = -DDEBUGGING=1
 
 # PAM is enabled by default
 ifeq (,$(findstring nopam,$(DEB_BUILD_OPTIONS)))
