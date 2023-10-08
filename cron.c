@@ -256,6 +256,7 @@ cron_sleep() {
 #ifdef USE_SIGCHLD
 static void
 sigchld_handler(int x) {
+	int		save_errno = errno;
 	WAIT_T		waiter;
 	PID_T		pid;
 
@@ -269,10 +270,12 @@ sigchld_handler(int x) {
 		case -1:
 			Debug(DPROC,
 				("[%d] sigchld...no children\n", getpid()))
+			errno = save_errno;
 			return;
 		case 0:
 			Debug(DPROC,
 				("[%d] sigchld...no dead kids\n", getpid()))
+			errno = save_errno;
 			return;
 		default:
 			Debug(DPROC,
@@ -280,6 +283,7 @@ sigchld_handler(int x) {
 				getpid(), pid, WEXITSTATUS(waiter)))
 		}
 	}
+	errno = save_errno;
 }
 #endif /*USE_SIGCHLD*/
 
@@ -287,6 +291,10 @@ sigchld_handler(int x) {
 static void
 sighup_handler(int x) {
 	log_close();
+
+	/* we should use sigaction for proper signal blocking as this
+	   has a race, but... */
+	signal(SIGHUP, sighup_handler);
 }
 
 
