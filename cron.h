@@ -138,6 +138,12 @@
 
 typedef int time_min;
 
+/* Log levels */
+#define	CRON_LOG_JOBSTART	0x01
+#define	CRON_LOG_JOBEND		0x02
+#define	CRON_LOG_JOBFAILED	0x04
+#define	CRON_LOG_JOBPID		0x08
+
 #define SECONDS_PER_MINUTE 60
 
 #define	FIRST_MINUTE	0
@@ -209,7 +215,6 @@ typedef	struct _cron_db {
 	time_t		sys_mtime;      /* last modtime on system crontab */
 	time_t		sysd_mtime;     /* last modtime on system crondir */
 } cron_db;
-
 
 void		set_cron_uid __P((void)),
 		set_cron_cwd __P((void)),
@@ -294,6 +299,7 @@ static long GMToff;
 
 int	stay_foreground;
 int	lsbsysinit_mode;
+int	log_level;
 
 char	cron_default_mail_charset[MAX_ENVSTR] = "";
 
@@ -310,6 +316,7 @@ extern	char	*copyright[],
 		*DowNames[],
 		*ProgramName;
 extern	int	lsbsysinit_mode;
+extern	int	log_level;
 extern	int	LineNumber;
 extern	time_t	StartTime;
 extern  time_min timeRunning;
