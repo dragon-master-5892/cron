@@ -1,3 +1,10 @@
+cron (3.0pl1-176) unstable; urgency=medium
+
+  * enable the debugging possibility for cron, by default (new debian patch
+    features/debugging_enabled.patch
+
+ -- Georges Khaznadar <georgesk@debian.org>  Sun, 08 Oct 2023 11:00:37 +0200
+
 cron (3.0pl1-175) unstable; urgency=medium
 
   * removed the line SHELL=/usr/bin/sh from an example in crontab.5; this,

@@ -1,0 +1,46 @@
+Enabling debugging features for cron. Now the switch -x will be
+honored if one wants to launch cron to debug something. Cron's
+manpage mentions the new feature.
+Index: cron/cron.8
+===================================================================
+--- cron.orig/cron.8
++++ cron/cron.8
+@@ -27,6 +27,8 @@ cron
+ .RB [ \-l ]
+ .RB [ \-L
+ .IR loglevel ]
++.RB [ \-x
++.IR debugflags ]
+ 
+ cron
+ .RB [ \-N ]
+@@ -72,6 +74,29 @@ Logging will be disabled if
+ .I levels
+ is set to zero (0).
+ A value of fifteen (15) will select all options.
++.TP
++.B \-x debugflags
++Tell cron to be more verbose and output debugging information; debugflags is
++the sum of those values:
++.br
++.RS 12
++.IP \fB1\fR
++"ext": ...
++.IP \fB2\fR
++"sch": ...
++.IP \fB4\fR
++"proc": ...
++.IP \fB8\fR
++"pars": ...
++.IP \fB16\fR
++"load": ...
++.IP \fB32\fR
++"misc": ...
++.IP \fB64\fR
++"test": ...
++.IP \fB128\fR
++"bit": ...
++.RE
+ .SH NOTES
+ .PP
+ .I cron
