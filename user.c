@@ -99,7 +99,10 @@ load_user(crontab_fd, pw, name)
 			 */
 			if (envstr[0] != '\0') {
 				log_it(u->name, getpid(), "ERROR", "Missing "
-				"newline before EOF");
+				"newline before EOF, this crontab file will be "
+				"ignored");
+				free_user(u);
+				u = NULL;
 			}
 			goto done;
 		case FALSE:
@@ -107,6 +110,14 @@ load_user(crontab_fd, pw, name)
 			if (e) {
 				e->next = u->crontab;
 				u->crontab = e;
+			} else {
+				/* stop processing on syntax error */
+				log_it(u->name, getpid(), "ERROR", "Syntax "
+					"error, this crontab file will be "
+					"ignored");
+				free_user(u);
+				u = NULL;
+				goto done;
 			}
 			break;
 		case TRUE:
