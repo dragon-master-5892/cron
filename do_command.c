@@ -52,6 +52,7 @@ static const struct pam_conv conv = {
 
 static void		child_process __P((entry *, user *)),
 			do_univ __P((user *));
+static int		safe_p(const char *, const char *);
 
 /* Build up the job environment from the PAM environment plus the
    crontab environment */
@@ -129,7 +130,7 @@ child_process(e, u)
 	int		stdin_pipe[2];
 	FILE		*tmpout;
 	register char	*input_data;
-	char		*usernm, *mailto;
+	char		*usernm, *mailto, *mailfrom;
 	int		children = 0;
 	pid_t		job_pid;
 #if defined(USE_PAM)
@@ -150,8 +151,9 @@ child_process(e, u)
 
 	/* discover some useful and important environment settings
 	 */
-	usernm = env_get("LOGNAME", e->envp);
-	mailto = env_get("MAILTO", e->envp);
+	usernm   = env_get("LOGNAME", e->envp);
+	mailto   = env_get("MAILTO", e->envp);
+	mailfrom = env_get("MAILFROM", e->envp);
 
 #ifdef USE_SIGCHLD
 	/* our parent is watching for our death by catching SIGCHLD.  we
@@ -503,8 +505,13 @@ child_process(e, u)
 	// get name of recipient.
 	if (mailto == NULL)
 		mailto = usernm;
-	else if (!*mailto)
-                goto mail_finished;
+	else if (!*mailto || !safe_p(usernm, mailto))
+		goto mail_finished;
+
+	// get sender address
+	if (mailfrom == NULL || !*mailfrom || !safe_p(usernm, mailfrom)) {
+		mailfrom = "root (Cron Daemon)";
+	}
 
 	/* Don't send mail if MAILCMD is not available */
 	if (stat(MAILCMD, &mcsb) != 0) {
@@ -534,7 +541,7 @@ child_process(e, u)
 		perror(MAILCMD);
 		(void) _exit(ERROR_EXIT);
 	}
-	fprintf(mail, "From: root (Cron Daemon)\n");
+	fprintf(mail, "From: %s\n", mailfrom);
 	fprintf(mail, "To: %s\n", mailto);
 	fprintf(mail, "Subject: Cron <%s@%s> %s%s\n",
 			usernm,
@@ -684,4 +691,19 @@ do_univ(u)
 
 	(void) universe(U_ATT);
 #endif
+}
+
+static int safe_p(const char *usernm, const char *s) {
+	static const char safe_delim[] = "@!:%-.,_+=/"; /* conservative! */
+	const char *t;
+	int ch, first;
+
+	for (t = s, first = 1; (ch = *t++) != '\0'; first = 0) {
+		if (isascii(ch) && isprint(ch) &&
+			(isalnum(ch) || (!first && strchr(safe_delim, ch))))
+			continue;
+		log_it(usernm, getpid(), "UNSAFE MAIL", s);
+		return (FALSE);
+	}
+	return (TRUE);
 }
