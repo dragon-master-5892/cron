@@ -33,6 +33,7 @@ static char rcsid[] = "$Id: crontab.c,v 2.13 1994/01/17 03:20:37 vixie Exp $";
 #include <fcntl.h>
 #include <libgen.h>
 #include <signal.h>
+#include <stdio.h>
 #include <sys/file.h>
 #include <sys/stat.h>
 #ifdef USE_UTIMES
@@ -45,6 +46,8 @@ static char rcsid[] = "$Id: crontab.c,v 2.13 1994/01/17 03:20:37 vixie Exp $";
 # include <locale.h>
 #endif
 
+#define COMMENT_COLOR  "\x1B[34m"
+#define RESET_COLOR "\x1B[0m"
 
 enum opt_t	{ opt_unknown, opt_list, opt_delete, opt_edit, opt_replace, opt_help };
 
@@ -313,6 +316,7 @@ list_cmd() {
 	char	n[MAX_FNAME];
 	FILE	*f;
 	int	ch;
+	int     new_line = 1;
 	int	x;
 	char	*ctnh;
 
@@ -366,7 +370,15 @@ list_cmd() {
 	  case '\r':
 	    putchar('\\'); putchar('r'); break;
 	  default:
+	    if(new_line && isatty(STDOUT)){
+	      if(ch == '#'){
+                printf(COMMENT_COLOR);
+	      } else {
+                printf(RESET_COLOR);
+	      }
+	    }
 	    putchar(ch);
+	    new_line = ch == '\n';
 	  }
 	fclose(f);
 }
