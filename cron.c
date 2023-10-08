@@ -459,7 +459,7 @@ sighup_handler(int x) {
 
 
 #if DEBUGGING
-const char *getoptarg = "flL:nx:";
+const char *getoptarg = "flL:nNx:";
 #else
 const char *getoptarg = "flL:nN";
 #endif
