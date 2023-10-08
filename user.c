@@ -75,6 +75,7 @@ load_user(crontab_fd, pw, name)
 	/*
 	 * load the crontab
 	 */
+	Set_LineNum(1)
 	while ((status = load_env(envstr, file)) >= OK) {
 		switch (status) {
 		case ERR:
