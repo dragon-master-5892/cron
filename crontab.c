@@ -143,6 +143,7 @@ parse_args(argc, argv)
 	char	*argv[];
 {
 	int		argch;
+	struct stat	statbuf;
 
 	if (!(pw = getpwuid(getuid()))) {
 		fprintf(stderr, "%s: your UID isn't in the passwd file.\n",
@@ -241,6 +242,15 @@ parse_args(argc, argv)
 			}
 			if (!(NewCrontab = fopen(Filename, "r"))) {
 				perror(Filename);
+				exit(ERROR_EXIT);
+			}
+			/* Make sure we opened a normal file. */
+			if (fstat(fileno(NewCrontab), &statbuf) < 0) {
+				perror("fstat");
+				exit(ERROR_EXIT);
+			}
+			if (!S_ISREG(statbuf.st_mode)) {
+				fprintf(stderr, "%s: Not a regular file.\n", Filename);
 				exit(ERROR_EXIT);
 			}
 			if (swap_uids_back() < OK) {
