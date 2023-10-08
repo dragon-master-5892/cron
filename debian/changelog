@@ -185,7 +185,7 @@ cron (4.0-1) experimental; urgency=medium
     a minute
   * Modernize paths, to comply with Debian Merged Usr
   * Applied with a few adjustments Stéphane Blondon's patch, which
-    closes #813614
+    is closing #813614
   * Enabling debugging features for cron. Now the switch -x will be honored
     if one wants to launch cron to debug something. Cron's manpage
     mentions the new feature.
