@@ -119,7 +119,7 @@ main(argc, argv)
 	if (0) {
 # endif
 		(void) fprintf(stderr, "[%d] cron started\n", getpid());
-	} else {
+	} else if (!stay_foreground) {
 		switch (fork()) {
 		case -1:
 			log_it("CRON",getpid(),"DEATH","can't fork");
@@ -447,9 +447,9 @@ sighup_handler(int x) {
 
 
 #if DEBUGGING
-const char *getoptarg = "lx:";
+const char *getoptarg = "flx:";
 #else
-const char *getoptarg = "l";
+const char *getoptarg = "fl";
 #endif
 
 static void
@@ -459,12 +459,16 @@ parse_args(argc, argv)
 {
 	int	argch;
 
+	stay_foreground = 0;
 	lsbsysinit_mode = 0;
 
 	while (EOF != (argch = getopt(argc, argv, getoptarg))) {
 		switch (argch) {
 		default:
 			usage();
+		case 'f':
+			stay_foreground = 1;
+			break;
 		case 'l':
 			lsbsysinit_mode = 1;
 			break;
