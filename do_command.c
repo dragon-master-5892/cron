@@ -407,6 +407,9 @@ child_process(e, u)
 				fprintf(mail, "Date: %s\n",
 					arpadate(&TargetTime));
 # endif /* MAIL_DATE */
+				fprintf(mail, "MIME-Version: 1.0\n");
+				fprintf(mail, "Content-Transfer-Encoding: 8bit\n");
+
 				for (env = e->envp;  *env;  env++)
 					fprintf(mail, "X-Cron-Env: <%s>\n",
 						*env);
