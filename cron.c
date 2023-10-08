@@ -30,6 +30,7 @@ static char rcsid[] = "$Id: cron.c,v 2.11 1994/01/15 20:43:43 vixie Exp $";
 #include <sys/types.h>
 #include <fcntl.h>
 #include <libgen.h>
+#include <strings.h>
 
 static	void	usage __P((void)),
 		run_reboot_jobs __P((cron_db *)),
@@ -66,6 +67,7 @@ main(argc, argv)
 	char	*argv[];
 {
 	cron_db	database;
+	char	*cs;
 
 	ProgramName = basename(argv[0]);
 
@@ -94,6 +96,20 @@ main(argc, argv)
 #if defined(POSIX)
 	setenv("PATH", _PATH_DEFPATH, 1);
 #endif
+
+	/* Get the default locale character set for the mail
+	* "Content-Type: ...; charset=" header
+	*/
+	setlocale(LC_ALL,""); /* set locale to system defaults or to
+				that specified by any  LC_* env vars */
+	setlocale(LC_COLLATE, "C"); /* Except for collation, since load_database() uses a-z */
+	/* Except that "US-ASCII" is preferred to "ANSI_x3.4-1968" in MIME,
+	* even though "ANSI_x3.4-1968" is the official charset name. */
+	if ((cs = nl_langinfo(CODESET)) != 0L &&
+			strcasecmp(cs, "ANSI_x3.4-1968") != 0)
+		strncpy(cron_default_mail_charset, cs, MAX_ENVSTR);
+	else
+		strcpy( cron_default_mail_charset, "US-ASCII");
 
 	/* if there are no debug flags turned on, fork as a daemon should.
 	 */
