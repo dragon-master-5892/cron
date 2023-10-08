@@ -45,7 +45,8 @@ job_add(e, u)
 		if (j->e == e && j->u == u) { return; }
 
 	/* build a job queue element */
-	j = (job*)malloc(sizeof(job));
+	if ((j = (job*)malloc(sizeof(job))) == NULL)
+		return;
 	j->next = (job*) NULL;
 	j->e = e;
 	j->u = u;
@@ -65,6 +66,26 @@ job_runqueue()
 
 	for (j=jhead; j; j=jn) {
 		do_command(j->e, j->u);
+		jn = j->next;
+		free(j);
+		run++;
+	}
+	jhead = jtail = NULL;
+	return run;
+}
+
+int
+job_runqueue_now()
+{
+        /**
+	 * does the same as job_runqueue() but without checking pid lock
+	 **/
+
+	register job	*j, *jn;
+	register int	run = 0;
+
+	for (j=jhead; j; j=jn) {
+		do_command_now(j->e, j->u);
 		jn = j->next;
 		free(j);
 		run++;
