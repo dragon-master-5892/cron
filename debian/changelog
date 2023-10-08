@@ -21,7 +21,7 @@ cron (4.0-1) experimental; urgency=medium
     done
     -----------------8<-----------------------------------------
     .
-    .
+    Removed all of debian patches.
     .
   * From: Christian Kastner <ckk@kvr.at> Date: Sun, 20 Dec 2015 12:04:41 +0100 Subject: Legacy porting issues
   * From: Christian Kastner <ckk@kvr.at Date: Sun, 20 Dec 2015 12:36:14 +0100 Subject: Hurd MAXPATHLEN workaround
