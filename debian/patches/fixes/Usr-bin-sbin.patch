@@ -1,4 +1,4 @@
-Modernize paths, to coply with Debian Merged Usr
+Modernize paths, to comply with Debian Merged Usr
 Index: cron/crontab.5
 ===================================================================
 --- cron.orig/crontab.5
