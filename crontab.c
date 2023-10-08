@@ -313,6 +313,8 @@ list_cmd() {
 	}
 
 	/* file is open. copy to stdout, close.
+	   only exceptions: \b and \r which might be used to obfuscate
+	   a listing.
 	 */
 	Set_LineNum(1)
 
@@ -343,7 +345,14 @@ list_cmd() {
 	}
 
 	while (EOF != (ch = get_char(f)))
-		putchar(ch);
+	  switch (ch) {
+	  case '\b':
+	    putchar('\\'); putchar('b'); break;
+	  case '\r':
+	    putchar('\\'); putchar('r'); break;
+	  default:
+	    putchar(ch);
+	  }
 	fclose(f);
 }
 
