@@ -22,11 +22,11 @@ endif
 export DEB_CFLAGS_MAINT_APPEND += -Wall -Wno-unused -Wno-comment
 export DEB_BUILD_MAINT_OPTIONS = hardening=+all
 
-# debug is disabled by default
-ifneq (,$(findstring debug,$(DEB_BUILD_OPTIONS)))
-  DEBUG_DEFS = -DDEBUGGING=1
-else
+# debug is enabled by default
+ifneq (,$(findstring nodebug,$(DEB_BUILD_OPTIONS)))
   DEBUG_DEFS = -DDEBUGGING=0
+else
+  DEBUG_DEFS = -DDEBUGGING=1
 endif
 export DEBUG_DEFS
 
