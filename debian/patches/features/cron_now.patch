@@ -429,17 +429,19 @@ Index: cron/cron.8
 ===================================================================
 --- cron.orig/cron.8
 +++ cron/cron.8
-@@ -27,6 +27,9 @@ cron
+@@ -27,6 +27,11 @@ cron
  .RB [ \-l ]
  .RB [ \-L
  .IR loglevel ]
++.RB [ \-N
++.IR fqdn ]
 +
 +cron
 +.RB [ \-N ]
  .SH DESCRIPTION
  .I cron
  is started automatically from /etc/init.d on entering multi-user
-@@ -45,6 +48,10 @@ not affect the parsing of files under /e
+@@ -45,6 +50,10 @@ not affect the parsing of files under /e
  Include the FQDN in the subject when sending mails.  By default, cron will
  abbreviate the hostname.
  .TP
