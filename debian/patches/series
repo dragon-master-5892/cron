@@ -77,3 +77,4 @@ features/dry-run.patch
 features/cron_now.patch
 fixes/Usr-bin-sbin.patch
 features/Coloring_the_ouput_of_crontab_l.patch
+features/Enabling_debug_by_default.patch
