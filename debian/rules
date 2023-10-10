@@ -22,8 +22,13 @@ endif
 export DEB_CFLAGS_MAINT_APPEND += -Wall -Wno-unused -Wno-comment
 export DEB_BUILD_MAINT_OPTIONS = hardening=+all
 
-# debug is enabled by default
-export DEBUG_DEFS = -DDEBUGGING=1
+# debug is disabled by default
+ifneq (,$(findstring debug,$(DEB_BUILD_OPTIONS)))
+  DEBUG_DEFS = -DDEBUGGING=1
+else
+  DEBUG_DEFS = -DDEBUGGING=0
+endif
+export DEBUG_DEFS
 
 # PAM is enabled by default
 ifeq (,$(findstring nopam,$(DEB_BUILD_OPTIONS)))
