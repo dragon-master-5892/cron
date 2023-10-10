@@ -1,3 +1,12 @@
+cron (3.0pl1-176) UNRELEASED; urgency=medium
+
+  * added the switch -n in the synopsis line of cron.8
+  * enable debug by default (it must still be triggered by -x when
+    calling cron)
+  * documented the -x switch in cron.8
+
+ -- Georges Khaznadar <georgesk@debian.org>  Tue, 10 Oct 2023 19:45:44 +0200
+
 cron (3.0pl1-175) unstable; urgency=medium
 
   * removed the line SHELL=/usr/bin/sh from an example in crontab.5; this,
