@@ -1,10 +1,21 @@
+From: Georges Khaznadar <georgesk@debian.org>
+Date: Wed, 11 Oct 2023 11:43:22 +0200
+Subject: crontab_5_manpage
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
 Fixed the phrasing of the manual page, tanks to Reuben Thomas, and
 included 積丹尼 Dan Jacobson's nice example into crontab.5
-Index: cron/crontab.5
-===================================================================
---- cron.orig/crontab.5
-+++ cron/crontab.5
-@@ -33,20 +33,15 @@ their own crontabs, eliminating the need
+---
+ crontab.5 | 114 ++++++++++++++++++++------------------------------------------
+ 1 file changed, 36 insertions(+), 78 deletions(-)
+
+diff --git a/crontab.5 b/crontab.5
+index 260fee9..a49d89f 100644
+--- a/crontab.5
++++ b/crontab.5
+@@ -33,20 +33,15 @@ their own crontabs, eliminating the need for explicitly running
  .IR su (1)
  as part of a cron command.
  .PP
@@ -31,7 +42,7 @@ Index: cron/crontab.5
  .PP
  where the spaces around the equal-sign (=) are optional, and any subsequent
  non-leading spaces in
-@@ -91,53 +86,21 @@ Several environment variables are set up
+@@ -91,53 +86,21 @@ Several environment variables are set up automatically by the
  .IR cron (8)
  daemon.
  SHELL is set to /bin/sh, and LOGNAME and HOME are set from the /etc/passwd
@@ -133,7 +144,7 @@ Index: cron/crontab.5
  field to specify command execution every other hour (the alternative
  in the V7 standard is ``0,2,4,6,8,10,12,14,16,18,20,22'').  Steps are
  also permitted after an asterisk, so if you want to say ``every two
-@@ -201,16 +164,15 @@ The ``sixth'' field (the rest of the lin
+@@ -201,16 +164,15 @@ The ``sixth'' field (the rest of the line) specifies the command to be
  run.
  The entire command portion of the line, up to a newline or %
  character, will be executed by /bin/sh or by the shell
@@ -154,7 +165,7 @@ Index: cron/crontab.5
  .I either
  field matches the current time.  For example,
  .br
-@@ -252,19 +214,16 @@ or other facilities, were startup.  This
+@@ -252,19 +214,16 @@ or other facilities, were startup.  This is due to the boot order
  sequence of the machine.
  
  .SH EXAMPLE CRON FILE
@@ -195,7 +206,7 @@ Index: cron/crontab.5
  .PP
  Environment variables can be set in the crontab.  In BSD or AT&T, the
  environment handed to child processes is basically the one from /etc/rc.
-@@ -421,5 +379,5 @@ A warning will be written to syslog.
+@@ -420,5 +378,5 @@ A warning will be written to syslog.
  Paul Vixie <paul@vix.com> is the author of
  .I cron
  and original creator of this manual page.  This page has also been modified for

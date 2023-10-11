@@ -1,8 +1,16 @@
+From: Georges Khaznadar <georgesk@debian.org>
+Date: Wed, 11 Oct 2023 11:43:23 +0200
+Subject: Usr-bin-sbin
+
 Modernize paths, to coply with Debian Merged Usr
-Index: cron/crontab.5
-===================================================================
---- cron.orig/crontab.5
-+++ cron/crontab.5
+---
+ crontab.5 | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/crontab.5 b/crontab.5
+index a49d89f..15f9fef 100644
+--- a/crontab.5
++++ b/crontab.5
 @@ -65,7 +65,7 @@ tilde(~) expansion, thus lines like
  .in +4n
  .nf
@@ -21,7 +29,7 @@ Index: cron/crontab.5
  line of the crontab's owner.
  HOME and SHELL may be overridden by settings in the crontab; LOGNAME may not.
  .PP
-@@ -98,8 +98,8 @@ will look at MAILTO if it has any reason
+@@ -98,8 +98,8 @@ will look at MAILTO if it has any reason to send mail as a result of running
  commands in ``this'' crontab.  If MAILTO is defined (and non-empty), mail is
  sent to the user so named.  If MAILTO is defined but empty (MAILTO=""), no
  mail will be sent.  Otherwise mail is sent to the owner of the crontab.  This

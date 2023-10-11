@@ -6,6 +6,9 @@ cron (3.0pl1-176) UNRELEASED; urgency=medium
     cron.
   * documented the -x switch in cron.8
   * declared myself as maintainer
+  * made a roud trip with `gbp pq import/export`, which modifies the
+    debian patches (adding some information, like for example a summary
+    for every modified file)
 
  -- Georges Khaznadar <georgesk@debian.org>  Tue, 10 Oct 2023 19:45:44 +0200
 
