@@ -5,6 +5,7 @@ cron (3.0pl1-176) UNRELEASED; urgency=medium
     calling cron); enabled the -N switch when DEBUGGING is enabled for
     cron.
   * documented the -x switch in cron.8
+  * declared myself as maintainer
 
  -- Georges Khaznadar <georgesk@debian.org>  Tue, 10 Oct 2023 19:45:44 +0200
 
