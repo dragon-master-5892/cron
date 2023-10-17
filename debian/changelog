@@ -12,6 +12,7 @@ cron (3.0pl1-176) UNRELEASED; urgency=medium
   * modified the patch features/Coloring_the_ouput_of_crontab_l.patch
     in order to touch the background color when the foregroud color is
     changed, and keep an acceptable contrast. Closes: #1053288
+  * added SyslogFacility=cron in the file cron.service
 
  -- Georges Khaznadar <georgesk@debian.org>  Tue, 10 Oct 2023 19:45:44 +0200
 
