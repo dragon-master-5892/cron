@@ -10,11 +10,11 @@ Applied with a few adjustments Stéphane Blondon's patch, which closes #813614
  crontab.c | 12 ++++++++++++
  1 file changed, 12 insertions(+)
 
-diff --git a/crontab.c b/crontab.c
-index e403e34..64cc43f 100644
---- a/crontab.c
-+++ b/crontab.c
-@@ -33,6 +33,7 @@ static char rcsid[] = "$Id: crontab.c,v 2.13 1994/01/17 03:20:37 vixie Exp $";
+Index: cron/crontab.c
+===================================================================
+--- cron.orig/crontab.c
++++ cron/crontab.c
+@@ -33,6 +33,7 @@ static char rcsid[] = "$Id: crontab.c,v
  #include <fcntl.h>
  #include <libgen.h>
  #include <signal.h>
@@ -22,11 +22,11 @@ index e403e34..64cc43f 100644
  #include <sys/file.h>
  #include <sys/stat.h>
  #ifdef USE_UTIMES
-@@ -45,6 +46,8 @@ static char rcsid[] = "$Id: crontab.c,v 2.13 1994/01/17 03:20:37 vixie Exp $";
+@@ -45,6 +46,8 @@ static char rcsid[] = "$Id: crontab.c,v
  # include <locale.h>
  #endif
  
-+#define COMMENT_COLOR  "\x1B[34m"
++#define COMMENT_COLOR  "\x1B[34;103m"
 +#define RESET_COLOR "\x1B[0m"
  
  enum opt_t	{ opt_unknown, opt_list, opt_delete, opt_edit, opt_replace, opt_help };
