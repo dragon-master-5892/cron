@@ -29,8 +29,8 @@ EOF
 
 echo "====== launch 'cron -N' in order to check it now =========="
 cron -N
-echo "================== sleep 2 seconds ========================"
-sleep 2
+echo "================== sleep 4 seconds ========================"
+sleep 4
 echo "========== check e-mails got by user dummy ================"
 echo "type *" | (su - dummy -c mail || echo "something went wrong while launching 'mail' with dummy user, retcode = $?") > e-mails
 

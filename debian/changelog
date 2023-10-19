@@ -1,3 +1,18 @@
+cron (3.0pl1-177) unstable; urgency=medium
+
+  * Included Alexander Schwinn's PR: this is about checking steps in crontabs,
+    to prevent insane divisions, like dividing one hour in more than 60 steps
+    for example
+  * added a new test 'step_size_out_of_bound' to check the previous change
+  * modified the fake editor debian/tests/cronfiller.py so it can take in
+    account an environment variable LINES to append some lines to a
+    crontab file.
+  * made a longer sleep (now 4 seconds) in the test
+    'check-messages-sent-by-cron' to prevent random failures due to a
+    heavily loaded host
+
+ -- Georges Khaznadar <georgesk@debian.org>  Thu, 19 Oct 2023 18:41:20 +0200
+
 cron (3.0pl1-176) unstable; urgency=medium
 
   * added the switch -n in the synopsis line of cron.8
