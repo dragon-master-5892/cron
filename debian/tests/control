@@ -1,6 +1,7 @@
 Tests: check-significant-header,
  sanity-checks,
  check-messages-sent-by-cron,
- check-listings-protection
+ check-listings-protection,
+ step_size_out_of_bound,
 Depends: apt, binutils, exim4, mailutils, rsyslog, bsdextrautils, expect, @
 Restrictions: needs-root, needs-internet, breaks-testbed
