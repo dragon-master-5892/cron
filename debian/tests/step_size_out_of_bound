@@ -19,6 +19,6 @@ warning=$(su dummy -c "(export LINES=' * */25 * * * echo hello'; EDITOR=$(pwd)/d
 echo "====== check that */25 is disallowed in crontabs =========="
 expected="Warning: Step size 60 higher than possible maximum of 23\n"
 [ "$(echo $warning | grep Warning)" = "expected" ] || \
-    (echo "The expected warning about out-of-bound steps was not issued" >&2; \
-     echo "variable warning = $warning")
+    (echo "variable warning = $warning"; \
+     echo "The expected warning about out-of-bound steps was not issued" >&2)
 
