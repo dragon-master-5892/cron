@@ -14,9 +14,9 @@ getent passwd dummy || adduser --disabled-password --gecos "" dummy
 echo "========= make user 'dummy' fill his crontab =============="
 
 # stderr is redirected towards stdout so the variable warning can catch it
-warning=$(su dummy -c "(export LINES=' * */25 * * * echo hello'; EDITOR=$(pwd)/debian/tests/cronfiller.py crontab -e)" 2>&1)
+warning=$(su dummy -c "(export LINES=' * */25 * * * echo hello'; EDITOR=$(pwd)/debian/tests/cronfiller.py crontab -e)" 2>&1 | grep Warning)
 
 echo "====== check that */25 is disallowed in crontabs =========="
-[ $warning = "Warning: Step size 60 higher than possible maximum of 23" ] || \
-echo "The expected warning about out-of-bound steps was not issued" > 2
+[ "$warning" = "Warning: Step size 60 higher than possible maximum of 23" ] || \
+echo "The expected warning about out-of-bound steps was not issued" >&2
 
