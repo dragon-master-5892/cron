@@ -2,6 +2,9 @@ cron (3.0pl1-178) unstable; urgency=medium
 
   * checked that debian/crontab.main keeps /bin and /sbin in the PATH.
     Closes: #1051138
+  * modified crontab.c, so `crontab -l` emits a COLOR_RESET escape sequence
+    to a tty unconditionaly at the end of the lines, to prevent prompt
+    corruption later. Closes: #1054327
 
  -- Georges Khaznadar <georgesk@debian.org>  Wed, 01 Nov 2023 17:56:35 +0100
 
