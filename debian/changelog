@@ -1,3 +1,10 @@
+cron (3.0pl1-178) unstable; urgency=medium
+
+  * checked that debian/crontab.main keeps /bin and /sbin in the PATH.
+    Closes: #1051138
+
+ -- Georges Khaznadar <georgesk@debian.org>  Wed, 01 Nov 2023 17:56:35 +0100
+
 cron (3.0pl1-177) unstable; urgency=medium
 
   * Included Alexander Schwinn's PR: this is about checking steps in crontabs,
