@@ -39,7 +39,7 @@ Index: cron/crontab.c
  	int	x;
  	char	*ctnh;
  
-@@ -366,7 +370,15 @@ list_cmd() {
+@@ -366,8 +370,21 @@ list_cmd() {
  	  case '\r':
  	    putchar('\\'); putchar('r'); break;
  	  default:
@@ -53,5 +53,28 @@ Index: cron/crontab.c
  	    putchar(ch);
 +	    new_line = ch == '\n';
  	  }
++	/* print RESET_COLOR unconditionally at the end */
++	/* to prevent prompt corruption.                */
++	if(isatty(STDOUT)){
++	  printf(RESET_COLOR);
++	}
  	fclose(f);
  }
+ 
+Index: cron/crontab.1
+===================================================================
+--- cron.orig/crontab.1
++++ cron/crontab.1
+@@ -97,8 +97,10 @@ this syntax is correct, but nothing is w
+ .PP
+ The
+ .I \-l
+-option causes the current crontab to be displayed on standard output.  See
+-the note under
++option causes the current crontab to be displayed on standard output.
++When the output is a tty, comment lines are colored to distinguish them
++from action lines.
++See the note under
+ .B DEBIAN SPECIFIC
+ below.
+ .PP
