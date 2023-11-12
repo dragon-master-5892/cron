@@ -39,16 +39,17 @@ Index: cron/crontab.c
  	int	x;
  	char	*ctnh;
  
-@@ -366,8 +370,21 @@ list_cmd() {
+@@ -366,8 +370,22 @@ list_cmd() {
  	  case '\r':
  	    putchar('\\'); putchar('r'); break;
  	  default:
 +	    if(new_line && isatty(STDOUT)){
 +	      if(ch == '#'){
 +                printf(COMMENT_COLOR);
-+	      } else {
-+                printf(RESET_COLOR);
 +	      }
++	    }
++	    if (ch == '\n' && isatty(STDOUT)){
++	      printf(RESET_COLOR);
 +	    }
  	    putchar(ch);
 +	    new_line = ch == '\n';

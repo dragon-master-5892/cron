@@ -1,3 +1,10 @@
+cron (3.0pl1-179) unstable; urgency=medium
+
+  * improved crontab.c: it now emits a COLOR_RESET escape sequence before
+    sending '\n' to ttys. Closes: #1055197
+
+ -- Georges Khaznadar <georgesk@debian.org>  Sun, 12 Nov 2023 20:11:18 +0100
+
 cron (3.0pl1-178) unstable; urgency=medium
 
   * checked that debian/crontab.main keeps /bin and /sbin in the PATH.
