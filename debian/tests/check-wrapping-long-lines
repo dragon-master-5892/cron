@@ -20,10 +20,11 @@ echo "===== group 'plugdev' for user dummy, with group.conf ====="
 grep -q dummy /etc/security/group.conf || echo "*;*;dummy;Al0000-2400;plugdev" >> /etc/security/group.conf
 
 echo "======== create a crontab for user dummy =================="
+cp $(pwd)/debian/tests/cron-qp.in /tmp/
 crontab -u dummy - <<EOF
 MAILTO=dummy@mylocalhost
 MAILFROM=dummy@mylocalhost
-* * * * * cat cron-qp.in
+* * * * * cat /tmp/cron-qp.in
 EOF
 
 echo "====== launch 'cron -N' in order to check it now =========="
@@ -48,7 +49,7 @@ frame "OK, this is great: MAILFROM and MAILTO variables are honored"
 frame "the goal of the next test is to check whether e-mails do contain" \
       "QP-encoded wrapped long lines as expected."
 
-grep -q "$(cat cron-qp.out)" e-mails || echo "contents of cron-qp.out were expected but not found" >&2
+grep -q "$(cat $(pwd)/debian/tests/cron-qp.out)" e-mails || echo "contents of cron-qp.out were expected but not found" >&2
 
 frame "OK, this is great: long lines were wrapped."
 
