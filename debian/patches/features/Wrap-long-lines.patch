@@ -1,3 +1,25 @@
+From: Georges Khaznadar <georgesk@debian.org>
+Date: Wed, 22 Nov 2023 17:10:27 +0100
+Subject: Wrap long lines
+
+To avoid loosing cronjob mails with a "line too long" error
+(exim4, for example) cron will wrap very long lines. The default encoding is
+set to QUOTED-PRINTABLE
+
+A new test is provoded for autopkgtests
+
+Contributed by Harald Dunkel <harald.dunkel@aixigo.de>
+
+Bug-Debian: https://bugs.debian.org/777584
+Forwarded: no
+Last-Update: 2023-11-22
+---
+ debian/patches/features/Wrap-long-lines.patch | 112 +++++++++++++++++
+ debian/patches/series                         |   1 +
+ debian/tests/check-wrapping-long-lines        |  56 +++++++++
+ debian/tests/control                          |   1 +
+ debian/tests/cron-qp.in                       |  29 +++++
+ debian/tests/cron-qp.out                      | 172 ++++++++++++++++++++++++++
 Index: cron/config.h
 ===================================================================
 --- cron.orig/config.h
