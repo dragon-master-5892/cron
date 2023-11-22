@@ -3,6 +3,7 @@ cron (3.0pl1-180) unstable; urgency=medium
   * implemented a new feature: when a command outputs very long lines,
     the message reporting them has wrapped lines. Closes: #777584
     + added a new test for autopkgtests.
+  * renamed a test file to please lintian, which issued a warning
 
  -- Georges Khaznadar <georgesk@debian.org>  Wed, 22 Nov 2023 17:10:27 +0100
 
