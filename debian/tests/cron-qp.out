@@ -59,9 +59,7 @@ r than 998 characters violate SMTP limits. To test this, these are some v=
 ery long lines which originally prompted this change. Lines longer than 9=
 98 characters violate SMTP limits. To test this, these are some very long=
  lines which originally prompted this change. Lines longer than 998 chara=
-cters violate SMTP limits. To test this, these are some very long lines w=
-hich originally prompted this change. Lines longer than 998 characters vi=
-olate SMTP limits.
+cters violate SMTP limits.
 Finally, some very long lines which originally prompted this change. Line=
 s longer than 998 characters violate SMTP limits. To test this, these are=
  some very long lines which originally prompted this change. Lines longer=
@@ -86,9 +84,7 @@ r than 998 characters violate SMTP limits. To test this, these are some v=
 ery long lines which originally prompted this change. Lines longer than 9=
 98 characters violate SMTP limits. To test this, these are some very long=
  lines which originally prompted this change. Lines longer than 998 chara=
-cters violate SMTP limits. To test this, these are some very long lines w=
-hich originally prompted this change. Lines longer than 998 characters vi=
-olate SMTP limits.
+cters violate SMTP limits.
 Finally, some very long lines which originally prompted this change. Line=
 s longer than 998 characters violate SMTP limits. To test this, these are=
  some very long lines which originally prompted this change. Lines longer=
@@ -113,9 +109,7 @@ r than 998 characters violate SMTP limits. To test this, these are some v=
 ery long lines which originally prompted this change. Lines longer than 9=
 98 characters violate SMTP limits. To test this, these are some very long=
  lines which originally prompted this change. Lines longer than 998 chara=
-cters violate SMTP limits. To test this, these are some very long lines w=
-hich originally prompted this change. Lines longer than 998 characters vi=
-olate SMTP limits.
+cters violate SMTP limits.
 Finally, some very long lines which originally prompted this change. Line=
 s longer than 998 characters violate SMTP limits. To test this, these are=
  some very long lines which originally prompted this change. Lines longer=
@@ -140,33 +134,16 @@ r than 998 characters violate SMTP limits. To test this, these are some v=
 ery long lines which originally prompted this change. Lines longer than 9=
 98 characters violate SMTP limits. To test this, these are some very long=
  lines which originally prompted this change. Lines longer than 998 chara=
-cters violate SMTP limits. To test this, these are some very long lines w=
-hich originally prompted this change. Lines longer than 998 characters vi=
-olate SMTP limits.
-Finally, some very long lines which originally prompted this change. Line=
-s longer than 998 characters violate SMTP limits. To test this, these are=
- some very long lines which originally prompted this change. Lines longer=
- than 998 characters violate SMTP limits. To test this, these are some ve=
-ry long lines which originally prompted this change. Lines longer than 99=
-8 characters violate SMTP limits. To test this, these are some very long =
-lines which originally prompted this change. Lines longer than 998 charac=
-ters violate SMTP limits. To test this, these are some very long lines wh=
-ich originally prompted this change. Lines longer than 998 characters vio=
-late SMTP limits. To test this, these are some very long lines which orig=
-inally prompted this change. Lines longer than 998 characters violate SMT=
-P limits. To test this, these are some very long lines which originally p=
-rompted this change. Lines longer than 998 characters violate SMTP limits=
-. To test this, these are some very long lines which originally prompted =
-this change. Lines longer than 998 characters violate SMTP limits. To tes=
-t this, these are some very long lines which originally prompted this cha=
-nge. Lines longer than 998 characters violate SMTP limits. To test this, =
-these are some very long lines which originally prompted this change. Lin=
-es longer than 998 characters violate SMTP limits. To test this, these ar=
-e some very long lines which originally prompted this change. Lines longe=
-r than 998 characters violate SMTP limits. To test this, these are some v=
-ery long lines which originally prompted this change. Lines longer than 9=
-98 characters violate SMTP limits. To test this, these are some very long=
- lines which originally prompted this change. Lines longer than 998 chara=
-cters violate SMTP limits. To test this, these are some very long lines w=
-hich originally prompted this change. Lines longer than 998 characters vi=
-olate SMTP limits.
+cters violate SMTP limits.
+
+Special case:
+
+Space or tab at end of line and simultaneously also at the end of an inte=
+rnal read buffer (4096 bytes).
+We could append a soft line break if the next buffer starts with a newlin=
+e or it was the last buffer.
+Alternatively, and a bit easier, we can just encode this character.
+
+Tab at end of buffer: =09
+
+Space at end of file (no line break afterwards):=20

@@ -20,6 +20,7 @@ Last-Update: 2023-11-22
  debian/tests/control                          |   1 +
  debian/tests/cron-qp.in                       |  29 +++++
  debian/tests/cron-qp.out                      | 172 ++++++++++++++++++++++++++
+
 Index: cron/config.h
 ===================================================================
 --- cron.orig/config.h
@@ -78,7 +79,7 @@ Index: cron/do_command.c
  
  	for (env = e->envp;  *env;  env++)
  		fprintf(mail, "X-Cron-Env: <%s>\n",
-@@ -606,12 +608,52 @@ child_process(e, u)
+@@ -606,12 +608,53 @@ child_process(e, u)
  
  	char buf[4096];
  	int ret, remain;
@@ -112,8 +113,9 @@ Index: cron/do_command.c
 +					}
 +					*out++ = *in;
 +					qp_line_length = 0;
-+				} else if (*in == ' ' || *in == '\t'
-+					|| (*in >= 33 && *in <= 126 && *in != '=')) {
++				} else if ((*in >= 33 && *in <= 126 && *in != '=')
++					|| ((*in == ' ' || *in == '\t')
++						&& in + 1 < buf + ret)) {
 +					*out++ = *in;
 +					qp_line_length++;
 +				} else {
