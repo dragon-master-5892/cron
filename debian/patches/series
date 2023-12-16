@@ -80,3 +80,4 @@ features/Coloring_the_ouput_of_crontab_l.patch
 features/Enabling_debug_by_default.patch
 fixes/Step-size_out_of_bound_handling.patch
 features/Wrap-long-lines.patch
+docs/using_eval.patch
