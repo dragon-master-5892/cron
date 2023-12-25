@@ -1,3 +1,10 @@
+cron (3.0pl1-182) unstable; urgency=medium
+
+  * patched crontab.5 to document the possible use of leading zeroes,
+    in order to line up columns. Closes: #946382
+
+ -- Georges Khaznadar <georgesk@debian.org>  Mon, 25 Dec 2023 19:13:06 +0100
+
 cron (3.0pl1-181) unstable; urgency=medium
 
   * patched crontab.5 in order to give useful information about using eval

@@ -1,7 +1,10 @@
 This patch modifies crontab.5 in order to give useful
-information about using eval command, which makes easier to
-express environment assignments inside commands to call with
-cron.
+information about:
+- using eval command, which makes easier to express 
+  environment assignments inside commands to call with
+  cron.
+- using leading zeroes instead of spaces to line up 
+  columns
 
 Index: cron/crontab.5
 ===================================================================
@@ -30,7 +33,25 @@ Index: cron/crontab.5
  .PP
  Several environment variables are set up automatically by the
  .IR cron (8)
-@@ -367,6 +370,17 @@ the following wrapper code:
+@@ -290,6 +293,17 @@ Note that all the system-wide tasks will
+ the case of systems that are not powered on during that period of time, only
+ the hourly tasks will be executed unless the defaults above are changed.
+ 
++.SH YET ANOTHER EXAMPLE
++
++In that example one can see that numbers can be prepended some 0, in order
++to line up columns.
++
++.nf
++17  * * * *  root  cd / && run-parts --report /etc/cron.hourly
++25 16 * * *  root  test -x /usr/sbin/anacron || ( cd / && run-parts --report /etc/cron.daily )
++47 06 * * 7  root  test -x /usr/sbin/anacron || ( cd / && run-parts --report /etc/cron.weekly )
++52 06 1 * *  root  test -x /usr/sbin/anacron || ( cd / && run-parts --report /etc/cron.monthly )
++.fi
+ 
+ .SH SEE ALSO
+ cron(8), crontab(1)
+@@ -367,6 +381,17 @@ the following wrapper code:
  0 4 * * Sat   [ "$(date +\e%e)" = "$(LANG=C ncal | sed \-n 's/^Sa .* \e([0\-9]\e+\e) *$/\e1/p')" ] && echo "Last Saturday" && program_to_run
  .fi
  
