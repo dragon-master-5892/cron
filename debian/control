@@ -26,7 +26,8 @@ Depends:
     sensible-utils,
     libpam-runtime
 Recommends:
-    default-mta | mail-transport-agent
+    default-mta | mail-transport-agent,
+    supercat
 Suggests:
     anacron,
     logrotate,

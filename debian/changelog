@@ -1,3 +1,13 @@
+cron (3.0pl1-183) unstable; urgency=medium
+
+  * deleted the patch features/Coloring_the_ouput_of_crontab_l.patch,
+    enhanced the patch docs/more_examples_for_crontab.patch, added
+    the file spcrc-crontab and recommended the package supercat, to
+    give an opportunity to colorize the output of `crontab -l`, while
+    keeping this output accessible. Closes: #1059828
+
+ -- Georges Khaznadar <georgesk@debian.org>  Thu, 18 Jan 2024 09:51:30 +0100
+
 cron (3.0pl1-182) unstable; urgency=medium
 
   * patched crontab.5 to document the possible use of leading zeroes,
