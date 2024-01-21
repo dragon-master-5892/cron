@@ -120,7 +120,7 @@ Index: cron/crontab.1
 ===================================================================
 --- cron.orig/crontab.1
 +++ cron/crontab.1
-@@ -139,8 +139,22 @@ original behaviour by setting the enviro
+@@ -139,8 +139,31 @@ original behaviour by setting the enviro
  to 'N', which will cause the
  .I crontab \-l
  command to emit the extraneous header.
@@ -137,6 +137,15 @@ Index: cron/crontab.1
 +The highlighting scheme can be modified by using customised versions of
 +files
 +.I /etc/supercat/spcrc-crontab*
++.PP
++One can also colourise this text with the program
++.I batcat
++provided by the package
++.I bat
++, here is an example:
++.nf
++.I crontab \-l | batcat --language Crontab
++.fi
 +
  .SH "SEE ALSO"
 -crontab(5), cron(8)

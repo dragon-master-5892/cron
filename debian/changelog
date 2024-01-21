@@ -1,3 +1,10 @@
+cron (3.0pl1-185) unstable; urgency=medium
+
+  * added bat as Suggests: and modified the manpage crontab.1 to
+    provide an example of colorization using the command batcat
+
+ -- Georges Khaznadar <georgesk@debian.org>  Sun, 21 Jan 2024 20:13:00 +0100
+
 cron (3.0pl1-184) unstable; urgency=medium
 
   * created a new file /etc/supercat/spcrc-crontab-light for light
