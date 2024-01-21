@@ -27,11 +27,11 @@ Depends:
     libpam-runtime
 Recommends:
     default-mta | mail-transport-agent,
-    supercat
 Suggests:
     anacron,
     logrotate,
-    checksecurity
+    checksecurity,
+    supercat,
 Conflicts:
     systemd-cron,
     bcron,

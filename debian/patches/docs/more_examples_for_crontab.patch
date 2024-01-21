@@ -73,6 +73,81 @@ Index: cron/spcrc-crontab
 ===================================================================
 --- /dev/null
 +++ cron/spcrc-crontab
+@@ -0,0 +1,42 @@
++# ============ this file is to colorize crontabs ==========
++#        1         2         3         4         5
++#2345678901234567890123456789012345678901234567890123456789
++# HTML COLOR         COL A N T STRING or REGULAR EXPRESSION
++#################### ### # # # ############################
++#Where:
++#  HTML COLOR - Standard HTML Color name for HTML output
++#  COL        - Console color name from the list
++#                 red, yel, cya, grn, mag, blk, whi, blu
++#  A          - Attribute from the list
++#                 ' ' : normal
++#                 'b' : bold
++#                 'u' : underline
++#                 'r' : reverse video
++#                 'k' : blink
++#  N          - number of matches
++#                 ' ' : all
++#                 '0' : all
++#                 '1' - '9' : number of matches
++#  T          - type of matching to perform
++#                 'c' : characters
++#                 's' : string
++#                 'r' : regex - case   sensitive
++#                 'R' : regex - case insensitive
++#                 't' : regex with Unix time conversion
++#                 ' ' : default ('r' regex)
++#        1         2         3         4         5
++#2345678901234567890123456789012345678901234567890123456789
++# HTML COLOR         COL A N T STRING or REGULAR EXPRESSION
++#################### ### # # # ############################
++#                                        dom is blue + bold
++Blue                 blu b 5   \s+(\S+)
++#                                     month is green + bold
++Green                grn b 4   \s+(\S+)
++#                              dow is green + reverse video
++Green                grn r 3   \s+(\S+)
++#                                        hour is red + bold
++Red                  red b 2   \s+(\S+)
++#                             minute is red + reverse video
++Red                  red r 1   \s*(\S+)
++#                                      comments are magenta
++Magenta              mag       (^#.*)
+Index: cron/crontab.1
+===================================================================
+--- cron.orig/crontab.1
++++ cron/crontab.1
+@@ -139,8 +139,22 @@ original behaviour by setting the enviro
+ to 'N', which will cause the
+ .I crontab \-l
+ command to emit the extraneous header.
++.SH HIGHLIGHTING THE OUTPUT of crontab \-l
++The command
++.I crontab \-l
++outputs plain text. When a tty can support ANSI sequences to colourise
++this text, one can highlight the output, by calling:
++.I crontab \-l | spc -t crontab
++when the tty background is dark, or
++.I crontab \-l | spc -t crontab-light
++when this background is light.
++.PP
++The highlighting scheme can be modified by using customised versions of
++files
++.I /etc/supercat/spcrc-crontab*
++
+ .SH "SEE ALSO"
+-crontab(5), cron(8)
++crontab(5), cron(8), spc(1)
+ .SH FILES
+ .nf
+ /etc/cron.allow
+Index: cron/spcrc-crontab-light
+===================================================================
+--- /dev/null
++++ cron/spcrc-crontab-light
 @@ -0,0 +1,44 @@
 +# ============ this file is to colorize crontabs ==========
 +#        1         2         3         4         5
@@ -118,28 +193,3 @@ Index: cron/spcrc-crontab
 +Red                  red r 1   \s*(\S+)
 +#                                      comments are magenta
 +Magenta              mag       (^#.*)
-Index: cron/crontab.1
-===================================================================
---- cron.orig/crontab.1
-+++ cron/crontab.1
-@@ -139,8 +139,19 @@ original behaviour by setting the enviro
- to 'N', which will cause the
- .I crontab \-l
- command to emit the extraneous header.
-+.SH HIGHLIGHTING THE OUTPUT of crontab \-l
-+The command
-+.I crontab \-l
-+outputs plain text. When a tty can support ANSI sequences to colourise
-+this text, one can highlight the output, by calling:
-+.I crontab \-l | spc -t crontab
-+.PP
-+The highlighting scheme can be modified by using customised versions of
-+the file
-+.I /etc/supercat/spcrc-crontab
-+
- .SH "SEE ALSO"
--crontab(5), cron(8)
-+crontab(5), cron(8), spc(1)
- .SH FILES
- .nf
- /etc/cron.allow

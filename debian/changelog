@@ -1,3 +1,12 @@
+cron (3.0pl1-184) unstable; urgency=medium
+
+  * created a new file /etc/supercat/spcrc-crontab-light for light
+    backgrounds, and modified /etc/supercat/spcrc-crontab for dark
+    backgrounds. Closes: #1061164
+  * demoted supercat from Recommends: to Suggests:. Closes: #1061196
+
+ -- Georges Khaznadar <georgesk@debian.org>  Sun, 21 Jan 2024 12:10:45 +0100
+
 cron (3.0pl1-183) unstable; urgency=medium
 
   * deleted the patch features/Coloring_the_ouput_of_crontab_l.patch,
