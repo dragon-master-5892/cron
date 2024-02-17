@@ -6,9 +6,9 @@ To avoid loosing cronjob mails with a "line too long" error
 (exim4, for example) cron will wrap very long lines. The default encoding is
 set to QUOTED-PRINTABLE
 
-A new test is provoded for autopkgtests
+A new test is provided for autopkgtests
 
-Contributed by Harald Dunkel <harald.dunkel@aixigo.de>
+Contributed by Frank Heckenbach <f.heckenbach@fh-soft.de>
 
 Bug-Debian: https://bugs.debian.org/777584
 Forwarded: no

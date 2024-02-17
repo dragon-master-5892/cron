@@ -1,3 +1,11 @@
+cron (3.0pl1-186) UNRELEASED; urgency=medium
+
+  * modified the attribution of patch Wrap-long-lines.patch, it was
+    authored by Frank Heckenbach <f.heckenbach@fh-soft.de>, while
+    Harald Dunkel reported the bug fixed by Frank Heckenbach's patch
+
+ -- Georges Khaznadar <georgesk@debian.org>  Sat, 17 Feb 2024 14:00:31 +0100
+
 cron (3.0pl1-185) unstable; urgency=medium
 
   * added bat as Suggests: and modified the manpage crontab.1 to
