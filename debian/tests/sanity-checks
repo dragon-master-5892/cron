@@ -35,8 +35,8 @@ frame "This other test is to check that the command crontab will send a " \
       "significant warning to the user when declarations of MAILTO or " \
       "MAILFROM are not safe, like in the example documented in bug #1049964)"
 
-reply=$(echo "MAILTO=a@example.com, b@example.com" | crontab -n -)
-if echo $reply | grep -f "WARNING: this declaration is invalid"; then
+reply=$(echo "MAILTO=a@example.com, b@example.com" | crontab -n - 2>&1)
+if echo $reply | grep -q "WARNING: this declaration is invalid"; then
     echo "Fine, we got a warning about \"MAILTO=a@example.com, b@example.com\""
 else
     echo "The expected warning about an incorrect MAILTO value is missing"
