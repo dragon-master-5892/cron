@@ -5,9 +5,9 @@ set -e
 dir=$(pwd)/debian/tests
 . $dir/textutils.sh
 
-frame "This test is to check that installing cron (and cron-daemon-common)" \
-      "keep enventually a previous version of crontab without changes," \
-      "that the path to run-parts is OK (to prevent a regression as" \
+frame "This test is to check that installing cron (and cron-daemon-common) " \
+      "keep enventually a previous version of crontab without changes, " \
+      "that the path to run-parts is OK (to prevent a regression as " \
       "documented in bug #1049964)"
 
 echo "================= purge cron and cron-daemon-common ================="
@@ -28,3 +28,8 @@ echo "=== OK: cron-daemon-common did preserve older configuration files ==="
 
 which run-parts
 echo "=================== OK: the PATH includes run-parts =================="
+
+frame "This test is to check that the command crontab will send a " \
+      "significant warning to the user when declarations of MAITO or " \
+      "MAIFROM are not safe, like in the example documented in bug 1049964)"
+
