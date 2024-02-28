@@ -3,8 +3,11 @@ cron (3.0pl1-186) UNRELEASED; urgency=medium
   * modified the attribution of patch Wrap-long-lines.patch, it was
     authored by Frank Heckenbach <f.heckenbach@fh-soft.de>, while
     Harald Dunkel reported the bug fixed by Frank Heckenbach's patch
+  * reorganized the source about function safe_p, so it can be used
+    in the file crontab.c, and let emit a warning when variables
+    MAITO or MAILFROM are defined "unsafely". Closes: #1061155
 
- -- Georges Khaznadar <georgesk@debian.org>  Sat, 17 Feb 2024 14:00:31 +0100
+ -- Georges Khaznadar <georgesk@debian.org>  Wed, 28 Feb 2024 16:27:09 +0100
 
 cron (3.0pl1-185) unstable; urgency=medium
 
