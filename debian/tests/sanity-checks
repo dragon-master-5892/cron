@@ -33,7 +33,7 @@ echo "=================== OK: the PATH includes run-parts =================="
 
 frame "This other test is to check that the command crontab will send a " \
       "significant warning to the user when declarations of MAILTO or " \
-      "MAILFROM are not safe, like in the example documented in bug #1049964)"
+      "MAILFROM are not safe, like in the example documented in bug #1061155"
 
 reply=$(echo "MAILTO=a@example.com, b@example.com" | crontab -n - 2>&1)
 if echo $reply | grep -q "WARNING: this declaration is invalid"; then
