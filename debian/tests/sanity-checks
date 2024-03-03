@@ -36,12 +36,12 @@ frame "This other test is to check that the command crontab will send a " \
       "MAILFROM are not safe, like in the example documented in bug #1061155"
 
 reply=$(echo "MAILTO=a@example.com, b@example.com" | crontab -n - 2>&1)
-if echo $reply | grep -q "WARNING: this declaration is invalid"; then
-    echo "Fine, we got a warning about \"MAILTO=a@example.com, b@example.com\""
+if [ "$?" = 1 ] && echo $reply | grep -q "unsafe mail"; then
+    echo "Fine, we got an error about \"MAILTO=a@example.com, b@example.com\""
 else
-    echo "The expected warning about an incorrect MAILTO value is missing"
+    echo "The expected error about an incorrect MAILTO value is missing"
     false
 fi
 
-echo "===== OK: incorrect definition of MAILTO raises a warning ============="
+echo "===== OK: incorrect definition of MAILTO raises an error ============="
 
