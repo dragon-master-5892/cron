@@ -1,3 +1,11 @@
+cron (3.0pl1-187) unstable; urgency=medium
+
+  * fixed the bug number in debian/tests/sanity-checks
+  * using check_error() to report errors with MAILTO or MAILFROM
+  * added support for unquoted empty environment strings. Closes: #773602
+
+ -- Georges Khaznadar <georgesk@debian.org>  Thu, 29 Feb 2024 13:58:46 +0100
+
 cron (3.0pl1-186) unstable; urgency=medium
 
   * modified the attribution of patch Wrap-long-lines.patch, it was

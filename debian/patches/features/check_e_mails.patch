@@ -24,24 +24,24 @@ Index: cron/crontab.c
  #include <errno.h>
  #include <fcntl.h>
  #include <libgen.h>
-@@ -907,6 +909,17 @@ replace_cmd() {
+@@ -907,7 +909,16 @@ replace_cmd() {
  				free(e);
  			break;
  		case TRUE:
+-			break;
 +		        /* here MAILTO and MAILFROM are checked */
-+		        if (strncmp(envstr, "MAILTO=", 7) == 0){
-+			  if (! safe_p("", envstr + 7)){
-+			    printf("WARNING: this declaration is invalid: \"%s\"\nYou shoud edit the crontab again!\n", envstr);
-+			  }
-+			}
-+			if (strncmp(envstr, "MAILFROM=", 9) == 0){
-+			  if (! safe_p("", envstr + 9)){
-+			    printf("WARNING: this declaration is invalid: \"%s\"\nYou shoud edit the crontab again!\n", envstr);
-+			  }
-+			}
- 			break;
++		        if (
++			    strncmp(envstr, "MAILTO=", 7) == 0 ||
++			    strncmp(envstr, "MAILFROM=", 9) == 0
++			    ){
++			  if (! safe_p("", strstr(envstr,"=")+1)){
++                            check_error("unsafe mail");
++                          }
++                        }
++                        break;
  		}
  	}
+ 
 Index: cron/do_command.c
 ===================================================================
 --- cron.orig/do_command.c
