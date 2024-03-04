@@ -76,3 +76,14 @@ override_dh_install-indep:
 	install -m 644 debian/placeholder $(COMMON_ETC)/cron.weekly/.placeholder
 	install -m 644 debian/placeholder $(COMMON_ETC)/cron.monthly/.placeholder
 	install -m 644 debian/placeholder $(COMMON_ETC)/cron.yearly/.placeholder
+
+manpages:
+	for f in debian/crontab.1; do \
+	  xsltproc --nonet --param man.charmap.use.subset "0" \
+            --param make.year.ranges "1" --param make.single.year.ranges "1" \
+	    --output $$f \
+            /usr/share/xml/docbook/stylesheet/docbook-xsl/manpages/docbook.xsl \
+            $$f.xml; \
+	done
+
+.PHONY: manpages
