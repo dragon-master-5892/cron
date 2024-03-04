@@ -12,6 +12,7 @@ Copyright: 1988, 1990, 1993, 1994, Paul Vixie <paul@vix.com>
            1996-2005, Steve Greenland <stevegr@debian.org>
            2005-2014, Javier Fernández-Sanguino Peña <jfs@debian.org>
            2010-2016, Christian Kastner <ckk@debian.org>
+	   2022-2024, Georges Khaznadar <georgesk@debian.org>
            Numerous contributions via the Debian BTS copyright their respective authors
 License: Paul-Vixie's-license
 
@@ -22,6 +23,10 @@ Copyright: 1988, 1990, 1993, 1994 Paul Vixie <paul@vix.com>
            2010-2011, Christian Kastner <ckk@debian.org>
            2011, Red Hat, Inc.
 License: Paul-Vixie's-license and GPL-2+ and ISC
+
+Files: debian/tests/*
+Copyright: 2022-2024, Georges Khaznadar <georgesk@debian.org>
+License: GPL-2+
 
 Files: debian/examples/cron-stats.pl
 Copyright: 2006, Javier Fernández-Sanguino Peña <jfs@debian.org>
