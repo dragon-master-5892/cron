@@ -1,3 +1,9 @@
+cron (3.0pl1-188) unstable; urgency=medium
+
+  * trying to fix tests/sanity-checks
+
+ -- Georges Khaznadar <georgesk@debian.org>  Wed, 06 Mar 2024 14:42:47 +0100
+
 cron (3.0pl1-187) unstable; urgency=medium
 
   * fixed the bug number in debian/tests/sanity-checks
