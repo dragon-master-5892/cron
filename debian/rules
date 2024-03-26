@@ -78,7 +78,7 @@ override_dh_install-indep:
 	install -m 644 debian/placeholder $(COMMON_ETC)/cron.yearly/.placeholder
 
 manpages:
-	for f in debian/crontab.1 debian/crontab.5; do \
+	for f in debian/crontab.1 debian/crontab.5 debian/cron.8; do \
 	  xsltproc --nonet --param man.charmap.use.subset "0" \
             --param make.year.ranges "1" --param make.single.year.ranges "1" \
 	    --output $$f \

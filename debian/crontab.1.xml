@@ -135,7 +135,7 @@ man(1), man(7), http://www.tldp.org/HOWTO/Man-Page/
   </refmeta>
   <refnamediv>
     <refname>&dhpackage;</refname>
-    <refpurpose>- maintain crontab files for individual users (Vixie Cron)</refpurpose>
+    <refpurpose>maintain crontab files for individual users (Vixie Cron)</refpurpose>
   </refnamediv>
   <refsynopsisdiv>
     <cmdsynopsis>
