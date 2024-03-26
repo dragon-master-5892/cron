@@ -1,2 +1,7 @@
 *~
 .pc/
+
+debian/files
+debian/*.1
+debian/*.5
+debian/*.8
