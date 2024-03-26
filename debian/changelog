@@ -1,3 +1,11 @@
+cron (3.0pl1-189) unstable; urgency=medium
+
+  * rewritten the man pages in docbook XML format, so their typography
+    and layout can be mastered at a higher level: hacking groff sources
+    can be prone to error (Closes: #1065356)
+
+ -- Georges Khaznadar <georgesk@debian.org>  Tue, 26 Mar 2024 19:08:34 +0100
+
 cron (3.0pl1-188) unstable; urgency=medium
 
   * trying to fix tests/sanity-checks
