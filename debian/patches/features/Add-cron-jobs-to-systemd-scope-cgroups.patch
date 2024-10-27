@@ -1,0 +1,79 @@
+From: Georges Khaznadar <georgesk@debian.org>
+Date: Thu, 23 May 2024 14:01:21 +0200
+Subject: add cron jobs to systemd scope cgroups (fix #956953)
+
+---
+ cron.c       | 10 ++++++++++
+ cron.h       |  1 +
+ do_command.c | 18 ++++++++++++++++--
+ 3 files changed, 27 insertions(+), 2 deletions(-)
+
+Index: cron/cron.c
+===================================================================
+--- cron.orig/cron.c
++++ cron/cron.c
+@@ -32,6 +32,8 @@ static char rcsid[] = "$Id: cron.c,v 2.1
+ #include <libgen.h>
+ #include <strings.h>
+ 
++int usable_systemd;
++
+ static	void	usage __P((void)),
+ 		run_reboot_jobs __P((cron_db *)),
+ 		find_jobs __P((time_min, cron_db *, int, int)),
+@@ -142,6 +144,14 @@ main(argc, argv)
+ 
+ 	  acquire_daemonlock(0);
+ 	}
++
++	/* check whether one can use systemd */
++	struct stat buf;
++	usable_systemd = 0;
++	if (stat("/usr/bin/systemd-run", &buf) == 0 && buf.st_mode & S_IXUSR){
++	  usable_systemd = 1;
++	}
++
+ 	database.head = NULL;
+ 	database.tail = NULL;
+ 	database.sys_mtime = (time_t) 0;
+Index: cron/cron.h
+===================================================================
+--- cron.orig/cron.h
++++ cron/cron.h
+@@ -328,6 +328,7 @@ extern	char	*copyright[],
+ 		*DowNames[],
+ 		*ProgramName;
+ extern	int	lsbsysinit_mode;
++extern  int     usable_systemd; /* Boolean; True when one can use systemd */
+ extern	int	log_level;
+ extern	int	fqdn_in_subject;
+ extern  int     do_now;
+Index: cron/do_command.c
+===================================================================
+--- cron.orig/do_command.c
++++ cron/do_command.c
+@@ -361,8 +361,22 @@ child_process(e, u)
+ 				}
+ 			}
+ #endif
+-			execle(shell, shell, "-c", e->cmd, (char *)0, jobenv);
+-			fprintf(stderr, "%s: execle: %s\n", shell, strerror(errno));
++			if (!usable_systemd){
++			  execle(shell, shell, "-c", e->cmd, (char *)0, jobenv);
++			  fprintf(stderr, "%s: execle: %s\n", shell, strerror(errno));}
++			else {
++			  /* one can use systemd */
++			  /* let's add a systemd scope cgroup */
++			  char cmd_buf[512];
++			  char unit_buf[256];
++			  snprintf(unit_buf, 255, "cron job uid=%d: %s",
++				   e->uid, e->cmd);
++			  snprintf(cmd_buf, 511,
++				   "systemd-run --scope --user --unit=%s %s",
++				   unit_buf, e->cmd);
++			  execle(shell, shell, "-c", cmd_buf, (char *)0, jobenv);
++			  fprintf(stderr, "%s: execle: %s\n", shell, strerror(errno));
++			}
+ 			_exit(ERROR_EXIT);
+ 		}
+ 		break;

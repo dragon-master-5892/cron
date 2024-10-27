@@ -82,3 +82,4 @@ features/Wrap-long-lines.patch
 docs/more_examples_for_crontab.patch
 features/check_e_mails.patch
 features/accept_empty_var.patch
+features/Add-cron-jobs-to-systemd-scope-cgroups.patch

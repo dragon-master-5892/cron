@@ -1,3 +1,17 @@
+cron (3.0pl1-191) experimental; urgency=medium
+
+  * fixed e-mail errors due to inconsistent MAILFROM and MAILTO
+    addresses
+
+ -- Georges Khaznadar <georgesk@debian.org>  Sun, 27 Oct 2024 12:06:08 +0100
+
+cron (3.0pl1-190) UNRELEASED; urgency=medium
+
+  * used searchmode=plain to fix the watch file
+  * add cron jobs to systemd scope cgroups (Closes: #956953)
+
+ -- Georges Khaznadar <georgesk@debian.org>  Thu, 23 May 2024 14:13:04 +0200
+
 cron (3.0pl1-189) unstable; urgency=medium
 
   * rewritten the man pages in docbook XML format, so their typography

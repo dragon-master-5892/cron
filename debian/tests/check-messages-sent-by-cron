@@ -20,9 +20,11 @@ echo "===== group 'plugdev' for user dummy, with group.conf ====="
 grep -q dummy /etc/security/group.conf || echo "*;*;dummy;Al0000-2400;plugdev" >> /etc/security/group.conf
 
 echo "======== create a crontab for user dummy =================="
+mylocalhost=$(cat /etc/hostname)
+
 crontab -u dummy - <<EOF
-MAILTO=dummy@mylocalhost
-MAILFROM=dummy@mylocalhost
+MAILTO=dummy@$mylocalhost
+MAILFROM=dummy@$mylocalhost
 * * * * * ls -l / && false
 * * * * * id && false
 EOF
@@ -41,8 +43,8 @@ frame "the goal of the first test is to check whether environment variables" \
       "MAILFROM and MAILTO are correctly taken in account"
 
 echo "==========================================================="
-grep 'From: dummy@mylocalhost' e-mails || abort "test failed"
-grep 'To: dummy@mylocalhost' e-mails || abort "test failed"
+grep "From: dummy@$mylocalhost" e-mails || abort "test failed"
+grep "To: dummy@$mylocalhost" e-mails || abort "test failed"
 
 frame "OK, this is great: MAILFROM and MAILTO variables are honored"
 
