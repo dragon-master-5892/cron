@@ -25,8 +25,8 @@ mylocalhost=$(cat /etc/hostname)
 crontab -u dummy - <<EOF
 MAILTO=dummy@$mylocalhost
 MAILFROM=dummy@$mylocalhost
-* * * * * ls -l / && false
-* * * * * id && false
+* * * * * /usr/bin/ls -l / && /usr/bin/false
+* * * * * /usr/bin/id && /usr/bin/false
 EOF
 
 echo "====== launch 'cron -N' in order to check it now =========="
