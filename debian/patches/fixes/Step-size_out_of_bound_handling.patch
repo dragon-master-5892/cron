@@ -5,16 +5,15 @@ Subject: step-size out of bound handling
 This work comes from Alexander Schwinn <alexander.schwinn@gmx.de>, it is about
 checking steps in crontabs, to prevent insane divisions, like dividing
 one hour in more than 60 steps for example
-
 ---
  entry.c | 32 +++++++++++++++++++-------------
  1 file changed, 19 insertions(+), 13 deletions(-)
 
-Index: cron/entry.c
-===================================================================
---- cron.orig/entry.c
-+++ cron/entry.c
-@@ -430,20 +430,20 @@ get_range(bits, low, high, names, ch, fi
+diff --git a/entry.c b/entry.c
+index c3602ae..8c614b1 100644
+--- a/entry.c
++++ b/entry.c
+@@ -430,20 +430,20 @@ get_range(bits, low, high, names, ch, file)
  	 */
  
  	register int	i;
@@ -39,7 +38,7 @@ Index: cron/entry.c
  			return EOF;
  
  		if (ch != '-') {
-@@ -456,7 +456,7 @@ get_range(bits, low, high, names, ch, fi
+@@ -456,7 +456,7 @@ get_range(bits, low, high, names, ch, file)
  			if (ch == '/')
  				return EOF;
  
@@ -48,7 +47,7 @@ Index: cron/entry.c
  				return EOF;
  			return ch;
  		} else {
-@@ -468,7 +468,7 @@ get_range(bits, low, high, names, ch, fi
+@@ -468,7 +468,7 @@ get_range(bits, low, high, names, ch, file)
  
  			/* get the number following the dash
  			 */
@@ -57,7 +56,7 @@ Index: cron/entry.c
  			if (ch == EOF)
  				return EOF;
  		}
-@@ -488,13 +488,13 @@ get_range(bits, low, high, names, ch, fi
+@@ -488,13 +488,13 @@ get_range(bits, low, high, names, ch, file)
  		 * element id, it's a step size.  'low' is
  		 * sent as a 0 since there is no offset either.
  		 */
@@ -74,7 +73,7 @@ Index: cron/entry.c
  	}
  
  	/* Explicitly check for sane values. Certain combinations of ranges and
-@@ -505,15 +505,21 @@ get_range(bits, low, high, names, ch, fi
+@@ -505,15 +505,21 @@ get_range(bits, low, high, names, ch, file)
  	 * Code adapted from set_elements() where this error was probably intended
  	 * to be catched.
  	 */

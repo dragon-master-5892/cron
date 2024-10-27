@@ -1,3 +1,7 @@
+From: Georges Khaznadar <georgesk@debian.org>
+Date: Sun, 27 Oct 2024 16:53:53 +0100
+Subject: more_examples_for_crontab
+
 This patch modifies crontab.5 in order to give useful
 information about:
 - using eval command, which makes easier to express 
@@ -5,11 +9,56 @@ information about:
   cron.
 - using leading zeroes instead of spaces to line up 
   columns
+---
+ crontab.1           | 25 ++++++++++++++++++++++++-
+ crontab.5           | 31 ++++++++++++++++++++++++++++---
+ spcrc-crontab       | 42 ++++++++++++++++++++++++++++++++++++++++++
+ spcrc-crontab-light | 44 ++++++++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 138 insertions(+), 4 deletions(-)
+ create mode 100644 spcrc-crontab
+ create mode 100644 spcrc-crontab-light
 
-Index: cron/crontab.5
-===================================================================
---- cron.orig/crontab.5
-+++ cron/crontab.5
+diff --git a/crontab.1 b/crontab.1
+index 2c87bc9..9da1e16 100644
+--- a/crontab.1
++++ b/crontab.1
+@@ -139,8 +139,31 @@ original behaviour by setting the environment variable
+ to 'N', which will cause the
+ .I crontab \-l
+ command to emit the extraneous header.
++.SH HIGHLIGHTING THE OUTPUT of crontab \-l
++The command
++.I crontab \-l
++outputs plain text. When a tty can support ANSI sequences to colourise
++this text, one can highlight the output, by calling:
++.I crontab \-l | spc -t crontab
++when the tty background is dark, or
++.I crontab \-l | spc -t crontab-light
++when this background is light.
++.PP
++The highlighting scheme can be modified by using customised versions of
++files
++.I /etc/supercat/spcrc-crontab*
++.PP
++One can also colourise this text with the program
++.I batcat
++provided by the package
++.I bat
++, here is an example:
++.nf
++.I crontab \-l | batcat --language Crontab
++.fi
++
+ .SH "SEE ALSO"
+-crontab(5), cron(8)
++crontab(5), cron(8), spc(1)
+ .SH FILES
+ .nf
+ /etc/cron.allow
+diff --git a/crontab.5 b/crontab.5
+index 15f9fef..b3f3d15 100644
+--- a/crontab.5
++++ b/crontab.5
 @@ -64,8 +64,8 @@ tilde(~) expansion, thus lines like
  .PP
  .in +4n
@@ -33,7 +82,7 @@ Index: cron/crontab.5
  .PP
  Several environment variables are set up automatically by the
  .IR cron (8)
-@@ -290,6 +293,17 @@ Note that all the system-wide tasks will
+@@ -290,6 +293,17 @@ Note that all the system-wide tasks will run, by default, from 6 am to 7 am.  In
  the case of systems that are not powered on during that period of time, only
  the hourly tasks will be executed unless the defaults above are changed.
  
@@ -69,10 +118,11 @@ Index: cron/crontab.5
  
  .SH DIAGNOSTICS
  cron requires that each entry in a crontab end in a newline character.  If the
-Index: cron/spcrc-crontab
-===================================================================
+diff --git a/spcrc-crontab b/spcrc-crontab
+new file mode 100644
+index 0000000..8c0f147
 --- /dev/null
-+++ cron/spcrc-crontab
++++ b/spcrc-crontab
 @@ -0,0 +1,42 @@
 +# ============ this file is to colorize crontabs ==========
 +#        1         2         3         4         5
@@ -116,47 +166,11 @@ Index: cron/spcrc-crontab
 +Red                  red r 1   \s*(\S+)
 +#                                      comments are magenta
 +Magenta              mag       (^#.*)
-Index: cron/crontab.1
-===================================================================
---- cron.orig/crontab.1
-+++ cron/crontab.1
-@@ -139,8 +139,31 @@ original behaviour by setting the enviro
- to 'N', which will cause the
- .I crontab \-l
- command to emit the extraneous header.
-+.SH HIGHLIGHTING THE OUTPUT of crontab \-l
-+The command
-+.I crontab \-l
-+outputs plain text. When a tty can support ANSI sequences to colourise
-+this text, one can highlight the output, by calling:
-+.I crontab \-l | spc -t crontab
-+when the tty background is dark, or
-+.I crontab \-l | spc -t crontab-light
-+when this background is light.
-+.PP
-+The highlighting scheme can be modified by using customised versions of
-+files
-+.I /etc/supercat/spcrc-crontab*
-+.PP
-+One can also colourise this text with the program
-+.I batcat
-+provided by the package
-+.I bat
-+, here is an example:
-+.nf
-+.I crontab \-l | batcat --language Crontab
-+.fi
-+
- .SH "SEE ALSO"
--crontab(5), cron(8)
-+crontab(5), cron(8), spc(1)
- .SH FILES
- .nf
- /etc/cron.allow
-Index: cron/spcrc-crontab-light
-===================================================================
+diff --git a/spcrc-crontab-light b/spcrc-crontab-light
+new file mode 100644
+index 0000000..81de807
 --- /dev/null
-+++ cron/spcrc-crontab-light
++++ b/spcrc-crontab-light
 @@ -0,0 +1,44 @@
 +# ============ this file is to colorize crontabs ==========
 +#        1         2         3         4         5

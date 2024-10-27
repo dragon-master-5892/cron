@@ -14,17 +14,14 @@ Bug-Debian: https://bugs.debian.org/777584
 Forwarded: no
 Last-Update: 2023-11-22
 ---
- debian/patches/features/Wrap-long-lines.patch | 112 +++++++++++++++++
- debian/patches/series                         |   1 +
- debian/tests/check-wrapping-long-lines        |  56 +++++++++
- debian/tests/control                          |   1 +
- debian/tests/cron-qp.in                       |  29 +++++
- debian/tests/cron-qp.out                      | 172 ++++++++++++++++++++++++++
+ config.h     | 17 +++++++++++++++++
+ do_command.c | 53 ++++++++++++++++++++++++++++++++++++++++++++++++-----
+ 2 files changed, 65 insertions(+), 5 deletions(-)
 
-Index: cron/config.h
-===================================================================
---- cron.orig/config.h
-+++ cron/config.h
+diff --git a/config.h b/config.h
+index b7f4340..dd1a495 100644
+--- a/config.h
++++ b/config.h
 @@ -70,6 +70,23 @@
  			 * generate the Date: header.
  			 */
@@ -49,10 +46,10 @@ Index: cron/config.h
  			/* if ALLOW_FILE and DENY_FILE are not defined or are
  			 * defined but neither exists, should crontab(1) be
  			 * usable only by root?
-Index: cron/do_command.c
-===================================================================
---- cron.orig/do_command.c
-+++ cron/do_command.c
+diff --git a/do_command.c b/do_command.c
+index 43054ee..eb70b8a 100644
+--- a/do_command.c
++++ b/do_command.c
 @@ -543,6 +543,7 @@ child_process(e, u)
  	auto char	hostname[MAXHOSTNAMELEN];
  	char		*content_type = env_get("CONTENT_TYPE",jobenv),

@@ -1,5 +1,7 @@
-From: Georges Khaznadar
-Date: Wed Feb 28 15:41:14 CET 2024
+From: Georges Khaznadar <georgesk@debian.org>
+Date: Sun, 27 Oct 2024 16:53:53 +0100
+Subject: check_e_mails
+
 Suject: check MAILTO and MAILFROM when a new crontab is saved
 
 Check for forbidden characters, like spaces. Example:
@@ -10,12 +12,18 @@ Bug-Debian: https://bugs.debian.org/1061155
 Forwarded: no
 Last-Update: 2024-02-28
 ---
+ crontab.c    | 13 ++++++++++++-
+ do_command.c | 18 ++----------------
+ misc.c       | 16 ++++++++++++++++
+ misc.h       |  6 ++++++
+ 4 files changed, 36 insertions(+), 17 deletions(-)
+ create mode 100644 misc.h
 
-Index: cron/crontab.c
-===================================================================
---- cron.orig/crontab.c
-+++ cron/crontab.c
-@@ -29,6 +29,8 @@ static char rcsid[] = "$Id: crontab.c,v
+diff --git a/crontab.c b/crontab.c
+index e403e34..4cab725 100644
+--- a/crontab.c
++++ b/crontab.c
+@@ -29,6 +29,8 @@ static char rcsid[] = "$Id: crontab.c,v 2.13 1994/01/17 03:20:37 vixie Exp $";
  
  
  #include "cron.h"
@@ -42,11 +50,11 @@ Index: cron/crontab.c
  		}
  	}
  
-Index: cron/do_command.c
-===================================================================
---- cron.orig/do_command.c
-+++ cron/do_command.c
-@@ -21,6 +21,8 @@ static char rcsid[] = "$Id: do_command.c
+diff --git a/do_command.c b/do_command.c
+index eb70b8a..ac6e528 100644
+--- a/do_command.c
++++ b/do_command.c
+@@ -21,6 +21,8 @@ static char rcsid[] = "$Id: do_command.c,v 2.12 1994/01/15 20:43:43 vixie Exp $"
  
  
  #include "cron.h"
@@ -84,11 +92,11 @@ Index: cron/do_command.c
 -	}
 -	return (TRUE);
 -}
-Index: cron/misc.c
-===================================================================
---- cron.orig/misc.c
-+++ cron/misc.c
-@@ -25,6 +25,8 @@ static char rcsid[] = "$Id: misc.c,v 2.9
+diff --git a/misc.c b/misc.c
+index a307ab7..121a4d1 100644
+--- a/misc.c
++++ b/misc.c
+@@ -25,6 +25,8 @@ static char rcsid[] = "$Id: misc.c,v 2.9 1994/01/15 20:43:43 vixie Exp $";
  
  
  #include "cron.h"
@@ -118,10 +126,11 @@ Index: cron/misc.c
  
  void
  log_close() {
-Index: cron/misc.h
-===================================================================
+diff --git a/misc.h b/misc.h
+new file mode 100644
+index 0000000..c3ec9bd
 --- /dev/null
-+++ cron/misc.h
++++ b/misc.h
 @@ -0,0 +1,6 @@
 +#ifndef MISC_H
 +#define MISC_H
