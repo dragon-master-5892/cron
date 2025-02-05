@@ -2,6 +2,9 @@ cron (3.0pl1-192) unstable; urgency=medium
 
   * reverted changes which would add cron jobs to systemd scope cgroups.
     #956953 will not be fixed.
+  * applied Jing Luo's patch, thanks! this patch fixes the licence
+    record regarding file debian/examples/crontab2english.pl
+    Closes: #1095226
 
  -- Georges Khaznadar <georgesk@debian.org>  Wed, 05 Feb 2025 17:29:29 +0100
 
