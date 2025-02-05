@@ -1,3 +1,10 @@
+cron (3.0pl1-192) unstable; urgency=medium
+
+  * reverted changes which would add cron jobs to systemd scope cgroups.
+    #956953 will not be fixed.
+
+ -- Georges Khaznadar <georgesk@debian.org>  Wed, 05 Feb 2025 17:29:29 +0100
+
 cron (3.0pl1-191) experimental; urgency=medium
 
   * fixed e-mail errors due to inconsistent MAILFROM and MAILTO
