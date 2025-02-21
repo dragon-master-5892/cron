@@ -1,3 +1,9 @@
+cron (3.0pl1-193) experimental; urgency=medium
+
+  * cleared warning and errors for gcc-15 compiler. Closes: #1096482
+
+ -- Georges Khaznadar <georgesk@debian.org>  Fri, 21 Feb 2025 16:33:32 +0100
+
 cron (3.0pl1-192) unstable; urgency=medium
 
   * reverted changes which would add cron jobs to systemd scope cgroups.
