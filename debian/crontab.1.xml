@@ -253,11 +253,9 @@ man(1), man(7), http://www.tldp.org/HOWTO/Man-Page/
     </para>
     <para>
       The <replaceable>-e</replaceable> option is used to edit the
-      current crontab using the editor specified by the VISUAL or EDITOR
-      environment variables.  After you exit from the editor,
-      the modified crontab will be installed automatically. If neither of
-      the  environment variables is defined, then the default editor
-      <filename>/usr/bin/editor</filename> is used.
+      current crontab using <command>sensible-editor</command>.
+      After you exit from the editor,
+      the modified crontab will be installed automatically.
     </para>
     <para>
       The <replaceable>-i</replaceable> option modifies the
