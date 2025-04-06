@@ -125,7 +125,7 @@ man(1), man(7), http://www.tldp.org/HOWTO/Man-Page/
 	authored by Debian Developers which maintained
 	<productname>cron</productname>; above is a short list, more
 	information can be found in the file
-	<filename>/usr/share/doc/cron/copyright</filename>.
+	<emphasis><filename>/usr/share/doc/cron/copyright</filename></emphasis>.
       </para>
     </legalnotice>
   </refentryinfo>
@@ -187,7 +187,7 @@ name = value
 PATH=$HOME/bin:$PATH
 PATH=~/bin:/usr/bin
 	</screen>
-	will not work as you might expect. And neither will this work
+	will not work as you might expect. And neither will this work.
 	<screen>
 A=1
 B=2
@@ -204,39 +204,46 @@ P=PATH=/a/b/c:$PATH
 	  <refentrytitle>cron</refentrytitle>
 	  <manvolnum>8</manvolnum>
 	</citerefentry>
-	daemon.  SHELL is set to <filename>/usr/bin/sh</filename>,
-	and LOGNAME and HOME are set from
-	the <filename>/etc/passwd</filename> line of the crontab's owner.
-	HOME  and  SHELL  may  be
-	overridden by settings in the crontab; LOGNAME may not.
+	daemon.  <emphasis>SHELL</emphasis> is set to
+	<emphasis><filename>/usr/bin/sh</filename></emphasis>,
+	and <emphasis>LOGNAME</emphasis> and <emphasis>HOME</emphasis>
+	are set from the <emphasis><filename>/etc/passwd</filename></emphasis>
+	line of the crontab's owner.
+	<emphasis>HOME</emphasis>  and  <emphasis>SHELL</emphasis>  may  be
+	overridden by settings in the crontab; <emphasis>LOGNAME</emphasis>
+	may not.
     </para>
     <para>
-      (Another  note:  the  LOGNAME  variable is sometimes called USER on BSD
-       systems...  on these systems, USER will be set also.)
+      (Another  note:  the  <emphasis>LOGNAME</emphasis>  variable is
+      sometimes called <emphasis>USER</emphasis> on BSD
+      systems...  on these systems, <emphasis>USER</emphasis>
+      will be set also.)
     </para>
     <para>
-      In addition to LOGNAME, HOME, and SHELL,
+      In addition to <emphasis>LOGNAME</emphasis>, <emphasis>HOME</emphasis>,
+      and <emphasis>SHELL</emphasis>,
       <citerefentry>
 	<refentrytitle>cron</refentrytitle>
 	<manvolnum>8</manvolnum>
       </citerefentry>
-      will look at MAILTO if
-       it has any reason to send mail as  a  result  of  running  commands  in
-       <quote>this</quote>  crontab.   If MAILTO is defined
-       (and non-empty), mail is sent
-       to the user so named.  If MAILTO is defined but empty  (MAILTO=""),  no
-       mail will be sent.  Otherwise mail is sent to the owner of the crontab.
-       This  option  is  useful  if  you  decide  on
-       <command>/usr/bin/mail</command> instead of
-       <command>/usr/lib/sendmail</command> as your mailer when you install
-       cron -- <command>/usr/bin/mail</command>
-       doesn't do aliasing, and UUCP usually doesn't read its mail.
+      will look at <emphasis>MAILTO</emphasis> if
+      it has any reason to send mail as  a  result  of  running  commands  in
+      <quote>this</quote>  crontab.   If <emphasis>MAILTO</emphasis> is defined
+      (and non-empty), mail is sent
+      to the user so named.  If<emphasis> MAILTO</emphasis>
+      is defined but empty  (MAILTO=""),  no
+      mail will be sent.  Otherwise mail is sent to the owner of the crontab.
+      This  option  is  useful  if  you  decide  on
+      <command>/usr/bin/mail</command> instead of
+      <command>/usr/lib/sendmail</command> as your mailer when you install
+      cron -- <command>/usr/bin/mail</command>
+      doesn't do aliasing, and UUCP usually doesn't read its mail.
     </para>
     <para>
       The format of a cron command is very much the V7 standard, with a  number
       of upward-compatible extensions.  Each line has five time and date
       fields, followed by a command, followed by a newline character  ('\n').
-      The system crontab (<filename>/etc/crontab</filename>)
+      The system crontab (<emphasis><filename>/etc/crontab</filename></emphasis>)
       uses the same format, except that the
       username  for  the  command is specified after the time and date fields
       and before the command.  The fields may be separated by spaces or tabs.
@@ -328,10 +335,11 @@ P=PATH=/a/b/c:$PATH
        run.   The  entire  command  portion  of the line, up to a newline or %
        character, will be executed by <command>/usr/bin/sh</command>
        or by the shell specified in
-       the SHELL variable of the cronfile.  Percent-signs (%) in the  command,
-       unless escaped with backslash (\), will be changed into newline charac‐
-       ters,  and  all  data  after the first % will be sent to the command as
-       standard input.
+       the <emphasis>SHELL</emphasis> variable of the cronfile.
+       Percent-signs (%) in the  command,
+       unless escaped with backslash (\), will be changed into newline
+       characters,  and  all  data  after the first % will be sent to the
+       command as standard input.
     </para>
     <para>
       Note: The day of a command's execution can be specified by two fields —
@@ -451,7 +459,7 @@ MAILTO=paul
     <para>
       The following lists the content of a regular system-wide crontab  file.
        Unlike  a  user's crontab, this file has the username field, as used by
-       <filename>/etc/crontab</filename>.
+       <emphasis><filename>/etc/crontab</filename></emphasis>.
        <literallayout>
 # /etc/crontab: system-wide crontab
 # Unlike any other crontab you don't have to run the `crontab'
@@ -529,7 +537,7 @@ PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
     <para>
       Environment  variables  can be set in the crontab.  In BSD or AT&amp;T,
       the environment handed  to  child  processes  is  basically  the  one
-      from <filename>/etc/rc</filename>.
+      from <emphasis><filename>/etc/rc</filename></emphasis>.
     </para>
     <para>
       Command  output is mailed to the crontab owner (BSD can't do this), can
@@ -551,9 +559,9 @@ PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
        run  based on the configured timezone.  Even if a user specifies the
        <replaceable>TZ</replaceable>
        environment variable in his crontab this will affect only the  commands
-       executed  in  the crontab, not the execution of the crontab tasks them‐
-       selves. If one wants to  specify  a  particular  timezone  for  crontab
-       tasks, one may check the date in the child script, for example:
+       executed  in  the crontab, not the execution of the crontab tasks
+       themselves. If one wants to  specify  a  particular  timezone  for
+       crontab tasks, one may check the date in the child script, for example:
        <literallayout>
 # m h  dom mon dow   command
 
@@ -571,7 +579,7 @@ TZ=UTC
        standard would have it run every Sunday and on every uneven date.
     </para>
     <para>
-      The <emphasis>crontab</emphasis> syntax does not make it
+      The <command>crontab</command> syntax does not make it
       possible to define all possible
       periods  one  can imagine.  For example, it is not straightforward
       to define the last weekday of a month.  To have a task run in a time
@@ -584,9 +592,17 @@ TZ=UTC
     <para>
       If  the program itself cannot do the checks then a wrapper script would
       be required.  Useful tools that could be used  for  date  analysis  are
-      <emphasis>ncal</emphasis>  or  <emphasis>calendar</emphasis>.
-      For  example, to run a program the last Saturday of
-      every month you could use the following wrapper code:
+      <citerefentry>
+	<refentrytitle>ncal</refentrytitle>
+	<manvolnum>1</manvolnum>
+      </citerefentry>
+      or
+      <citerefentry>
+	<refentrytitle>calendar</refentrytitle>
+	<manvolnum>1</manvolnum>
+	</citerefentry>.
+	For  example, to run a program the last Saturday of
+	every month you could use the following wrapper code:
       <literallayout>
 0 4 * * Sat   [ "$(date +\%e)" = "$(LANG=C ncal | sed -n 's/^Sa .* \([0-9]\+\) *$/\1/p')" ] &amp;&amp; echo "Last Saturday" &amp;&amp; program_to_run
       </literallayout>

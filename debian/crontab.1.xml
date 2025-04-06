@@ -125,7 +125,7 @@ man(1), man(7), http://www.tldp.org/HOWTO/Man-Page/
 	authored by Debian Developers which maintained
 	<productname>cron</productname>; above is a short list, more
 	information can be found in the file
-	<filename>/usr/share/doc/cron/copyright</filename>.
+	<emphasis><filename>/usr/share/doc/cron/copyright</filename></emphasis>.
       </para>
     </legalnotice>
   </refentryinfo>
@@ -172,7 +172,7 @@ man(1), man(7), http://www.tldp.org/HOWTO/Man-Page/
       </citerefentry>
       daemon in Vixie Cron.  Each user can
       have their own crontab, and though these are files in
-      <filename>/var/spool/cron/crontabs</filename>, they are not intended
+      <emphasis><filename>/var/spool/cron/crontabs</filename></emphasis>, they are not intended
       to be edited directly.
     </para>
     <para>
@@ -188,7 +188,7 @@ man(1), man(7), http://www.tldp.org/HOWTO/Man-Page/
     </para>
     <para>
       If neither of these files exists, then depending on
-      site-dependent configura‐ tion parameters, only the super user will be
+      site-dependent configuration parameters, only the super user will be
       allowed to use this command, or all users will be able to use this
       command.
     </para>
@@ -207,28 +207,28 @@ man(1), man(7), http://www.tldp.org/HOWTO/Man-Page/
       standard Debian systems, all users may use this command.
     </para>
     <para>
-      If the <replaceable>-h</replaceable> option is given,
+      If the <emphasis role="bold">-h</emphasis> option is given,
       <command>crontab</command> shows a help message and
       quits immediately.
     </para>
     <para>
-      If  the  <replaceable>-u</replaceable> option is given,
+      If  the  <emphasis role="bold">-u</emphasis> option is given,
       it specifies the name of the user whose crontab is
       to be used (when listing) or modified (when editing).
       If this  option  is  not given, <command>crontab</command>
-      examines "your" crontab, i.e., the crontab of the person executing
-      the command.  Note that
+      examines "your" crontab file, i.e., the crontab file of the person
+      executing the command.  Note that
       <citerefentry>
 	<refentrytitle>su</refentrytitle>
 	<manvolnum>8</manvolnum>
       </citerefentry>
-      can confuse crontab and that if you
+      can confuse <command>crontab</command> and that if you
       are running inside of
       <citerefentry>
 	<refentrytitle>su</refentrytitle>
 	<manvolnum>8</manvolnum>
       </citerefentry>
-      you should always use the <replaceable>-u</replaceable> option
+      you should always use the <emphasis role="bold">-u</emphasis> option
       for safety's sake.
     </para>
     <para>
@@ -238,7 +238,8 @@ man(1), man(7), http://www.tldp.org/HOWTO/Man-Page/
     </para>
     <para>
       If the <replaceable>-n</replaceable> option is given, it means
-      "dry run": crontab examines "your"  crontab for its syntax,
+      "dry run": <command>crontab</command>
+      examines "your"  crontab for its syntax,
       and outputs a success message if this syntax is correct, but
       nothing is written to any crontab.
     </para>
@@ -248,12 +249,16 @@ man(1), man(7), http://www.tldp.org/HOWTO/Man-Page/
       <xref linkend="debian_specific"/> below.
     </para>
     <para>
-      The <replaceable>-r</replaceable> option causes the current
+      The <emphasis role="bold">-r</emphasis> option causes the current
       crontab to be removed.
     </para>
     <para>
-      The <replaceable>-e</replaceable> option is used to edit the
-      current crontab using <command>sensible-editor</command>.
+      The <emphasis role="bold">-e</emphasis> option is used to edit the
+      current crontab using
+      <citerefentry>
+	<refentrytitle>sensible-editor</refentrytitle>
+	<manvolnum>1</manvolnum>
+      </citerefentry>.
       After you exit from the editor,
       the modified crontab will be installed automatically.
     </para>
@@ -286,7 +291,7 @@ man(1), man(7), http://www.tldp.org/HOWTO/Man-Page/
     </para>
   </refsect1>
   <refsect1 id="highlight">
-    <title>HIGHLIGHTING THE OUTPUT of crontab -l</title>
+    <title>HIGHLIGHTING THE OUTPUT of <command>crontab -l</command></title>
     <para>
       The command <command>crontab -l</command> outputs plain text.
       When a tty can support ANSI sequences to colourise this text,
@@ -303,8 +308,12 @@ man(1), man(7), http://www.tldp.org/HOWTO/Man-Page/
     </para>
     <para>
       One can also colourise this text with the program
-      <command>batcat</command> provided by the package
-      <citerefentry><refentrytitle>bat</refentrytitle></citerefentry>,
+      <citerefentry>
+	<refentrytitle>batcat</refentrytitle>
+	<manvolnum>1</manvolnum>
+      </citerefentry>
+      provided by the package
+      <command>bat</command>,
       here is an example:
     </para>
     <para>
@@ -332,24 +341,28 @@ man(1), man(7), http://www.tldp.org/HOWTO/Man-Page/
     <title>FILES</title>
     <variablelist>
       <varlistentry>
-        <term><filename>/etc/cron.allow</filename></term>
-        <term><filename>/etc/cron.deny</filename></term>
+        <term><emphasis><filename>/etc/cron.allow</filename></emphasis></term>
+        <term><emphasis><filename>/etc/cron.deny</filename></emphasis></term>
         <listitem>
           <para>
 	    The files <emphasis><filename>/etc/cron.allow</filename></emphasis>
 	    and <emphasis><filename>/etc/cron.deny</filename></emphasis>
 	    if they exist, must be either world-readable, or readable
-	    by group ``crontab''. If they are not, then <command>cron</command>
+	    by group ``crontab''. If they are not, then
+	    <citerefentry>
+	      <refentrytitle>cron</refentrytitle>
+	      <manvolnum>8</manvolnum>
+	    </citerefentry>
 	    will deny access to all users until the permissions are fixed.
 	  </para>
         </listitem>
       </varlistentry>
       <varlistentry>
-        <term><filename>/var/spool/cron/crontabs</filename></term>
+        <term><emphasis><filename>/var/spool/cron/crontabs</filename></emphasis></term>
         <listitem>
 	  <para>
 	    There is one file for each user's crontab  under  the
-	    <filename>/var/spool/cron/crontabs</filename>
+	    <emphasis><filename>/var/spool/cron/crontabs</filename></emphasis>
 	    directory. Users are not allowed to edit the files under
 	    that directory directly to ensure that only users allowed
 	    by the system to run periodic tasks can add them, and only
@@ -378,9 +391,18 @@ man(1), man(7), http://www.tldp.org/HOWTO/Man-Page/
       bad command line.
     </para>
     <para>
-      <command>cron</command> requires that each entry in a crontab end
+      <citerefentry>
+	<refentrytitle>cron</refentrytitle>
+	<manvolnum>8</manvolnum>
+      </citerefentry>
+      requires that each entry in a crontab end
       in a newline character. If the last entry in a crontab is missing
-      the newline, <command>cron</command> will consider the crontab
+      the newline,
+      <citerefentry>
+	<refentrytitle>cron</refentrytitle>
+	<manvolnum>8</manvolnum>
+      </citerefentry>
+      will consider the crontab
       (at least partially) broken and refuse to install it.
     </para>
     <para>

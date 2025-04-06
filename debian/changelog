@@ -1,3 +1,11 @@
+cron (3.0pl1-196) unstable; urgency=medium
+
+  * Fixed a lot of inconsistencies in man pages cron(8), crontab(1) and
+    crontab(5), many thanks to Helge Kreutzmann's very detailed bug
+    report. Closes: #1102192
+
+ -- Georges Khaznadar <georgesk@debian.org>  Sun, 06 Apr 2025 20:47:59 +0200
+
 cron (3.0pl1-195) unstable; urgency=medium
 
   * declared sensible-editor as the command used by `crontab -e` in the
