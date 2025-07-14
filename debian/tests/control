@@ -4,5 +4,6 @@ Tests: check-significant-header,
  check-listings-protection,
  step-size-out-of-bound,
  check-wrapping-long-lines,
+ check-debian-paths,
 Depends: apt, binutils, exim4, mailutils, rsyslog, bsdextrautils, expect, @
 Restrictions: needs-root, needs-internet, breaks-testbed
